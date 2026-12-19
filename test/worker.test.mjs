@@ -191,7 +191,7 @@ describe("the tool's calls", () => {
       manifest({ files: [{ path: "b", size: 1, sha256: "a".repeat(64) }, { path: "a", size: 1, sha256: "a".repeat(64) }] }),
       manifest({ files: [{ path: "a", size: 1, sha256: "a".repeat(64) }, { path: "a", size: 1, sha256: "a".repeat(64) }] }),
       manifest({ files: Array.from({ length: 3001 }, (_, i) => ({ path: `f${String(i).padStart(5, "0")}`, size: 1, sha256: "a".repeat(64) })) }),
-      manifest({ files: Array.from({ length: 3 }, (_, i) => ({ path: `f${i}`, size: 21 * 1024 * 1024, sha256: "a".repeat(64) })) }),
+      manifest({ files: Array.from({ length: 5 }, (_, i) => ({ path: `f${i}`, size: 21 * 1024 * 1024, sha256: "a".repeat(64) })) }),
     ]) {
       const { r, body } = await upload(mf);
       assert.equal(r.status, 400, JSON.stringify(mf).slice(0, 120));

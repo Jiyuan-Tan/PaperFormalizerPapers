@@ -7,7 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { ARXIV_ID, checkSeal, REVIEWS_FILE, SEAL_FILE, SEALED_DIRS } from "./seal.mjs";
 
-export const MAX_TOTAL_BYTES = 60 * 1024 * 1024;
+export const MAX_TOTAL_BYTES = 100 * 1024 * 1024;
 // (the static host's per-file limit is 25 MiB, and it serves a bounded number of files)
 export const MAX_FILE_BYTES = 24 * 1024 * 1024;
 export const MAX_FILES = 3000;

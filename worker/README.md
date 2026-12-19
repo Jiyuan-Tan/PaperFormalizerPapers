@@ -80,7 +80,7 @@ Rotating `SESSION_SECRET` signs everyone out (pending uploads stay claimable). R
 ## Limits
 
 The worker refuses a manifest over the registry's limits before anything is stored: 3000 files,
-60 MiB in all, 24 MiB per file, a 64 MiB archive, a slug of `^[a-z0-9][a-z0-9_-]{0,79}$`, paths
+100 MiB in all, 24 MiB per file, a 95 MiB archive (Cloudflare refuses a request body over 100 MB on the Free and Pro plans), a slug of `^[a-z0-9][a-z0-9_-]{0,79}$`, paths
 relative with no dot segment or dotfile. The archive must be sent with a `Content-Length` equal to
 the manifest's size (no chunked upload). Per-IP rate limits: 5 uploads and 20 sign-in or claim
 requests a minute (`wrangler.toml`).

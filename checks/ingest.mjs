@@ -28,7 +28,8 @@ import { trustedSharer } from "./trusted_sharer.mjs";
 export const DEFAULT_WORKER_URL = "https://share.paperformalizer.org";
 export const DEFAULT_SITE_URL = "https://paperformalizer.org/";
 export const UPLOAD_ID = /^[a-z2-7]{26}$/u;
-export const MAX_ARCHIVE_BYTES = 64 * 1024 * 1024;
+// 95 MiB: every upload passes through Cloudflare, which refuses a request body over 100 MB on the Free and Pro plans
+export const MAX_ARCHIVE_BYTES = 95 * 1024 * 1024;
 const SHA256 = /^[0-9a-f]{64}$/u;
 const BOT = ["-c", "user.name=github-actions[bot]", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com", "-c", "commit.gpgsign=false"];
 /** Pushes that lose a race with another push to main are tried again, on the new main. */

@@ -36,7 +36,7 @@ passes waits, as a pull request, for the owner to read and merge it. The same li
 a hand-opened pull request merges itself.
 
 Prefer a list of logins to `*`. With `*` nothing limits how much one account publishes: no quota
-per account, while GitHub Pages refuses a site over 1 GB (each paper is up to 60 MB, and git keeps
+per account, while GitHub Pages refuses a site over 1 GB (each paper is up to 100 MB, and git keeps
 the bytes of a removed one in its history).
 
 A pull request the ingest opens (for a sharer not on the list) was opened with the workflow's own
@@ -94,7 +94,7 @@ an executable file.
 - the required files are there and nothing is outside the layout above: no dotfile, no `.html`,
   `.htm`, `.xhtml`, `.xht`, `.xml`, `.js`, `.mjs` or `.svg` file (GitHub Pages sets no header that
   would keep an SVG opened on its own from running its scripts);
-- the folder is under 60 MB and 3000 files, and no file is over 24 MB (the static host's per-file
+- the folder is under 100 MB and 3000 files, and no file is over 24 MB (the static host's per-file
   limit);
 - `page/page.json` parses, has `schema` 1 and the folder's slug;
 - **the seal holds**: the code in `f4_seal.json` is the hash of the seal's own contents, both

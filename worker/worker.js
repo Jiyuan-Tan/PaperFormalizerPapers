@@ -32,9 +32,9 @@
 const MiB = 1024 * 1024;
 export const LIMITS = {
   files: 3000,
-  totalBytes: 60 * MiB,
+  totalBytes: 100 * MiB,
   fileBytes: 24 * MiB,
-  archiveBytes: 64 * MiB,
+  archiveBytes: 95 * MiB, // Cloudflare refuses a request body over 100 MB (Free and Pro plans)
   title: 300,
   authors: 1000,
   arxiv: 64,
@@ -254,7 +254,7 @@ async function putArchive(request, env, id) {
   const meta = await readMeta(env, id);
   if (!meta || !(await pollAuthorized(request, meta))) return json({ error: "unknown upload or wrong token" }, 404);
   if (meta.status !== "awaiting_upload") return json({ error: `the upload is ${meta.status}`, status: meta.status }, 409);
-  // one attempt: an archive that is not the manifest's ends the upload (no retrying 64 MB bodies)
+  // one attempt: an archive that is not the manifest's ends the upload (no retrying 95 MB bodies)
   const fail = async (error) => {
     meta.status = "refused";
     meta.result = { kind: "refused", problems: ["the archive did not match its manifest"] };

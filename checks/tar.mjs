@@ -61,7 +61,7 @@ function paxPath(data) {
  * each, what makes the archive unacceptable (empty when nothing does). Unpacks at most `maxBytes`
  * (a gzip bomb stops there). Pure.
  */
-export function readTarGz(gz, { maxBytes = 70 * 1024 * 1024 } = {}) {
+export function readTarGz(gz, { maxBytes = 110 * 1024 * 1024 } = {}) {
   const files = new Map();
   const problems = [];
   let tar;
