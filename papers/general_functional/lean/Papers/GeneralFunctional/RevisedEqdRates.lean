@@ -1,0 +1,6994 @@
+module
+public import Papers.GeneralFunctional.EqdVerificationComponents
+public import Papers.GeneralFunctional.EqdJointFamilyComponents
+public import Papers.GeneralFunctional.EqdReweightingPath
+public import Papers.GeneralFunctional.EqdReweightingDirection
+public import Papers.GeneralFunctional.EqdAllRadii
+public import Papers.GeneralFunctional.RevisedEqdDirections
+
+@[expose] public section
+
+section
+-- Source: EqdVerificationComponents.lean
+section
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+open scoped ENNReal NNReal Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdAffinePrefixDraft
+
+open Papers.GeneralFunctional.EqdAffinePrefixDraft
+
+export _root_.Papers.GeneralFunctional.EqdAffinePrefixDraft (affineQuantile affinePrefixResidual prefix_hasDerivAt prefix_contDiffOn_three residual_contDiffAt_three residual_outcome_hasDerivAt)
+
+end Papers.GeneralFunctional.RevisedEqd.EqdAffinePrefixDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdAffineImplicitDraft
+
+open Papers.GeneralFunctional.EqdAffineImplicitDraft
+
+export _root_.Papers.GeneralFunctional.EqdAffineImplicitDraft (outcome_block_invertible affine_density_eventually_positive residual_eq_literal_integral affine_quantile_root actual_affine_quantile_contDiffAt_three)
+
+open _root_.Papers.GeneralFunctional.EqdAffinePrefixDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAffinePrefixDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdAffineImplicitDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdAlphaScalarDraft
+
+open Papers.GeneralFunctional.EqdAlphaScalarDraft
+
+export _root_.Papers.GeneralFunctional.EqdAlphaScalarDraft (affineDenominator affineAlpha affine_denominator_contDiffAt_two affine_alpha_contDiffAt_two)
+
+open _root_.Papers.GeneralFunctional.EqdAffinePrefixDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAffinePrefixDraft
+
+open _root_.Papers.GeneralFunctional.EqdAffineImplicitDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAffineImplicitDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdAlphaScalarDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdSliceConvexDraft
+
+open Papers.GeneralFunctional.EqdSliceConvexDraft
+
+export _root_.Papers.GeneralFunctional.EqdSliceConvexDraft (within_first_affine within_second_affine smooth_domain_convex slice_class_convex)
+
+end Papers.GeneralFunctional.RevisedEqd.EqdSliceConvexDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdDirectionJetsDraft
+
+open Papers.GeneralFunctional.EqdDirectionJetsDraft
+
+export _root_.Papers.GeneralFunctional.EqdDirectionJetsDraft (affine_direction_contDiffOn affine_slope_bound raw_slice_direction_jets original_local_direction_slice_jets)
+
+open _root_.Papers.GeneralFunctional.EqdSliceConvexDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdSliceConvexDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdDirectionJetsDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdAuxiliaryDraft
+
+open Papers.GeneralFunctional.EqdAuxiliaryDraft
+
+export _root_.Papers.GeneralFunctional.EqdAuxiliaryDraft (marginal_hasDerivWithinAt weighted_marginal_hasDerivWithinAt marginal_derivWithin_formula marginal_derivWithin_bound numerator_formula numerator_bound)
+
+end Papers.GeneralFunctional.RevisedEqd.EqdAuxiliaryDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdAlphaSourcePathDraft
+
+open Papers.GeneralFunctional.EqdAlphaSourcePathDraft
+
+export _root_.Papers.GeneralFunctional.EqdAlphaSourcePathDraft (smooth_weighted_marginal_differentiableOn direction_weighted_marginal_differentiableOn weighted_marginal_two_parameter_derivative raw_slice_alpha_path_contDiffAt_two original_local_directions_alpha_path_contDiffAt_two)
+
+open _root_.Papers.GeneralFunctional.EqdAlphaScalarDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaScalarDraft
+
+open _root_.Papers.GeneralFunctional.EqdSliceConvexDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdSliceConvexDraft
+
+open _root_.Papers.GeneralFunctional.EqdDirectionJetsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdDirectionJetsDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdAlphaSourcePathDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdPopulationDraft
+
+open Papers.GeneralFunctional.EqdPopulationDraft
+
+export _root_.Papers.GeneralFunctional.EqdPopulationDraft (physical_marginal_bounds raw_gamma_eq)
+
+end Papers.GeneralFunctional.RevisedEqd.EqdPopulationDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdAuxiliaryDraft
+
+open Papers.GeneralFunctional.EqdAuxiliaryDraft
+
+open _root_.Papers.GeneralFunctional.EqdPopulationDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPopulationDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdAuxiliaryDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdRawQuantileMeasurableDraft
+
+open Papers.GeneralFunctional.EqdRawQuantileMeasurableDraft
+
+export _root_.Papers.GeneralFunctional.EqdRawQuantileMeasurableDraft (capped_quantile_le_iff_exists exists_above_iff_sup measurable_compact_sup measurable_capped_quantile zero_mass_quantile measurable_raw_conditional_quantile original_raw_gamma_measurable)
+
+end Papers.GeneralFunctional.RevisedEqd.EqdRawQuantileMeasurableDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdGammaSlopeDraft
+
+open Papers.GeneralFunctional.EqdGammaSlopeDraft
+
+export _root_.Papers.GeneralFunctional.EqdGammaSlopeDraft (section_quantile_perturbation_bound section_quantile_slope_bound)
+
+end Papers.GeneralFunctional.RevisedEqd.EqdGammaSlopeDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdCommonPathWindowDraft
+
+open Papers.GeneralFunctional.EqdCommonPathWindowDraft
+
+export _root_.Papers.GeneralFunctional.EqdCommonPathWindowDraft (convex_affine_segment convex_affine_rectangle regular_segment_common_ae_slices regular_rectangle_common_ae_slices original_eqd_local_direction_common_ae_slices original_eqd_regular_rectangle_common_ae_slices)
+
+end Papers.GeneralFunctional.RevisedEqd.EqdCommonPathWindowDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdRawAlphaL2Draft
+
+open Papers.GeneralFunctional.EqdRawAlphaL2Draft
+
+export _root_.Papers.GeneralFunctional.EqdRawAlphaL2Draft (weak_numerator_measurable raw_numerator_ae_weak_of_ae_slices raw_alpha_aestronglyMeasurable raw_alpha_physical_bound raw_alpha_memLp_of_ae_slices original_raw_alpha_base_and_local_path_L2 original_raw_alpha_regular_rectangle_L2)
+
+open _root_.Papers.GeneralFunctional.EqdRawQuantileMeasurableDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdRawQuantileMeasurableDraft
+
+open _root_.Papers.GeneralFunctional.EqdAuxiliaryDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAuxiliaryDraft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaSourcePathDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaSourcePathDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdRawAlphaL2Draft
+
+namespace Papers.GeneralFunctional.RevisedEqd.DominatedL2DerivativeDraft
+
+open Papers.GeneralFunctional.DominatedL2DerivativeDraft
+
+export _root_.Papers.GeneralFunctional.DominatedL2DerivativeDraft (toLp_norm_sq_integral presentation_norm_sq_sub_integral presentation_tendsto_of_dominated_pointwise derivative_aestronglyMeasurable_of_local scalar_difference_bound presentation_hasDerivAt_of_dominated_slopes presentation_hasDerivAt_of_dominated_pointwise genuine_derivative_class_identification)
+
+end Papers.GeneralFunctional.RevisedEqd.DominatedL2DerivativeDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdAlphaSlopeDraft
+
+open Papers.GeneralFunctional.EqdAlphaSlopeDraft
+
+export _root_.Papers.GeneralFunctional.EqdAlphaSlopeDraft (quotient_increment_bound density_at_quantile_increment_bound slice_alpha_slope_bound original_local_alpha_dominated_slopes)
+
+open _root_.Papers.GeneralFunctional.EqdPopulationDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPopulationDraft
+
+open _root_.Papers.GeneralFunctional.EqdAuxiliaryDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAuxiliaryDraft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaSourcePathDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaSourcePathDraft
+
+open _root_.Papers.GeneralFunctional.EqdGammaSlopeDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdGammaSlopeDraft
+
+open _root_.Papers.GeneralFunctional.EqdDirectionJetsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdDirectionJetsDraft
+
+open _root_.Papers.GeneralFunctional.EqdCommonPathWindowDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdCommonPathWindowDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdAlphaSlopeDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdAlphaFirstL2Draft
+
+open Papers.GeneralFunctional.EqdAlphaFirstL2Draft
+
+export _root_.Papers.GeneralFunctional.EqdAlphaFirstL2Draft (original_local_alpha_pointwise_hasDerivAt original_alpha_genuine_first_L2 original_alpha_first_RawC2At_clauses)
+
+open _root_.Papers.GeneralFunctional.EqdAlphaSourcePathDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaSourcePathDraft
+
+open _root_.Papers.GeneralFunctional.EqdRawAlphaL2Draft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdRawAlphaL2Draft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaSlopeDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaSlopeDraft
+
+open _root_.Papers.GeneralFunctional.DominatedL2DerivativeDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.DominatedL2DerivativeDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdAlphaFirstL2Draft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+open Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+
+export _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft (firstCoefficient root_curve_derivative_identity actual_first_direction_hasDerivAt first_coefficient_linear actual_second_parameter_derivative_eventually actual_mixed_second_hasDerivAt)
+
+open _root_.Papers.GeneralFunctional.EqdAffinePrefixDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAffinePrefixDraft
+
+open _root_.Papers.GeneralFunctional.EqdAffineImplicitDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAffineImplicitDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdDenominatorDerivativesDraft
+
+open Papers.GeneralFunctional.EqdDenominatorDerivativesDraft
+
+export _root_.Papers.GeneralFunctional.EqdDenominatorDerivativesDraft (denominatorFirstCoefficient actual_denominator_first_direction_hasDerivAt quantileMixedCoefficient denominatorMixedCoefficient actual_denominator_second_parameter_derivative_eventually actual_denominator_mixed_hasDerivAt)
+
+open _root_.Papers.GeneralFunctional.EqdAffinePrefixDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAffinePrefixDraft
+
+open _root_.Papers.GeneralFunctional.EqdAffineImplicitDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAffineImplicitDraft
+
+open _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaScalarDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaScalarDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdDenominatorDerivativesDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdAlphaDerivativesDraft
+
+open Papers.GeneralFunctional.EqdAlphaDerivativesDraft
+
+export _root_.Papers.GeneralFunctional.EqdAlphaDerivativesDraft (alphaFirstCoefficient actual_alpha_first_direction_hasDerivAt alphaMixedCoefficient quotient_partial_mixed_hasDerivAt actual_alpha_second_parameter_derivative_eventually actual_alpha_mixed_hasDerivAt)
+
+open _root_.Papers.GeneralFunctional.EqdAffinePrefixDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAffinePrefixDraft
+
+open _root_.Papers.GeneralFunctional.EqdAffineImplicitDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAffineImplicitDraft
+
+open _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaScalarDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaScalarDraft
+
+open _root_.Papers.GeneralFunctional.EqdDenominatorDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdDenominatorDerivativesDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdAlphaDerivativesDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdRawAlphaDerivativesDraft
+
+open Papers.GeneralFunctional.EqdRawAlphaDerivativesDraft
+
+export _root_.Papers.GeneralFunctional.EqdRawAlphaDerivativesDraft (raw_slice_alpha_path_eq_affineAlpha original_local_directions_raw_alpha_derivatives)
+
+open _root_.Papers.GeneralFunctional.EqdAffinePrefixDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAffinePrefixDraft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaScalarDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaScalarDraft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaSourcePathDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaSourcePathDraft
+
+open _root_.Papers.GeneralFunctional.EqdDirectionJetsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdDirectionJetsDraft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaDerivativesDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdRawAlphaDerivativesDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdAlphaFirstLinearDraft
+
+open Papers.GeneralFunctional.EqdAlphaFirstLinearDraft
+
+export _root_.Papers.GeneralFunctional.EqdAlphaFirstLinearDraft (alpha_first_coefficient_linear original_direction_numerator_linear original_alpha_rawFirst_coefficient original_alpha_first_coefficient_L2_class original_alpha_first_linear_on_domain)
+
+open _root_.Papers.GeneralFunctional.EqdAffinePrefixDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAffinePrefixDraft
+
+open _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdDenominatorDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdDenominatorDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaSourcePathDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaSourcePathDraft
+
+open _root_.Papers.GeneralFunctional.EqdRawAlphaDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdRawAlphaDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdDirectionJetsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdDirectionJetsDraft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaFirstL2Draft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaFirstL2Draft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdAlphaFirstLinearDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.RectangleRebaseDraft
+
+open Papers.GeneralFunctional.RectangleRebaseDraft
+
+export _root_.Papers.GeneralFunctional.RectangleRebaseDraft (affine_two_parameter_shift signed_rectangle_shift regular_rectangle_rebase_vertical hasDerivAt_of_centered_path original_rectangle_vertical_L2_from_first)
+
+end Papers.GeneralFunctional.RevisedEqd.RectangleRebaseDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdGammaMixedScalarDraft
+
+open Papers.GeneralFunctional.EqdGammaMixedScalarDraft
+
+export _root_.Papers.GeneralFunctional.EqdGammaMixedScalarDraft (actual_section_quantile_hasDerivAt actual_first_coefficient_curve_hasDerivAt first_coefficient_bound mixed_coefficient_bound)
+
+open _root_.Papers.GeneralFunctional.EqdAffinePrefixDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAffinePrefixDraft
+
+open _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.RectangleRebaseDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.RectangleRebaseDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdGammaMixedScalarDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdDenominatorDerivativesDraft
+
+open Papers.GeneralFunctional.EqdDenominatorDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdDenominatorDerivativesDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdAlphaDerivativesDraft
+
+open Papers.GeneralFunctional.EqdAlphaDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdDenominatorDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdDenominatorDerivativesDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdAlphaDerivativesDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdAlphaMixedScalarDraft
+
+open Papers.GeneralFunctional.EqdAlphaMixedScalarDraft
+
+export _root_.Papers.GeneralFunctional.EqdAlphaMixedScalarDraft (actual_density_at_quantile_hasDerivAt actual_denominator_coefficient_curve_hasDerivAt quotient_partial_mixed_hasDerivAt_at actual_alpha_first_coefficient_curve_hasDerivAt denominator_first_coefficient_bound denominator_mixed_coefficient_bound alpha_mixed_quotient_bound)
+
+open _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdGammaMixedScalarDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdGammaMixedScalarDraft
+
+open _root_.Papers.GeneralFunctional.EqdDenominatorDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdDenominatorDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaDerivativesDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdAlphaMixedScalarDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdAlphaMixedL2Draft
+
+open Papers.GeneralFunctional.EqdAlphaMixedL2Draft
+
+export _root_.Papers.GeneralFunctional.EqdAlphaMixedL2Draft (alphaFirstCoefficientPath alphaMixedCoefficientPath original_numerator_affine_direction_bound original_shifted_alpha_first_classes original_alpha_mixed_pointwise_envelope original_alpha_genuine_mixed_L2)
+
+open _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdDenominatorDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdDenominatorDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaMixedScalarDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaMixedScalarDraft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaSourcePathDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaSourcePathDraft
+
+open _root_.Papers.GeneralFunctional.EqdAuxiliaryDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAuxiliaryDraft
+
+open _root_.Papers.GeneralFunctional.EqdDirectionJetsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdDirectionJetsDraft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaFirstLinearDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaFirstLinearDraft
+
+open _root_.Papers.GeneralFunctional.EqdCommonPathWindowDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdCommonPathWindowDraft
+
+open _root_.Papers.GeneralFunctional.RectangleRebaseDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.RectangleRebaseDraft
+
+open _root_.Papers.GeneralFunctional.DominatedL2DerivativeDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.DominatedL2DerivativeDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdAlphaMixedL2Draft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+open Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdAffinePrefixDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAffinePrefixDraft
+
+open _root_.Papers.GeneralFunctional.EqdAffineImplicitDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAffineImplicitDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdDenominatorDerivativesDraft
+
+open Papers.GeneralFunctional.EqdDenominatorDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdAffinePrefixDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAffinePrefixDraft
+
+open _root_.Papers.GeneralFunctional.EqdAffineImplicitDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAffineImplicitDraft
+
+open _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaScalarDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaScalarDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdDenominatorDerivativesDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdAlphaDerivativesDraft
+
+open Papers.GeneralFunctional.EqdAlphaDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdAffinePrefixDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAffinePrefixDraft
+
+open _root_.Papers.GeneralFunctional.EqdAffineImplicitDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAffineImplicitDraft
+
+open _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaScalarDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaScalarDraft
+
+open _root_.Papers.GeneralFunctional.EqdDenominatorDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdDenominatorDerivativesDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdAlphaDerivativesDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdRawAlphaDerivativesDraft
+
+open Papers.GeneralFunctional.EqdRawAlphaDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdAffinePrefixDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAffinePrefixDraft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaScalarDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaScalarDraft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaSourcePathDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaSourcePathDraft
+
+open _root_.Papers.GeneralFunctional.EqdDirectionJetsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdDirectionJetsDraft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaDerivativesDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdRawAlphaDerivativesDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdGammaFirstL2Draft
+
+open Papers.GeneralFunctional.EqdGammaFirstL2Draft
+
+export _root_.Papers.GeneralFunctional.EqdGammaFirstL2Draft (raw_gamma_measurable_memLp raw_gamma_affine_path_measurable_memLp original_local_gamma_pointwise_hasDerivAt original_local_gamma_dominated_slopes original_gamma_genuine_first_L2 original_gamma_first_RawC2At_clauses original_gamma_first_linear_on_domain)
+
+open _root_.Papers.GeneralFunctional.EqdPopulationDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPopulationDraft
+
+open _root_.Papers.GeneralFunctional.EqdRawQuantileMeasurableDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdRawQuantileMeasurableDraft
+
+open _root_.Papers.GeneralFunctional.EqdAffinePrefixDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAffinePrefixDraft
+
+open _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdDirectionJetsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdDirectionJetsDraft
+
+open _root_.Papers.GeneralFunctional.EqdCommonPathWindowDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdCommonPathWindowDraft
+
+open _root_.Papers.GeneralFunctional.EqdGammaSlopeDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdGammaSlopeDraft
+
+open _root_.Papers.GeneralFunctional.DominatedL2DerivativeDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.DominatedL2DerivativeDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdGammaFirstL2Draft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdGammaMixedL2Draft
+
+open Papers.GeneralFunctional.EqdGammaMixedL2Draft
+
+export _root_.Papers.GeneralFunctional.EqdGammaMixedL2Draft (gammaFirstCoefficientPath gammaMixedCoefficientPath original_shifted_gamma_first_classes original_gamma_mixed_pointwise_envelope original_gamma_genuine_mixed_L2)
+
+open _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdGammaMixedScalarDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdGammaMixedScalarDraft
+
+open _root_.Papers.GeneralFunctional.EqdGammaFirstL2Draft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdGammaFirstL2Draft
+
+open _root_.Papers.GeneralFunctional.EqdDirectionJetsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdDirectionJetsDraft
+
+open _root_.Papers.GeneralFunctional.EqdCommonPathWindowDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdCommonPathWindowDraft
+
+open _root_.Papers.GeneralFunctional.RectangleRebaseDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.RectangleRebaseDraft
+
+open _root_.Papers.GeneralFunctional.DominatedL2DerivativeDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.DominatedL2DerivativeDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdGammaMixedL2Draft
+
+namespace Papers.GeneralFunctional.RevisedEqd.RectangleRebaseDraft
+
+open Papers.GeneralFunctional.RectangleRebaseDraft
+
+end Papers.GeneralFunctional.RevisedEqd.RectangleRebaseDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdRectangleVerticalL2Draft
+
+open Papers.GeneralFunctional.EqdRectangleVerticalL2Draft
+
+export _root_.Papers.GeneralFunctional.EqdRectangleVerticalL2Draft (original_gamma_rectangle_vertical_L2 original_alpha_rectangle_vertical_L2)
+
+open _root_.Papers.GeneralFunctional.RectangleRebaseDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.RectangleRebaseDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdRectangleVerticalL2Draft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdGammaFullC2Draft
+
+open Papers.GeneralFunctional.EqdGammaFullC2Draft
+
+export _root_.Papers.GeneralFunctional.EqdGammaFullC2Draft (gamma_mixed_base_formula gamma_mixed_base_symmetric gamma_mixed_base_linear_right class_linearOnDomain_from_ae original_gamma_second_bilinearity original_gamma_full_RawC2At)
+
+open _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdGammaMixedL2Draft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdGammaMixedL2Draft
+
+open _root_.Papers.GeneralFunctional.EqdGammaFirstL2Draft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdGammaFirstL2Draft
+
+open _root_.Papers.GeneralFunctional.EqdDirectionJetsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdDirectionJetsDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdGammaFullC2Draft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdAlphaBilinearScalarDraft
+
+open Papers.GeneralFunctional.EqdAlphaBilinearScalarDraft
+
+export _root_.Papers.GeneralFunctional.EqdAlphaBilinearScalarDraft (quantile_mixed_coefficient_symmetric denominator_mixed_coefficient_symmetric alpha_mixed_coefficient_symmetric alpha_mixed_coefficient_linear_right)
+
+open _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdDenominatorDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdDenominatorDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaDerivativesDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdAlphaBilinearScalarDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdFullNuisanceC2Draft
+
+open Papers.GeneralFunctional.EqdFullNuisanceC2Draft
+
+export _root_.Papers.GeneralFunctional.EqdFullNuisanceC2Draft (alpha_mixed_base_formula original_alpha_nuisanceSecond_rawSecond_class original_alpha_second_bilinearity original_alpha_full_RawC2At original_eqd_nuisance_twice_differentiable)
+
+open _root_.Papers.GeneralFunctional.EqdAlphaDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaMixedL2Draft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaMixedL2Draft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaBilinearScalarDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaBilinearScalarDraft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaFirstLinearDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaFirstLinearDraft
+
+open _root_.Papers.GeneralFunctional.EqdDirectionJetsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdDirectionJetsDraft
+
+open _root_.Papers.GeneralFunctional.EqdGammaFullC2Draft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdGammaFullC2Draft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdFullNuisanceC2Draft
+
+namespace Papers.GeneralFunctional.RevisedEqd.WeakDoseJetDraft
+
+open Papers.GeneralFunctional.WeakDoseJetDraft
+
+export _root_.Papers.GeneralFunctional.WeakDoseJetDraft (weakDoseDerivative HasWeakDoseJet weak_const_mul weak_add weak_zero weak_dose_derivative_measurable weak_dose_derivative_ae_eq weak_dose_jet_congr weak_dose_jet_zero weak_dose_jet_add weak_dose_jet_const_mul weak_dose_jet_modulation weak_dose_jet_canonical weak_dose_jet_unique)
+
+end Papers.GeneralFunctional.RevisedEqd.WeakDoseJetDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.WeakDoseNormDraft
+
+open Papers.GeneralFunctional.WeakDoseNormDraft
+
+export _root_.Papers.GeneralFunctional.WeakDoseNormDraft (weakDoseGauge gauge_of_weak_jet gauge_zero reference_gauge_le gauge_eq_zero finite_gauge_representation gauge_triangle gauge_const_mul_le gauge_const_mul gauge_density_domination gauge_isDirectionNorm gauge_modulation gauge_finite_iff source_target_sobolev_norm_witness source_target_reference_density_finite)
+
+open _root_.Papers.GeneralFunctional.WeakDoseJetDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.WeakDoseJetDraft
+
+open ReferenceDirectionNormComponents
+
+local instance : IsFiniteMeasure intervalReference := by unfold intervalReference;infer_instance
+
+end Papers.GeneralFunctional.RevisedEqd.WeakDoseNormDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.WeakTrainingJetDraft
+
+open Papers.GeneralFunctional.WeakTrainingJetDraft
+
+export _root_.Papers.GeneralFunctional.WeakTrainingJetDraft (HasWeakTrainingJet measurable_fibre_ae_equality triple_ae_of_nested dose_fibres_of_triple_ae triple_ae_of_dose_fibres training_jet_congr training_jet_zero training_jet_add training_jet_const_mul training_jet_modulation training_dt_unique training_outcome_unique training_jet_unique)
+
+open _root_.Papers.GeneralFunctional.WeakDoseJetDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.WeakDoseJetDraft
+
+local instance : IsFiniteMeasure intervalReference := by unfold intervalReference;infer_instance
+
+end Papers.GeneralFunctional.RevisedEqd.WeakTrainingJetDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.WeakTrainingNormDraft
+
+open Papers.GeneralFunctional.WeakTrainingNormDraft
+
+export _root_.Papers.GeneralFunctional.WeakTrainingNormDraft (trainingJetCost weakTrainingGauge cost_congr_ae cost_component_bounds cost_add_le cost_const_mul cost_modulation gauge_of_weak_jet gauge_zero reference_gauge_le gauge_eq_zero finite_gauge_representation gauge_triangle gauge_const_mul_le gauge_const_mul gauge_density_domination gauge_isDirectionNorm gauge_modulation gauge_finite_iff source_training_sobolev_norm_witness source_training_reference_density_finite source_both_sobolev_norm_witnesses)
+
+open _root_.Papers.GeneralFunctional.WeakTrainingJetDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.WeakTrainingJetDraft
+
+open ReferenceDirectionNormComponents
+
+local instance : IsFiniteMeasure intervalReference := by unfold intervalReference;infer_instance
+
+end Papers.GeneralFunctional.RevisedEqd.WeakTrainingNormDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.WeakSectionBoundsDraft
+
+open Papers.GeneralFunctional.WeakSectionBoundsDraft
+
+export _root_.Papers.GeneralFunctional.WeakSectionBoundsDraft (continuous_interval_abs_bound weak_c1_derivative_abs_bound weak_c2_derivative_abs_bounds)
+
+end Papers.GeneralFunctional.RevisedEqd.WeakSectionBoundsDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdSourceJetBoundsDraft
+
+open Papers.GeneralFunctional.EqdSourceJetBoundsDraft
+
+export _root_.Papers.GeneralFunctional.EqdSourceJetBoundsDraft (finite_density_training_jet_bound finite_raw_direction_training_budget original_local_qualitative_sections training_outcome_classical_bounds training_treatment_classical_bound original_local_source_jet_bounds original_local_quantile_source_bounds value_square_source_bound weighted_numerator_bound_from_sections original_local_numerator_source_bound)
+
+open _root_.Papers.GeneralFunctional.WeakTrainingJetDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.WeakTrainingJetDraft
+
+open _root_.Papers.GeneralFunctional.WeakTrainingNormDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.WeakTrainingNormDraft
+
+open _root_.Papers.GeneralFunctional.WeakSectionBoundsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.WeakSectionBoundsDraft
+
+local instance : IsFiniteMeasure intervalReference := by unfold intervalReference;infer_instance
+
+end Papers.GeneralFunctional.RevisedEqd.EqdSourceJetBoundsDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdUniformCoefficientBoundsDraft
+
+open Papers.GeneralFunctional.EqdUniformCoefficientBoundsDraft
+
+export _root_.Papers.GeneralFunctional.EqdUniformCoefficientBoundsDraft (dataDerivativeBound data_bound_properties alpha_first_scaled_bound first_coefficients_bound mixed_coefficients_bound)
+
+open _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdDenominatorDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdDenominatorDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdGammaMixedScalarDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdGammaMixedScalarDraft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaMixedScalarDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaMixedScalarDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdUniformCoefficientBoundsDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdUniformNuisanceBoundsDraft
+
+open Papers.GeneralFunctional.EqdUniformNuisanceBoundsDraft
+
+export _root_.Papers.GeneralFunctional.EqdUniformNuisanceBoundsDraft (candidate_row_data first_coefficients_reference_bound mixed_coefficients_reference_bound first_l2_derivative_bounds mixed_l2_derivative_bounds original_nuisance_derivatives_bounded)
+
+open _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdDenominatorDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdDenominatorDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdUniformCoefficientBoundsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdUniformCoefficientBoundsDraft
+
+open _root_.Papers.GeneralFunctional.EqdSourceJetBoundsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdSourceJetBoundsDraft
+
+open _root_.Papers.GeneralFunctional.WeakTrainingNormDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.WeakTrainingNormDraft
+
+open _root_.Papers.GeneralFunctional.EqdGammaFirstL2Draft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdGammaFirstL2Draft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaFirstLinearDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaFirstLinearDraft
+
+open _root_.Papers.GeneralFunctional.EqdGammaMixedL2Draft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdGammaMixedL2Draft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaMixedL2Draft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaMixedL2Draft
+
+local instance : IsFiniteMeasure intervalReference := by unfold intervalReference;infer_instance
+
+end Papers.GeneralFunctional.RevisedEqd.EqdUniformNuisanceBoundsDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdScalarTaylorDraft
+
+open Papers.GeneralFunctional.EqdScalarTaylorDraft
+
+export _root_.Papers.GeneralFunctional.EqdScalarTaylorDraft (first_change quadratic_remainder)
+
+end Papers.GeneralFunctional.RevisedEqd.EqdScalarTaylorDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdQuantileTaylorDraft
+
+open Papers.GeneralFunctional.EqdQuantileTaylorDraft
+
+export _root_.Papers.GeneralFunctional.EqdQuantileTaylorDraft (quantile_segment_derivatives actual_quantile_quadratic_remainder actual_quantile_first_change)
+
+open Set
+
+open _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdGammaMixedScalarDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdGammaMixedScalarDraft
+
+open _root_.Papers.GeneralFunctional.EqdDenominatorDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdDenominatorDerivativesDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdQuantileTaylorDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdAlphaTaylorDraft
+
+open Papers.GeneralFunctional.EqdAlphaTaylorDraft
+
+export _root_.Papers.GeneralFunctional.EqdAlphaTaylorDraft (actual_affine_alpha_hasDerivAt alpha_segment_bound actual_alpha_quadratic_remainder actual_alpha_first_change)
+
+open Set
+
+open _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdGammaMixedScalarDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdGammaMixedScalarDraft
+
+open _root_.Papers.GeneralFunctional.EqdDenominatorDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdDenominatorDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaMixedScalarDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaMixedScalarDraft
+
+open _root_.Papers.GeneralFunctional.EqdUniformCoefficientBoundsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdUniformCoefficientBoundsDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdAlphaTaylorDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdFeasibleSegmentDraft
+
+open Papers.GeneralFunctional.EqdFeasibleSegmentDraft
+
+export _root_.Papers.GeneralFunctional.EqdFeasibleSegmentDraft (abs_le_of_zero_segment original_feasible_segment_common_slices)
+
+open Set
+
+end Papers.GeneralFunctional.RevisedEqd.EqdFeasibleSegmentDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdPathTaylorDraft
+
+open Papers.GeneralFunctional.EqdPathTaylorDraft
+
+export _root_.Papers.GeneralFunctional.EqdPathTaylorDraft (original_pointwise_taylor_bounds original_taylor_bounds_under_anchor original_nuisance_taylor_remainders)
+
+open Set
+
+open _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdUniformCoefficientBoundsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdUniformCoefficientBoundsDraft
+
+open _root_.Papers.GeneralFunctional.WeakTrainingNormDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.WeakTrainingNormDraft
+
+open _root_.Papers.GeneralFunctional.EqdSourceJetBoundsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdSourceJetBoundsDraft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaMixedL2Draft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaMixedL2Draft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdPathTaylorDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdPathTaylorDraft
+
+open Papers.GeneralFunctional.EqdPathTaylorDraft
+
+open _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdUniformCoefficientBoundsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdUniformCoefficientBoundsDraft
+
+open _root_.Papers.GeneralFunctional.WeakTrainingNormDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.WeakTrainingNormDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdPathTaylorDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdFirstChangesDraft
+
+open Papers.GeneralFunctional.EqdFirstChangesDraft
+
+export _root_.Papers.GeneralFunctional.EqdFirstChangesDraft (original_endpoint_regular original_first_coefficient_versions original_pointwise_coefficient_changes original_first_changes_under_anchor original_first_derivative_changes original_uniform_nuisance_regularity)
+
+open Set
+
+open _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdUniformCoefficientBoundsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdUniformCoefficientBoundsDraft
+
+open _root_.Papers.GeneralFunctional.WeakTrainingNormDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.WeakTrainingNormDraft
+
+open _root_.Papers.GeneralFunctional.EqdSourceJetBoundsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdSourceJetBoundsDraft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaMixedL2Draft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaMixedL2Draft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdFirstChangesDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdFirstChangesDraft
+
+open Papers.GeneralFunctional.EqdFirstChangesDraft
+
+open _root_.Papers.GeneralFunctional.EqdUniformCoefficientBoundsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdUniformCoefficientBoundsDraft
+
+open _root_.Papers.GeneralFunctional.WeakTrainingNormDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.WeakTrainingNormDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdFirstChangesDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdFirstChangesDraft
+
+open Papers.GeneralFunctional.EqdFirstChangesDraft
+
+open _root_.Papers.GeneralFunctional.EqdUniformCoefficientBoundsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdUniformCoefficientBoundsDraft
+
+open _root_.Papers.GeneralFunctional.WeakTrainingNormDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.WeakTrainingNormDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdFirstChangesDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdTargetL2PathDraft
+
+open Papers.GeneralFunctional.EqdTargetL2PathDraft
+
+export _root_.Papers.GeneralFunctional.EqdTargetL2PathDraft (reference_pairing_eq_negative_inner original_numerator_memLp original_direction_numerator_memLp original_numerator_affine_L2 original_numerator_L2_hasDerivAt original_reference_target_first_derivative)
+
+open Set
+
+open _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaMixedL2Draft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaMixedL2Draft
+
+open _root_.Papers.GeneralFunctional.EqdAuxiliaryDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAuxiliaryDraft
+
+open _root_.Papers.GeneralFunctional.EqdRawAlphaL2Draft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdRawAlphaL2Draft
+
+open _root_.Papers.GeneralFunctional.WeakTrainingNormDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.WeakTrainingNormDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdTargetL2PathDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdTargetL2PathDraft
+
+open Papers.GeneralFunctional.EqdTargetL2PathDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdTargetL2PathDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdLawPopulationDraft
+
+open Papers.GeneralFunctional.EqdLawPopulationDraft
+
+export _root_.Papers.GeneralFunctional.EqdLawPopulationDraft (smooth_domain_full_budgets smooth_ae_box selected_candidate physical_marginal_bounds actual_marginal_data physical_quantile_root physical_quantile_bounds raw_gamma_eq physical_quantile_measurable doseClamp quantileVersion dose_clamp_measurable dose_clamp_eq quantile_version_measurable quantile_version_eq quantile_version_ae_reference raw_quantile_memLp)
+
+lemma original_anchor_in_smooth_laws {X : Type*} [MeasurableSpace X]
+    (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 r : ℝ) (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2) (hm : Assumptions.EqdDensityMixedDerivatives p) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P pa ∧
+    EqdSmoothDomain l u CX CY1 CY2 pa ∧
+    P ∈ applicationLawClass ((μX.prod intervalReference).prod intervalReference) (EqdSmoothDomain l u CX CY1 CY2) pa r (l/2) (2*u) := by
+  dsimp only
+  have hRep := eqdAnchorDensity_represents μX P p l u CX CY1 CY2 hp hc hb hd hm
+  have hReg := (eqdAnchorDensity_regular μX P p l u CX CY1 CY2 hp hc hb hd hm).1
+  have hFull := smooth_domain_full_budgets _ l u CX CY1 CY2 hd.1.le hd.2.1.le hd.2.2.1.le hReg
+  refine ⟨hRep,hFull,_,hRep,hFull,?_,smooth_ae_box μX _ l u CX CY1 CY2 hFull⟩
+  change eLpNorm (fun o => eqdAnchorDensity μX P l u CX CY1 CY2 o-eqdAnchorDensity μX P l u CX CY1 CY2 o) ⊤ _ ≤ _
+  simp only [sub_self]
+  change eLpNorm (0 : ((X × ℝ) × ℝ) → ℝ) ⊤ _ ≤ _
+  rw [eLpNorm_zero]
+  exact bot_le
+
+end Papers.GeneralFunctional.RevisedEqd.EqdLawPopulationDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdLawRawQuantileMeasurableDraft
+
+open Papers.GeneralFunctional.EqdLawRawQuantileMeasurableDraft
+
+export _root_.Papers.GeneralFunctional.EqdLawRawQuantileMeasurableDraft (capped_quantile_le_iff_exists exists_above_iff_sup measurable_compact_sup measurable_capped_quantile zero_mass_quantile measurable_raw_conditional_quantile original_raw_gamma_measurable)
+
+end Papers.GeneralFunctional.RevisedEqd.EqdLawRawQuantileMeasurableDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdLawScoreMomentDraft
+
+open Papers.GeneralFunctional.EqdLawScoreMomentDraft
+
+export _root_.Papers.GeneralFunctional.EqdLawScoreMomentDraft (score_measurable score_integrable indicator_prefix conditional_mean_root candidate_score_moment original_model_score_moment)
+
+open _root_.Papers.GeneralFunctional.EqdLawPopulationDraft hiding original_anchor_in_smooth_laws
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawPopulationDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawRawQuantileMeasurableDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawRawQuantileMeasurableDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdLawScoreMomentDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdLawScoreDerivativeDraft
+
+open Papers.GeneralFunctional.EqdLawScoreDerivativeDraft
+
+export _root_.Papers.GeneralFunctional.EqdLawScoreDerivativeDraft (conditional_mean_formula conditional_mean_hasDerivAt conditional_first_formula conditional_second_formula conditional_derivative_bounds raw_alpha_eq negative_riesz_coefficient actual_marginal_first_nonzero)
+
+open _root_.Papers.GeneralFunctional.EqdLawPopulationDraft hiding original_anchor_in_smooth_laws
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawPopulationDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawScoreMomentDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawScoreMomentDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdLawScoreDerivativeDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdLawDerivativeMeasurableDraft
+
+open Papers.GeneralFunctional.EqdLawDerivativeMeasurableDraft
+
+export _root_.Papers.GeneralFunctional.EqdLawDerivativeMeasurableDraft (windowClamp window_clamp_continuous window_clamp_eq measurable_continuous_family_bundle measurable_deriv_family_at_zero)
+
+local instance : Nonempty (Icc (-1 : ℝ) 1) := ⟨⟨0,by norm_num,by norm_num⟩⟩
+
+local instance : MeasurableSpace C(Icc (-1 : ℝ) 1,ℝ) := borel _
+
+local instance : BorelSpace C(Icc (-1 : ℝ) 1,ℝ) := ⟨rfl⟩
+
+end Papers.GeneralFunctional.RevisedEqd.EqdLawDerivativeMeasurableDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdLawActualDerivativeMeasurableDraft
+
+open Papers.GeneralFunctional.EqdLawActualDerivativeMeasurableDraft
+
+export _root_.Papers.GeneralFunctional.EqdLawActualDerivativeMeasurableDraft (outcome_clamp_continuous threshold_prefix_clamp conditional_mean_global_formula conditional_mean_param_measurable conditional_mean_continuous_scalar actual_conditional_score_derivative_measurable original_eqd_actual_score_derivative_measurable)
+
+open _root_.Papers.GeneralFunctional.EqdLawPopulationDraft hiding original_anchor_in_smooth_laws
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawPopulationDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawScoreMomentDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawScoreMomentDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawRawQuantileMeasurableDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawRawQuantileMeasurableDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawDerivativeMeasurableDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawDerivativeMeasurableDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdLawActualDerivativeMeasurableDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdLawAuxiliaryDraft
+
+open Papers.GeneralFunctional.EqdLawAuxiliaryDraft
+
+export _root_.Papers.GeneralFunctional.EqdLawAuxiliaryDraft (marginal_hasDerivWithinAt marginal_derivWithin_formula marginal_derivWithin_bound weighted_marginal_hasDerivWithinAt numerator_formula numerator_bound auxiliary_riesz_bounds)
+
+open _root_.Papers.GeneralFunctional.EqdLawPopulationDraft hiding original_anchor_in_smooth_laws
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawPopulationDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawScoreDerivativeDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawScoreDerivativeDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdLawAuxiliaryDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdLawAuxiliaryMeasurableDraft
+
+open Papers.GeneralFunctional.EqdLawAuxiliaryMeasurableDraft
+
+export _root_.Papers.GeneralFunctional.EqdLawAuxiliaryMeasurableDraft (closed_interval_deriv_measurable original_numerator_measurable original_alpha_measurable original_riesz_coefficient_measurable original_coefficients_global_bounds original_coefficients_memLp ordered_mixed_score_integrable)
+
+open _root_.Papers.GeneralFunctional.EqdLawAuxiliaryDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawAuxiliaryDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawPopulationDraft hiding original_anchor_in_smooth_laws
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawPopulationDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawRawQuantileMeasurableDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawRawQuantileMeasurableDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawScoreDerivativeDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawScoreDerivativeDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawActualDerivativeMeasurableDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawActualDerivativeMeasurableDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdLawAuxiliaryMeasurableDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdLawRegressionDerivativeDraft
+
+open Papers.GeneralFunctional.EqdLawRegressionDerivativeDraft
+
+export _root_.Papers.GeneralFunctional.EqdLawRegressionDerivativeDraft (physical_density_joint_continuous actual_quantile_hasDerivWithinAt actual_quantile_derivWithin_bound)
+
+open _root_.Papers.GeneralFunctional.EqdLawPopulationDraft hiding original_anchor_in_smooth_laws
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawPopulationDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawActualDerivativeMeasurableDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawActualDerivativeMeasurableDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdLawRegressionDerivativeDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdLawTestDomainDraft
+
+open Papers.GeneralFunctional.EqdLawTestDomainDraft
+
+export _root_.Papers.GeneralFunctional.EqdLawTestDomainDraft (boundedDoseDomain candidate_gamma_mem_domain linear_on_domain domain_memLp_under_absolute_continuity domain_linear_map_integrable original_model_expectations_integrable)
+
+open _root_.Papers.GeneralFunctional.EqdLawPopulationDraft hiding original_anchor_in_smooth_laws
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawPopulationDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawRawQuantileMeasurableDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawRawQuantileMeasurableDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawRegressionDerivativeDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawRegressionDerivativeDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawAuxiliaryMeasurableDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawAuxiliaryMeasurableDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawScoreDerivativeDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawScoreDerivativeDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdLawTestDomainDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdLawFibrePairingDraft
+
+open Papers.GeneralFunctional.EqdLawFibrePairingDraft
+
+export _root_.Papers.GeneralFunctional.EqdLawFibrePairingDraft (bounded_interval_integrable original_fibre_pairing original_population_pairing original_population_dual_agreement)
+
+open _root_.Papers.GeneralFunctional.EqdLawTestDomainDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawTestDomainDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawAuxiliaryDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawAuxiliaryDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawAuxiliaryMeasurableDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawAuxiliaryMeasurableDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawPopulationDraft hiding original_anchor_in_smooth_laws
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawPopulationDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdLawFibrePairingDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdLawScalarDensityDraft
+
+open Papers.GeneralFunctional.EqdLawScalarDensityDraft
+
+export _root_.Papers.GeneralFunctional.EqdLawScalarDensityDraft (clampedContinuousToLp clampedContinuousToLp_coeFn clampedContinuousToLp_denseRange clamped_polynomials_dense polynomial_memLp polynomial_pairings_zero monomial_moments_determine_L2)
+
+open _root_.Papers.GeneralFunctional.EqdLawPopulationDraft hiding original_anchor_in_smooth_laws
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawPopulationDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawActualDerivativeMeasurableDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawActualDerivativeMeasurableDraft
+
+local instance : IsFiniteMeasure intervalReference := by unfold intervalReference;infer_instance
+
+end Papers.GeneralFunctional.RevisedEqd.EqdLawScalarDensityDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdLawDomainLinearDraft
+
+open Papers.GeneralFunctional.EqdLawDomainLinearDraft
+
+export _root_.Papers.GeneralFunctional.EqdLawDomainLinearDraft (zero_mem_domain add_mem_domain smul_mem_domain indicator_monomial_mem_domain)
+
+open _root_.Papers.GeneralFunctional.EqdLawTestDomainDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawTestDomainDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdLawDomainLinearDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdLawReferenceTotalDraft
+
+open Papers.GeneralFunctional.EqdLawReferenceTotalDraft
+
+export _root_.Papers.GeneralFunctional.EqdLawReferenceTotalDraft (all_fibre_moments_zero reference_domain_total)
+
+open _root_.Papers.GeneralFunctional.EqdLawTestDomainDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawTestDomainDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawDomainLinearDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawDomainLinearDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawScalarDensityDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawScalarDensityDraft
+
+local instance : IsFiniteMeasure intervalReference := by unfold intervalReference;infer_instance
+
+end Papers.GeneralFunctional.RevisedEqd.EqdLawReferenceTotalDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdLawActualDomainDensityDraft
+
+open Papers.GeneralFunctional.EqdLawActualDomainDensityDraft
+
+export _root_.Papers.GeneralFunctional.EqdLawActualDomainDensityDraft (domainLpSubmodule actual_domain_total actual_domain_dense)
+
+open _root_.Papers.GeneralFunctional.EqdLawPopulationDraft hiding original_anchor_in_smooth_laws
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawPopulationDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawTestDomainDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawTestDomainDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawDomainLinearDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawDomainLinearDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawReferenceTotalDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawReferenceTotalDraft
+
+local instance : IsFiniteMeasure intervalReference := by unfold intervalReference;infer_instance
+
+end Papers.GeneralFunctional.RevisedEqd.EqdLawActualDomainDensityDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdLawFullRieszDraft
+
+open Papers.GeneralFunctional.EqdLawFullRieszDraft
+
+export _root_.Papers.GeneralFunctional.EqdLawFullRieszDraft (original_model_linear_riesz_objects)
+
+open _root_.Papers.GeneralFunctional.EqdLawPopulationDraft hiding original_anchor_in_smooth_laws
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawPopulationDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawTestDomainDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawTestDomainDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawActualDomainDensityDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawActualDomainDensityDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawFibrePairingDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawFibrePairingDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawActualDerivativeMeasurableDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawActualDerivativeMeasurableDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawScoreDerivativeDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawScoreDerivativeDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdLawFullRieszDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdLawWeakTargetDraft
+
+open Papers.GeneralFunctional.EqdLawWeakTargetDraft
+
+export _root_.Papers.GeneralFunctional.EqdLawWeakTargetDraft (weak_quantile_derivatives_congr_reference smooth_quantile_weak_eq_within actual_target_eq_classical_joint actual_target_framework_agreement original_model_actual_target_agreement)
+
+open _root_.Papers.GeneralFunctional.EqdLawPopulationDraft hiding original_anchor_in_smooth_laws
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawPopulationDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawRegressionDerivativeDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawRegressionDerivativeDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawTestDomainDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawTestDomainDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawRawQuantileMeasurableDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawRawQuantileMeasurableDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawAuxiliaryMeasurableDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawAuxiliaryMeasurableDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdLawWeakTargetDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdLawWeakSliceTargetDraft
+
+open Papers.GeneralFunctional.EqdLawWeakSliceTargetDraft
+
+export _root_.Papers.GeneralFunctional.EqdLawWeakSliceTargetDraft (weakTargetSlice raw_weak_integrand_eq_selected_map target_slice_representation original_model_target_slice_integral smooth_slice_target_eq_classical)
+
+open _root_.Papers.GeneralFunctional.EqdLawPopulationDraft hiding original_anchor_in_smooth_laws
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawPopulationDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawWeakTargetDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawWeakTargetDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawTestDomainDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawTestDomainDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdLawWeakSliceTargetDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdLawTargetPairingDraft
+
+open Papers.GeneralFunctional.EqdLawTargetPairingDraft
+
+export _root_.Papers.GeneralFunctional.EqdLawTargetPairingDraft (original_target_reference_pairing physical_square_eq_of_iterated_ae original_ae_smooth_square_versions original_ae_smooth_numerator_versions original_raw_target_reference_pairing original_model_raw_target_reference_pairing)
+
+open Set
+
+open _root_.Papers.GeneralFunctional.EqdLawWeakTargetDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawWeakTargetDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawPopulationDraft hiding original_anchor_in_smooth_laws
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawPopulationDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawTestDomainDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawTestDomainDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawRegressionDerivativeDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawRegressionDerivativeDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawFibrePairingDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawFibrePairingDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawAuxiliaryDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawAuxiliaryDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawAuxiliaryMeasurableDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawAuxiliaryMeasurableDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdLawTargetPairingDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdLawTargetPairingDraft
+
+open Papers.GeneralFunctional.EqdLawTargetPairingDraft
+
+open Set
+
+end Papers.GeneralFunctional.RevisedEqd.EqdLawTargetPairingDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdLawTargetPairingDraft
+
+open Papers.GeneralFunctional.EqdLawTargetPairingDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawPopulationDraft hiding original_anchor_in_smooth_laws
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawPopulationDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdLawTargetPairingDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdTargetLawFirstDraft
+
+open Papers.GeneralFunctional.EqdTargetLawFirstDraft
+
+export _root_.Papers.GeneralFunctional.EqdTargetLawFirstDraft (original_target_law_first_derivative)
+
+end Papers.GeneralFunctional.RevisedEqd.EqdTargetLawFirstDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdTargetMixedDraft
+
+open Papers.GeneralFunctional.EqdTargetMixedDraft
+
+export _root_.Papers.GeneralFunctional.EqdTargetMixedDraft (original_reference_vertical_formula original_reference_target_mixed_derivative original_target_rectangle_pairing original_target_law_mixed_derivative original_target_twice_differentiable)
+
+end Papers.GeneralFunctional.RevisedEqd.EqdTargetMixedDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdTargetMixedDraft
+
+open Papers.GeneralFunctional.EqdTargetMixedDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdTargetMixedDraft
+
+end
+
+section
+
+set_option autoImplicit false
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+open scoped ENNReal NNReal Topology ContDiff
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdPolynomialDirectionsDraft
+
+open Papers.GeneralFunctional.EqdPolynomialDirectionsDraft
+
+export _root_.Papers.GeneralFunctional.EqdPolynomialDirectionsDraft (fixedQuantileDirection movingQuantileDirection fixed_direction_contDiff moving_direction_contDiff fixed_direction_joint_contDiffAt moving_direction_joint_contDiffAt fixed_direction_integral moving_direction_integral fixed_direction_moments moving_direction_moments fixed_direction_first_coefficient moving_direction_first_coefficient fixed_moving_mixed_coefficient fixed_direction_quantile_invariant actual_fixed_moving_mixed_hasDerivAt diagonal_coefficient_of_denominator_first_zero actual_invariant_diagonal_hasDerivAt)
+
+set_option autoImplicit false
+
+end Papers.GeneralFunctional.RevisedEqd.EqdPolynomialDirectionsDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdPolynomialDirectionsDraft
+
+open Papers.GeneralFunctional.EqdPolynomialDirectionsDraft
+
+open _root_.Papers.GeneralFunctional.EqdAffinePrefixDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAffinePrefixDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdPolynomialDirectionsDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdPolynomialDirectionsDraft
+
+open Papers.GeneralFunctional.EqdPolynomialDirectionsDraft
+
+open _root_.Papers.GeneralFunctional.EqdAffinePrefixDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAffinePrefixDraft
+
+open _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdDenominatorDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdDenominatorDerivativesDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdPolynomialDirectionsDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdPolynomialJetBoundsDraft
+
+open Papers.GeneralFunctional.EqdPolynomialJetBoundsDraft
+
+export _root_.Papers.GeneralFunctional.EqdPolynomialJetBoundsDraft (compact_two_jet_bound family_outcome_jets family_curve_jets polynomial_family_operator_bounds polynomial_curve_bounds)
+
+end Papers.GeneralFunctional.RevisedEqd.EqdPolynomialJetBoundsDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdPolynomialJetBoundsDraft
+
+open Papers.GeneralFunctional.EqdPolynomialJetBoundsDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdPolynomialJetBoundsDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdPolynomialJetBoundsDraft
+
+open Papers.GeneralFunctional.EqdPolynomialJetBoundsDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialDirectionsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialDirectionsDraft
+
+lemma anchor_polynomial_curve_bounds {X : Type*} [MeasurableSpace X]
+    (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 q : ℝ) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    let γ := eqdQuantileRaw pa q
+    ∃ M : ℝ,0 < M ∧ ∀ F ∈ ({fixedQuantileDirection,movingQuantileDirection} : Set (ℝ → ℝ → ℝ)),
+      (∀ x y,y ∈ Icc (0 : ℝ) 1 → ContDiffOn ℝ 1 (fun t => F (γ (x,t)) y) (Icc (0 : ℝ) 1)) ∧
+      (∀ x t,t ∈ Icc (0 : ℝ) 1 → ContDiffOn ℝ 2 (fun y => F (γ (x,t)) y) (Icc (0 : ℝ) 1)) ∧
+      ∀ x t,t ∈ Icc (0 : ℝ) 1 → ∀ y ∈ Icc (0 : ℝ) 1,
+        |F (γ (x,t)) y| ≤ M ∧
+        |derivWithin (fun v => F (γ (x,v)) y) (Icc (0 : ℝ) 1) t| ≤ M ∧
+        |derivWithin (fun v => F (γ (x,t)) v) (Icc (0 : ℝ) 1) y| ≤ M ∧
+        |derivWithin (fun v => derivWithin (fun u => F (γ (x,t)) u) (Icc (0 : ℝ) 1) v) (Icc (0 : ℝ) 1) y| ≤ M := by
+  dsimp only
+  let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+  let γ := eqdQuantileRaw pa q
+  obtain ⟨r,hr,_hSmall,hBand⟩ := EqdInvariantMeasurableComponents.anchor_quantile_common_band μX P p l u CX CY1 CY2 q hq hp hc hb hd hmixed
+  have hγ := EqdTreatmentComponents.anchor_quantile_C1 μX P p l u CX CY1 CY2 q hq hp hc hb hd hmixed
+  have hBandSmall : ∀ x t,t ∈ Icc (0 : ℝ) 1 → γ (x,t) ∈ Icc r (1-r) := by
+    intro x t ht
+    have h := hBand x t ht
+    constructor <;> linarith
+  let T := 2*CX/l
+  have hγB : ∀ x t,t ∈ Icc (0 : ℝ) 1 → |derivWithin (fun v => γ (x,v)) (Icc (0 : ℝ) 1) t| ≤ T := by
+    intro x t ht
+    have hD := EqdGammaX1DerivativeRegularAnchor μX P p l u CX CY1 CY2 q hq hp hc hb hd hmixed x t ht
+    rw [hD.1.derivWithin (uniqueDiffOn_Icc_zero_one t ht)]
+    exact hD.2
+  obtain ⟨C,hC,hJets⟩ := polynomial_curve_bounds γ r T hr hγ hBandSmall hγB
+  let M := C*(1+|T|)
+  have hCM : C ≤ M := by dsimp only [M];nlinarith [abs_nonneg T]
+  have hCTM : C*T ≤ M := by dsimp only [M];nlinarith [le_abs_self T]
+  refine ⟨M,by dsimp only [M];positivity,?_⟩
+  intro F hF
+  obtain ⟨hFT,hFY,hFB⟩ := hJets F hF
+  refine ⟨hFT,hFY,?_⟩
+  intro x t ht y hy
+  have h := hFB x t ht y hy
+  exact ⟨h.1.trans hCM,h.2.1.trans hCTM,h.2.2.1.trans hCM,h.2.2.2.trans hCM⟩
+
+end Papers.GeneralFunctional.RevisedEqd.EqdPolynomialJetBoundsDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdPolynomialLiftDraft
+
+open Papers.GeneralFunctional.EqdPolynomialLiftDraft
+
+export _root_.Papers.GeneralFunctional.EqdPolynomialLiftDraft (liftedDirection lifted_direction_measurable lifted_dose_derivative lifted_direction_zero_row_mass lifted_direction_integrable_bounded lifted_quantile_off_support_invariant raw_alpha_off_support_zero)
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialDirectionsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialDirectionsDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialJetBoundsDraft hiding anchor_polynomial_curve_bounds
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialJetBoundsDraft
+
+lemma anchor_lifted_direction_data {X : Type*} [MeasurableSpace X]
+    (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 q : ℝ) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    let γ := eqdQuantileRaw pa q
+    ∃ M : ℝ,0 < M ∧ ∀ F ∈ ({fixedQuantileDirection,movingQuantileDirection} : Set (ℝ → ℝ → ℝ)),
+      let g := liftedDirection F γ
+      Measurable g ∧ Integrable g ((μX.prod intervalReference).prod intervalReference) ∧
+      eLpNorm g ⊤ ((μX.prod intervalReference).prod intervalReference) < ⊤ ∧
+      (∀ x y,y ∈ Icc (0 : ℝ) 1 → ContDiffOn ℝ 1 (fun t => g ((x,t),y)) (Icc (0 : ℝ) 1)) ∧
+      (∀ x t,t ∈ Icc (0 : ℝ) 1 → ContDiffOn ℝ 2 (fun y => g ((x,t),y)) (Icc (0 : ℝ) 1)) ∧
+      (∀ x t,t ∈ Icc (0 : ℝ) 1 → ∀ y ∈ Icc (0 : ℝ) 1,
+        |g ((x,t),y)| ≤ M ∧ |derivWithin (fun v => g ((x,v),y)) (Icc (0 : ℝ) 1) t| ≤ M ∧
+        |derivWithin (fun v => g ((x,t),v)) (Icc (0 : ℝ) 1) y| ≤ M ∧
+        |derivWithin (fun v => derivWithin (fun u => g ((x,t),u)) (Icc (0 : ℝ) 1) v) (Icc (0 : ℝ) 1) y| ≤ M) ∧
+      (∀ x t,t ∈ Icc (0 : ℝ) 1 → (∫ y in (0 : ℝ)..1,g ((x,t),y))=0) := by
+  dsimp only
+  let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+  let γ := eqdQuantileRaw pa q
+  obtain ⟨M,hM,hJets⟩ := anchor_polynomial_curve_bounds μX P p l u CX CY1 CY2 q hq hp hc hb hd hmixed
+  have hpa := eqdAnchorDensity_represents μX P p l u CX CY1 CY2 hp hc hb hd hmixed
+  have hγM := (EqdRawQuantileMeasurableDraft.original_raw_gamma_measurable pa hpa.1 q hq).1
+  obtain ⟨r,hr,_hSmall,hBand⟩ := EqdInvariantMeasurableComponents.anchor_quantile_common_band μX P p l u CX CY1 CY2 q hq hp hc hb hd hmixed
+  have hInterior : ∀ x t,t ∈ Icc (0 : ℝ) 1 → 0 < γ (x,t) ∧ γ (x,t) < 1 := by
+    intro x t ht
+    have h := hBand x t ht
+    constructor <;> linarith
+  refine ⟨M,hM,?_⟩
+  intro F hF
+  have hFM := lifted_direction_measurable γ hγM F hF
+  obtain ⟨hFT,hFY,hFB⟩ := hJets F hF
+  obtain ⟨hFI,hFBound⟩ := lifted_direction_integrable_bounded μX F γ M hFM (fun x t ht y hy => (hFB x t ht y hy).1)
+  refine ⟨hFM,hFI,hFBound,?_,?_,?_,lifted_direction_zero_row_mass γ hInterior F hF⟩
+  · intro x y hy
+    apply (hFT x y hy).congr
+    intro t ht
+    simp only [liftedDirection,if_pos ht]
+  · intro x t ht
+    simpa only [liftedDirection,if_pos ht] using hFY x t ht
+  · intro x t ht y hy
+    have h := hFB x t ht y hy
+    rw [lifted_dose_derivative F γ x t y ht]
+    simpa only [liftedDirection,if_pos ht] using h
+
+end Papers.GeneralFunctional.RevisedEqd.EqdPolynomialLiftDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdPolynomialFeasibleDraft
+
+open Papers.GeneralFunctional.EqdPolynomialFeasibleDraft
+
+export _root_.Papers.GeneralFunctional.EqdPolynomialFeasibleDraft (physical_affine_smooth_domain)
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialDirectionsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialDirectionsDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialLiftDraft hiding anchor_lifted_direction_data
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialLiftDraft
+
+open _root_.Papers.GeneralFunctional.EqdSliceConvexDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdSliceConvexDraft
+
+lemma anchor_polynomial_training_paths {X : Type*} [MeasurableSpace X]
+    (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 q r : ℝ) (hr : 0 < r) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    let ν := (μX.prod intervalReference).prod intervalReference
+    ∃ ct : ℝ,0 < ct ∧ ∀ F ∈ ({fixedQuantileDirection,movingQuantileDirection} : Set (ℝ → ℝ → ℝ)),
+      let g := liftedDirection F (eqdQuantileRaw pa q)
+      ∀ s : ℝ,|s| ≤ ct → ∃ R : ProbabilityMeasure ((X × ℝ) × ℝ),
+        (R : Measure ((X × ℝ) × ℝ)).toSignedMeasure=(P : Measure ((X × ℝ) × ℝ)).toSignedMeasure+s • ν.withDensityᵥ g ∧
+        RepresentsDensity ν R (Definitions.affineDensity pa g s) ∧
+        EqdSmoothDomain l u CX CY1 CY2 (Definitions.affineDensity pa g s) ∧
+        densityDistance ν (Definitions.affineDensity pa g s) pa ≤ ENNReal.ofReal r ∧
+        R ∈ applicationLawClass ν (EqdSmoothDomain l u CX CY1 CY2) pa r (l/2) (2*u) := by
+  let : IsProbabilityMeasure intervalReference := by constructor;simp [intervalReference]
+  dsimp only
+  let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+  let ν := (μX.prod intervalReference).prod intervalReference
+  obtain ⟨M,hM,hData⟩ := anchor_lifted_direction_data μX P p l u CX CY1 CY2 q hq hp hc hb hd hmixed
+  obtain ⟨hpa,_hcpa,_hmpa,hpaB⟩ := eqdAnchorDensity_regular μX P p l u CX CY1 CY2 hp hc hb hd hmixed
+  have hpaRep := eqdAnchorDensity_represents μX P p l u CX CY1 CY2 hp hc hb hd hmixed
+  obtain ⟨ct,hct,hStep⟩ := EqdInvariantPathComponents.common_step l u CX CY1 CY2 (r/l) M M M M
+    hb.1 hb.2.1 hd.1 hd.2.1 hd.2.2.1 (div_pos hr hb.1) hM.le hM.le hM.le hM.le
+  refine ⟨ct,hct,?_⟩
+  intro F hF s hs
+  let g := liftedDirection F (eqdQuantileRaw pa q)
+  obtain ⟨hGM,hGI,_hGNorm,hGT,hGY,hGB,hG0⟩ := hData F hF
+  have hS := hStep s hs
+  have hSmooth := physical_affine_smooth_domain pa g l u CX CY1 CY2 M s hpa
+    (fun x t ht y hy => hpaB x t y ht hy) hGT hGY hGB
+    ⟨hS.1,hS.2.1,hS.2.2.1,hS.2.2.2.1,hS.2.2.2.2.1⟩
+  have hPoints := EqdInvariantPathComponents.reference_points_ae μX
+  have hNonneg : ∀ᵐ o ∂ν,0 ≤ pa o+s*g o := by
+    filter_upwards [hPoints] with o ho
+    exact ((half_pos hb.1).trans_le (((hSmooth o.1.1).2.2 o.1.2 ho.1 o.2 ho.2).1)).le
+  have hZero := EqdInvariantPathComponents.integral_zero_of_outcome_mass_zero μX g hGI hG0
+  obtain ⟨R,hSigned,hRep⟩ := EqdFeasibilityComponents.affine_probability ν P pa g hpaRep hGM hGI hZero s hNonneg
+  have hDistance : densityDistance ν (Definitions.affineDensity pa g s) pa ≤ ENNReal.ofReal r := by
+    apply EqdFeasibilityComponents.infty_bound_of_ae_abs
+    filter_upwards [hPoints] with o ho
+    change |(pa o+s*g o)-pa o| ≤ r
+    rw [show (pa o+s*g o)-pa o=s*g o by ring,abs_mul]
+    have hLast : |s| *M ≤ r := by simpa only [div_mul_cancel₀ r hb.1.ne'] using hS.2.2.2.2.2
+    exact (mul_le_mul_of_nonneg_left (hGB o.1.1 o.1.2 ho.1 o.2 ho.2).1 (abs_nonneg s)).trans hLast
+  have hBounds : ∀ᵐ o ∂ν,l/2 ≤ Definitions.affineDensity pa g s o ∧ Definitions.affineDensity pa g s o ≤ 2*u :=
+    hPoints.mono fun o ho => ⟨((hSmooth o.1.1).2.2 o.1.2 ho.1 o.2 ho.2).1,((hSmooth o.1.1).2.2 o.1.2 ho.1 o.2 ho.2).2.1⟩
+  exact ⟨R,hSigned,hRep,hSmooth,hDistance,Definitions.affineDensity pa g s,hRep,hSmooth,hDistance,hBounds⟩
+
+end Papers.GeneralFunctional.RevisedEqd.EqdPolynomialFeasibleDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdPolynomialFeasibleDraft
+
+open Papers.GeneralFunctional.EqdPolynomialFeasibleDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialDirectionsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialDirectionsDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialLiftDraft hiding anchor_lifted_direction_data
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialLiftDraft
+
+open _root_.Papers.GeneralFunctional.EqdAffinePrefixDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAffinePrefixDraft
+
+lemma anchor_fixed_direction_global_gamma_invariant {X : Type*} [MeasurableSpace X]
+    (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 q r : ℝ) (hr : 0 < r) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    let g := liftedDirection fixedQuantileDirection (eqdQuantileRaw pa q)
+    ∃ ct : ℝ,0 < ct ∧ ∀ s : ℝ,|s| ≤ ct → ∀ z : X × ℝ,
+      eqdQuantileRaw (Definitions.affineDensity pa g s) q z=eqdQuantileRaw pa q z := by
+  dsimp only
+  let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+  let g := liftedDirection fixedQuantileDirection (eqdQuantileRaw pa q)
+  obtain ⟨ct,hct,hPath⟩ := anchor_polynomial_training_paths μX P p l u CX CY1 CY2 q r hr hq hp hc hb hd hmixed
+  obtain ⟨hpa,_hcpa,_hmpa,hpaB⟩ := eqdAnchorDensity_regular μX P p l u CX CY1 CY2 hp hc hb hd hmixed
+  refine ⟨ct,hct,?_⟩
+  intro s hs z
+  by_cases hz : z.2 ∈ Icc (0 : ℝ) 1
+  · obtain ⟨R,_hSigned,_hRep,hSmooth,_hDist,_hClass⟩ := hPath fixedQuantileDirection (by simp) s hs
+    let f := fun y => pa (z,y)
+    have hFC : ContinuousOn f (Icc (0 : ℝ) 1) := ((hpa z.1).2.1 z.2 hz).continuousOn
+    have hPos : ∀ y ∈ Icc (0 : ℝ) 1,0 < f y := fun y hy => hb.1.trans_le (hpaB z.1 z.2 y hz hy).1
+    have hPertPos : ∀ y ∈ Icc (0 : ℝ) 1,
+        0 < f y+s*fixedQuantileDirection (eqdGammaSlice () (fun o : ℝ × ℝ => f o.2) q 0) y := by
+      intro y hy
+      have hP := (half_pos hb.1).trans_le ((hSmooth z.1).2.2 z.2 hz y hy).1
+      simpa only [Definitions.affineDensity,liftedDirection,if_pos hz,eqdQuantileRaw,eqdGammaSlice,eqdMarginal,f] using hP
+    have hInv := fixed_direction_quantile_invariant f q s hFC hPos hq hPertPos
+    simpa only [affineQuantile,eqdQuantileRaw,eqdGammaSlice,eqdMarginal,Definitions.affineDensity,liftedDirection,if_pos hz,zero_mul,add_zero,f,g] using hInv
+  · exact lifted_quantile_off_support_invariant pa fixedQuantileDirection (eqdQuantileRaw pa q) q s z hz
+
+end Papers.GeneralFunctional.RevisedEqd.EqdPolynomialFeasibleDraft
+
+end
+
+section
+
+set_option autoImplicit false
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+open scoped ENNReal NNReal Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdPolynomialSourceNormDraft
+
+open Papers.GeneralFunctional.EqdPolynomialSourceNormDraft
+
+export _root_.Papers.GeneralFunctional.EqdPolynomialSourceNormDraft (source_gauge_finite_of_smooth_endpoint zero_row_signed_marginal probability_marginal_fixed_of_zero_row_path)
+
+open _root_.Papers.GeneralFunctional.WeakTrainingJetDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.WeakTrainingJetDraft
+
+open _root_.Papers.GeneralFunctional.WeakTrainingNormDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.WeakTrainingNormDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialDirectionsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialDirectionsDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialLiftDraft hiding anchor_lifted_direction_data
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialLiftDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialFeasibleDraft hiding anchor_polynomial_training_paths anchor_fixed_direction_global_gamma_invariant
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialFeasibleDraft
+
+lemma anchor_lifted_direction_source_gauge_finite {X : Type*} [MeasurableSpace X]
+    (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 q : ℝ) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    ∀ F ∈ ({fixedQuantileDirection,movingQuantileDirection} : Set (ℝ → ℝ → ℝ)),
+      weakTrainingGauge μX (((μX.prod intervalReference).prod intervalReference).withDensityᵥ
+        (liftedDirection F (eqdQuantileRaw pa q))) < ⊤ := by
+  dsimp only
+  let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+  obtain ⟨ct,hct,hPath⟩ := anchor_polynomial_training_paths μX P p l u CX CY1 CY2 q 1 (by norm_num) hq hp hc hb hd hmixed
+  obtain ⟨_M,_hM,hData⟩ := anchor_lifted_direction_data μX P p l u CX CY1 CY2 q hq hp hc hb hd hmixed
+  have hpa := (eqdAnchorDensity_regular μX P p l u CX CY1 CY2 hp hc hb hd hmixed).1
+  have hpM := (eqdAnchorDensity_represents μX P p l u CX CY1 CY2 hp hc hb hd hmixed).1
+  intro F hF
+  obtain ⟨R,_hSigned,_hRep,hEnd,_hDist,_hClass⟩ := hPath F hF ct (le_of_eq (abs_of_pos hct))
+  obtain ⟨hgM,hgI,hgN,_hGT,_hGY,_hGB,_hG0⟩ := hData F hF
+  exact source_gauge_finite_of_smooth_endpoint μX pa (liftedDirection F (eqdQuantileRaw pa q))
+    l u CX CY1 CY2 ct hct hd.1.le hd.2.1.le hd.2.2.1.le hpM hgM hgI hgN hpa hEnd
+
+lemma anchor_lifted_finite_raw_direction {X : Type*} [MeasurableSpace X]
+    (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 q : ℝ) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    ∀ F ∈ ({fixedQuantileDirection,movingQuantileDirection} : Set (ℝ → ℝ → ℝ)),
+      FiniteRawDirection ((μX.prod intervalReference).prod intervalReference) (μX.prod intervalReference)
+        (weakTrainingGauge μX) (WeakDoseNormDraft.weakDoseGauge μX)
+        (liftedDirection F (eqdQuantileRaw pa q),fun _ => 0) := by
+  let : IsFiniteMeasure intervalReference := by unfold intervalReference;infer_instance
+  dsimp only
+  obtain ⟨_M,_hM,hData⟩ := anchor_lifted_direction_data μX P p l u CX CY1 CY2 q hq hp hc hb hd hmixed
+  have hNorm := anchor_lifted_direction_source_gauge_finite μX P p l u CX CY1 CY2 q hq hp hc hb hd hmixed
+  intro F hF
+  have hD := hData F hF
+  refine ⟨hD.1,hD.2.1,measurable_const,integrable_zero _ _ _,?_⟩
+  have hK0 : (μX.prod intervalReference).withDensityᵥ (fun _ : X × ℝ => (0 : ℝ))=0 := by
+    change (μX.prod intervalReference).withDensityᵥ (0 : X × ℝ → ℝ)=0
+    exact withDensityᵥ_zero
+  simpa only [hK0,WeakDoseNormDraft.gauge_zero,add_zero] using hNorm F hF
+
+end Papers.GeneralFunctional.RevisedEqd.EqdPolynomialSourceNormDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdPolynomialSourceNormDraft
+
+open Papers.GeneralFunctional.EqdPolynomialSourceNormDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialDirectionsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialDirectionsDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialLiftDraft hiding anchor_lifted_direction_data
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialLiftDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialFeasibleDraft hiding anchor_polynomial_training_paths anchor_fixed_direction_global_gamma_invariant
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialFeasibleDraft
+
+lemma anchor_polynomial_no_shift_paths {X : Type*} [MeasurableSpace X]
+    (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 q r : ℝ) (hr : 0 < r) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    let ν := (μX.prod intervalReference).prod intervalReference
+    let Q := trainingMarginal P
+    let laws := applicationLawClass ν (EqdSmoothDomain l u CX CY1 CY2) pa r (l/2) (2*u)
+    ∃ ct : ℝ,0 < ct ∧ ∀ F ∈ ({fixedQuantileDirection,movingQuantileDirection} : Set (ℝ → ℝ → ℝ)),
+      let g := liftedDirection F (eqdQuantileRaw pa q)
+      ∀ s : ℝ,|s| ≤ ct → ∃ R : ProbabilityMeasure ((X × ℝ) × ℝ),
+        (R : Measure ((X × ℝ) × ℝ)).toSignedMeasure=(P : Measure ((X × ℝ) × ℝ)).toSignedMeasure+s • ν.withDensityᵥ g ∧
+        (Q : Measure (X × ℝ)).toSignedMeasure=(Q : Measure (X × ℝ)).toSignedMeasure+
+          s • (μX.prod intervalReference).withDensityᵥ (fun _ : X × ℝ => (0 : ℝ)) ∧
+        RepresentsDensity ν R (Definitions.affineDensity pa g s) ∧ R ∈ laws ∧
+        (R,Q) ∈ noShiftLocalModel laws ∧ Q=trainingMarginal R := by
+  dsimp only
+  obtain ⟨ct,hct,hPath⟩ := anchor_polynomial_training_paths μX P p l u CX CY1 CY2 q r hr hq hp hc hb hd hmixed
+  obtain ⟨_M,_hM,hData⟩ := anchor_lifted_direction_data μX P p l u CX CY1 CY2 q hq hp hc hb hd hmixed
+  refine ⟨ct,hct,?_⟩
+  intro F hF s hs
+  obtain ⟨R,hSigned,hRep,_hSmooth,_hDist,hClass⟩ := hPath F hF s hs
+  obtain ⟨_hgM,hgI,_hgN,_hgT,_hgY,_hgB,hg0⟩ := hData F hF
+  have hMarg := probability_marginal_fixed_of_zero_row_path μX P R _ hgI hg0 s hSigned
+  refine ⟨R,hSigned,?_,hRep,hClass,⟨hClass,hMarg.symm⟩,hMarg.symm⟩
+  have hK0 : (μX.prod intervalReference).withDensityᵥ (fun _ : X × ℝ => (0 : ℝ))=0 := by
+    change (μX.prod intervalReference).withDensityᵥ (0 : X × ℝ → ℝ)=0
+    exact withDensityᵥ_zero
+  simp only [hK0,smul_zero,add_zero]
+
+end Papers.GeneralFunctional.RevisedEqd.EqdPolynomialSourceNormDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdPolynomialSourceNormDraft
+
+open Papers.GeneralFunctional.EqdPolynomialSourceNormDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialDirectionsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialDirectionsDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialLiftDraft hiding anchor_lifted_direction_data
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialLiftDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialFeasibleDraft hiding anchor_polynomial_training_paths anchor_fixed_direction_global_gamma_invariant
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialFeasibleDraft
+
+lemma anchor_polynomial_joint_perturbations {X : Type*} [MeasurableSpace X]
+    (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 q r : ℝ) (hr : 0 < r) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    let ν := (μX.prod intervalReference).prod intervalReference
+    let μZ := μX.prod intervalReference
+    let pSel := anchoredApplicationDensity ν (EqdSmoothDomain l u CX CY1 CY2) P pa
+    let qSel := applicationDensity μZ (fun _ => True)
+    let laws := applicationLawClass ν (EqdSmoothDomain l u CX CY1 CY2) pa r (l/2) (2*u)
+    ∀ F ∈ ({fixedQuantileDirection,movingQuantileDirection} : Set (ℝ → ℝ → ℝ)),
+      let g := liftedDirection F (eqdQuantileRaw pa q)
+      Definitions.JointPerturbation ν μZ pSel qSel (noShiftLocalModel laws) P (trainingMarginal P)
+        (ν.withDensityᵥ g) (μZ.withDensityᵥ (fun _ : X × ℝ => (0 : ℝ))) := by
+  let : IsFiniteMeasure intervalReference := by unfold intervalReference;infer_instance
+  dsimp only
+  let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+  let ν := (μX.prod intervalReference).prod intervalReference
+  let μZ := μX.prod intervalReference
+  let pSel := anchoredApplicationDensity ν (EqdSmoothDomain l u CX CY1 CY2) P pa
+  let qSel := applicationDensity μZ (fun _ => True)
+  obtain ⟨ct,hct,hPaths⟩ := anchor_polynomial_no_shift_paths μX P p l u CX CY1 CY2 q r hr hq hp hc hb hd hmixed
+  obtain ⟨ct0,hct0,hTrain⟩ := anchor_polynomial_training_paths μX P p l u CX CY1 CY2 q r hr hq hp hc hb hd hmixed
+  obtain ⟨_R0,_hSigned0,_hRep0,hSmooth0,_hDist0,_hClass0⟩ := hTrain fixedQuantileDirection (by simp) 0 (by simpa using hct0.le)
+  have hAffZero : Definitions.affineDensity pa (liftedDirection fixedQuantileDirection (eqdQuantileRaw pa q)) 0=pa := by
+    funext o
+    change pa o+0*(liftedDirection fixedQuantileDirection (eqdQuantileRaw pa q)) o=pa o
+    ring
+  have hBaseSmooth : EqdSmoothDomain l u CX CY1 CY2 pa := by
+    rw [hAffZero] at hSmooth0
+    exact hSmooth0
+  have hpa := eqdAnchorDensity_represents μX P p l u CX CY1 CY2 hp hc hb hd hmixed
+  have hSelf : pSel P=pa := by simp [pSel,anchoredApplicationDensity]
+  obtain ⟨_M,_hM,hData⟩ := anchor_lifted_direction_data μX P p l u CX CY1 CY2 q hq hp hc hb hd hmixed
+  intro F hF
+  let g := liftedDirection F (eqdQuantileRaw pa q)
+  obtain ⟨hgM,hgI,hgN,_hgT,_hgY,_hgB,hg0⟩ := hData F hF
+  have hK0 : μZ.withDensityᵥ (fun _ : X × ℝ => (0 : ℝ))=0 := by
+    change μZ.withDensityᵥ (0 : X × ℝ → ℝ)=0
+    exact withDensityᵥ_zero
+  have hZeroLp : eLpNorm (fun _ : X × ℝ => (0 : ℝ)) ⊤ μZ < ⊤ := by
+    change eLpNorm (0 : X × ℝ → ℝ) ⊤ μZ < ⊤
+    rw [eLpNorm_zero]
+    exact ENNReal.zero_lt_top
+  constructor
+  · refine ⟨?_,?_,⟨g,hgM,hgI,rfl,hgN⟩,⟨(fun _ => 0),measurable_const,integrable_zero _ _ _,rfl,hZeroLp⟩⟩
+    · rw [withDensityᵥ_apply hgI MeasurableSet.univ,Measure.restrict_univ,
+        EqdInvariantPathComponents.integral_zero_of_outcome_mass_zero μX g hgI hg0]
+    · rw [hK0]
+      rfl
+  · refine ⟨ct,hct,?_⟩
+    intro s hs
+    obtain ⟨R,hSigned,hTarget,_hRep,hClass,hModel,_hMarg⟩ := hPaths F hF s hs
+    have hSelected := EqdLawPopulationDraft.selected_candidate μX P pa hpa l u CX CY1 CY2 r hBaseSmooth R hClass
+    have hTrainDistance : densityDistance ν (pSel R) (pSel P) < ⊤ := by
+      rw [hSelf]
+      exact hSelected.2.2.trans_lt ENNReal.ofReal_lt_top
+    have hTargetDistance : densityDistance μZ (qSel (trainingMarginal P)) (qSel (trainingMarginal P)) < ⊤ := by
+      change eLpNorm (fun z => qSel (trainingMarginal P) z-qSel (trainingMarginal P) z) ⊤ μZ < ⊤
+      have hZ : (fun z : X × ℝ => qSel (trainingMarginal P) z-qSel (trainingMarginal P) z)=(0 : X × ℝ → ℝ) := by funext z;exact sub_self _
+      rw [hZ,eLpNorm_zero]
+      exact ENNReal.zero_lt_top
+    exact ⟨R,trainingMarginal P,hSigned,hTarget,hModel,hTrainDistance,hTargetDistance⟩
+
+end Papers.GeneralFunctional.RevisedEqd.EqdPolynomialSourceNormDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdModulatedRectanglesDraft
+
+open Papers.GeneralFunctional.EqdModulatedRectanglesDraft
+
+export _root_.Papers.GeneralFunctional.EqdModulatedRectanglesDraft (PhysicalDirectionData PhysicalDirectionData.modulate PhysicalDirectionData.linear raw_smooth_admissible physical_modulated_rectangles PhysicalDirectionData.mono)
+
+open _root_.Papers.GeneralFunctional.EqdSliceConvexDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdSliceConvexDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialDirectionsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialDirectionsDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialLiftDraft hiding anchor_lifted_direction_data
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialLiftDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialFeasibleDraft hiding anchor_polynomial_training_paths anchor_fixed_direction_global_gamma_invariant
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialFeasibleDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialSourceNormDraft hiding anchor_lifted_direction_source_gauge_finite anchor_lifted_finite_raw_direction anchor_polynomial_no_shift_paths anchor_polynomial_joint_perturbations
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialSourceNormDraft
+
+lemma anchor_physical_direction_data {X : Type*} [MeasurableSpace X] (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 q : ℝ) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    ∃ M : ℝ,0 < M ∧ ∀ F ∈ ({fixedQuantileDirection,movingQuantileDirection} : Set (ℝ → ℝ → ℝ)),
+      PhysicalDirectionData μX M (liftedDirection F (eqdQuantileRaw pa q)) := by
+  dsimp only
+  obtain ⟨M,hM,hData⟩ := anchor_lifted_direction_data μX P p l u CX CY1 CY2 q hq hp hc hb hd hmixed
+  refine ⟨M,hM,?_⟩
+  intro F hF
+  obtain ⟨hgM,hgI,_hgN,hgT,hgY,hgB,hg0⟩ := hData F hF
+  exact ⟨hM.le,hgM,hgI,hgT,hgY,hgB,hg0⟩
+
+end Papers.GeneralFunctional.RevisedEqd.EqdModulatedRectanglesDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdPresentationSlicesDraft
+
+open Papers.GeneralFunctional.EqdPresentationSlicesDraft
+
+export _root_.Papers.GeneralFunctional.EqdPresentationSlicesDraft (smooth_slice_integrable)
+
+end Papers.GeneralFunctional.RevisedEqd.EqdPresentationSlicesDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdModulatedRectanglesDraft
+
+open Papers.GeneralFunctional.EqdModulatedRectanglesDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdModulatedRectanglesDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdModulatedRectanglesDraft
+
+open Papers.GeneralFunctional.EqdModulatedRectanglesDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialFeasibleDraft hiding anchor_polynomial_training_paths anchor_fixed_direction_global_gamma_invariant
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialFeasibleDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialSourceNormDraft hiding anchor_lifted_direction_source_gauge_finite anchor_lifted_finite_raw_direction anchor_polynomial_no_shift_paths anchor_polynomial_joint_perturbations
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialSourceNormDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdModulatedRectanglesDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdModulatedRectanglesDraft
+
+open Papers.GeneralFunctional.EqdModulatedRectanglesDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialDirectionsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialDirectionsDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialLiftDraft hiding anchor_lifted_direction_data
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialLiftDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialFeasibleDraft hiding anchor_polynomial_training_paths anchor_fixed_direction_global_gamma_invariant
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialFeasibleDraft
+
+lemma anchor_common_modulated_rectangles {X : Type*} [MeasurableSpace X] (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 q r : ℝ) (hr : 0 < r) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    let qraw := applicationDensity (μX.prod intervalReference) (fun _ => True) (trainingMarginal P)
+    let laws := applicationLawClass ((μX.prod intervalReference).prod intervalReference) (EqdSmoothDomain l u CX CY1 CY2) pa r (l/2) (2*u)
+    ∃ ct : ℝ,0 < ct ∧ ∀ ψ : X → ℝ,Measurable ψ → (∀ x,|ψ x| ≤ 1) →
+      ∀ F G : ℝ → ℝ → ℝ, F ∈ ({fixedQuantileDirection,movingQuantileDirection} : Set (ℝ → ℝ → ℝ)) →
+        G ∈ ({fixedQuantileDirection,movingQuantileDirection} : Set (ℝ → ℝ → ℝ)) →
+      let d : RawDirection (X × ℝ) ℝ := (liftedDirection F (eqdQuantileRaw pa q),0)
+      let e : RawDirection (X × ℝ) ℝ := (liftedDirection G (eqdQuantileRaw pa q),0)
+      PresentedRectangle μX intervalReference intervalReference (eqdSliceClass l u CX CY1 CY2) (noShiftLocalModel laws)
+        P (trainingMarginal P) pa qraw (modulateRaw ψ d) (modulateRaw ψ e) ct ct ∧
+      RegularRectangle μX intervalReference intervalReference (eqdSliceClass l u CX CY1 CY2) (noShiftLocalModel laws)
+        pa qraw r P (trainingMarginal P) pa qraw (modulateRaw ψ d) (modulateRaw ψ e) := by
+  let : IsFiniteMeasure intervalReference := by unfold intervalReference;infer_instance
+  dsimp only
+  let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+  let qraw := applicationDensity (μX.prod intervalReference) (fun _ => True) (trainingMarginal P)
+  obtain ⟨M,hM,hData⟩ := anchor_physical_direction_data μX P p l u CX CY1 CY2 q hq hp hc hb hd hmixed
+  obtain ⟨hBase,_hcpa,_hmpa,hBox⟩ := eqdAnchorDensity_regular μX P p l u CX CY1 CY2 hp hc hb hd hmixed
+  have hpa := eqdAnchorDensity_represents μX P p l u CX CY1 CY2 hp hc hb hd hmixed
+  have hMarg := GeneralUpperBiasComponents.marginal_represents (μX.prod intervalReference) intervalReference P pa hpa
+  have hQ := ApplicationDensityComponents.application_density_represents (μX.prod intervalReference) (fun _ => True) (trainingMarginal P) _ hMarg
+  obtain ⟨ct,hct,hRects⟩ := physical_modulated_rectangles μX P pa qraw l u CX CY1 CY2 r M
+    hb.1 hb.2.1 hd.1 hd.2.1 hd.2.2.1 hr hM.le hpa hQ hBase (fun x t ht y hy => hBox x t y ht hy)
+  refine ⟨ct,hct,?_⟩
+  intro ψ hψ hψB F G hF hG
+  let g := liftedDirection F (eqdQuantileRaw pa q)
+  let h := liftedDirection G (eqdQuantileRaw pa q)
+  have hRes := hRects g h (hData F hF) (hData G hG) ψ hψ hψB
+  have hMod (f : (X × ℝ) × ℝ → ℝ) :
+      modulateRaw ψ (f,(0 : X × ℝ → ℝ))=((fun o => ψ o.1.1*f o),(0 : X × ℝ → ℝ)) := by
+    apply Prod.ext
+    · rfl
+    · funext z
+      change ψ z.1*0=0
+      exact mul_zero _
+  rw [hMod g,hMod h]
+  exact ⟨hRes.1,ct,ct,hct,hct,hRes.1,hRes.2⟩
+
+lemma anchor_polynomial_modulation_paths {X : Type*} [MeasurableSpace X] (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 q r : ℝ) (hr : 0 < r) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    let laws := applicationLawClass ((μX.prod intervalReference).prod intervalReference) (EqdSmoothDomain l u CX CY1 CY2) pa r (l/2) (2*u)
+    ∀ F ∈ ({fixedQuantileDirection,movingQuantileDirection} : Set (ℝ → ℝ → ℝ)),
+      Assumptions.Z1ModulationPath μX intervalReference intervalReference (noShiftLocalModel laws)
+        P (trainingMarginal P) (liftedDirection F (eqdQuantileRaw pa q)) (0 : X × ℝ → ℝ) := by
+  dsimp only
+  obtain ⟨ct,hct,hRects⟩ := anchor_common_modulated_rectangles μX P p l u CX CY1 CY2 q r hr hq hp hc hb hd hmixed
+  intro F hF
+  refine ⟨ct,hct,?_⟩
+  intro ψ hψ hψB
+  dsimp only
+  intro _hG0 _hK0 s hs
+  obtain ⟨R,S,hR,hS,hAd⟩ := (hRects ψ hψ hψB F F hF hF).1 s 0 hs (by simpa using hct.le)
+  refine ⟨R,S,?_,?_,hAd.1⟩
+  · simpa only [zero_smul,add_zero,modulateRaw] using hR
+  · simpa only [zero_smul,add_zero,modulateRaw] using hS
+
+end Papers.GeneralFunctional.RevisedEqd.EqdModulatedRectanglesDraft
+
+end
+
+section
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+open scoped ENNReal NNReal Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdPolynomialTestsDraft
+
+open Papers.GeneralFunctional.EqdPolynomialTestsDraft
+
+export _root_.Papers.GeneralFunctional.EqdPolynomialTestsDraft (indicator_monomials_fibre_total indicator_monomials_total exists_indicator_monomial_pairing_nonzero square_pairing_nonzero_of_linear_pairing exists_polynomial_square_pairing_nonzero shifted_indicator_monomial_contDiff)
+
+open _root_.Papers.GeneralFunctional.EqdLawTestDomainDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawTestDomainDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawDomainLinearDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawDomainLinearDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawScalarDensityDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawScalarDensityDraft
+
+local instance : IsFiniteMeasure intervalReference := by unfold intervalReference;infer_instance
+
+set_option autoImplicit false
+
+end Papers.GeneralFunctional.RevisedEqd.EqdPolynomialTestsDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdPolynomialTestsDraft
+
+open Papers.GeneralFunctional.EqdPolynomialTestsDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdPolynomialTestsDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdPolynomialTestsDraft
+
+open Papers.GeneralFunctional.EqdPolynomialTestsDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdPolynomialTestsDraft
+
+end
+
+section
+
+set_option autoImplicit false
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+open scoped ENNReal NNReal Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdAmplitudeDataDraft
+
+open Papers.GeneralFunctional.EqdAmplitudeDataDraft
+
+export _root_.Papers.GeneralFunctional.EqdAmplitudeDataDraft (DoseAmplitudeData direction_mul_amplitude indicator_monomial_amplitude_data DoseAmplitudeData.shift shifted_indicator_monomial_amplitude_data direction_data_of_smooth_endpoint moving_density_invariant_mul_amplitude raw_alpha_invariant_of_moving_density linear_amplitude_exists quadratic_amplitude_exists)
+
+open _root_.Papers.GeneralFunctional.EqdModulatedRectanglesDraft hiding anchor_physical_direction_data anchor_common_modulated_rectangles anchor_polynomial_modulation_paths
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdModulatedRectanglesDraft
+
+open _root_.Papers.GeneralFunctional.EqdSliceConvexDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdSliceConvexDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdAmplitudeDataDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdAmplitudeDataDraft
+
+open Papers.GeneralFunctional.EqdAmplitudeDataDraft
+
+open _root_.Papers.GeneralFunctional.EqdModulatedRectanglesDraft hiding anchor_physical_direction_data anchor_common_modulated_rectangles anchor_polynomial_modulation_paths
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdModulatedRectanglesDraft
+
+lemma alpha_direction_physical_data {X : Type*} [MeasurableSpace X] (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 q : ℝ) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    ∃ r M : ℝ,0 < r ∧ r ≤ 1/16 ∧ 0 < M ∧ ∃ h : (X × ℝ) × ℝ → ℝ,
+      PhysicalDirectionData μX M h ∧
+      (∀ x t,t ∈ Icc (0 : ℝ) 1 → eqdQuantileRaw pa q (x,t) ∈ Icc (4*r) (1-4*r)) ∧
+      (∀ x t,t ∈ Icc (0 : ℝ) 1 →
+        Assumptions.AlphaInvariantExtension (fun y => pa ((x,t),y)/eqdMarginal pa (x,t))
+          (fun y => h ((x,t),y)/eqdMarginal pa (x,t)) (eqdQuantileRaw pa q (x,t)) (2*r) (1-2*r)) ∧
+      (∀ x t,t ∈ Icc (0 : ℝ) 1 →
+        (∫ y in (0 : ℝ)..eqdQuantileRaw pa q (x,t),h ((x,t),y))=eqdMarginal pa (x,t) ∧
+          0 < eqdMarginal pa (x,t)) := by
+  dsimp only
+  obtain ⟨r,C0,CT,CY,CYY,hr,hsmall,hC0,hCT,hCY,hCYY,hBand,_H,h,hm,hi,_hH,_hnorm,hT,hY,hB,hExt,h0,hPref⟩ :=
+    EqdSmoothDirectionComponents.anchor_smooth_direction μX P p l u CX CY1 CY2 q hq hp hc hb hd hmixed
+  let M := 1+C0+CT+CY+CYY
+  have hM : 0 < M := by dsimp only [M];linarith
+  have hC0M : C0 ≤ M := by dsimp only [M];linarith
+  have hCTM : CT ≤ M := by dsimp only [M];linarith
+  have hCYM : CY ≤ M := by dsimp only [M];linarith
+  have hCYYM : CYY ≤ M := by dsimp only [M];linarith
+  have hData : PhysicalDirectionData μX M h := by
+    refine ⟨hM.le,hm,hi,fun x y _hy => hT x y,fun x t ht => (hY x t ht).contDiffOn,?_,h0⟩
+    intro x t ht y hy
+    have hCaps := hB x t ht y
+    have hWithin := EqdSmoothDirectionComponents.C2_within_jets (fun y => h ((x,t),y)) (hY x t ht) y hy
+    rw [hWithin.1,hWithin.2]
+    exact ⟨hCaps.1.trans hC0M,hCaps.2.1.trans hCTM,hCaps.2.2.1.trans hCYM,hCaps.2.2.2.trans hCYYM⟩
+  exact ⟨r,M,hr,hsmall,hM,h,hData,hBand,hExt,hPref⟩
+
+end Papers.GeneralFunctional.RevisedEqd.EqdAmplitudeDataDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdAmplitudeDataDraft
+
+open Papers.GeneralFunctional.EqdAmplitudeDataDraft
+
+open _root_.Papers.GeneralFunctional.EqdModulatedRectanglesDraft hiding anchor_physical_direction_data anchor_common_modulated_rectangles anchor_polynomial_modulation_paths
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdModulatedRectanglesDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialSourceNormDraft hiding anchor_lifted_direction_source_gauge_finite anchor_lifted_finite_raw_direction anchor_polynomial_no_shift_paths anchor_polynomial_joint_perturbations
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialSourceNormDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialLiftDraft hiding anchor_lifted_direction_data
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialLiftDraft
+
+lemma alpha_invariant_witness_data {X : Type*} [MeasurableSpace X] (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 q : ℝ) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    let ν := (μX.prod intervalReference).prod intervalReference
+    ∃ M : ℝ,0 < M ∧ ∃ h : (X × ℝ) × ℝ → ℝ,
+      PhysicalDirectionData μX M h ∧ WeakTrainingNormDraft.weakTrainingGauge μX (ν.withDensityᵥ h) < ⊤ ∧
+      (∀ x t,t ∈ Icc (0 : ℝ) 1 →
+        (∫ y in (0 : ℝ)..eqdQuantileRaw pa q (x,t),h ((x,t),y))=eqdMarginal pa (x,t) ∧ 0 < eqdMarginal pa (x,t)) ∧
+      ∀ A : X × ℝ → ℝ,∀ B : ℝ,DoseAmplitudeData B A →
+        let hA := fun o : (X × ℝ) × ℝ => A o.1*h o
+        PhysicalDirectionData μX (2*B*M) hA ∧ ∃ c : ℝ,0 < c ∧
+          ∀ w : X × ℝ → ℝ,∀ s : ℝ,|s| ≤ c → ∀ z : X × ℝ,
+            eqdAlphaRaw (Definitions.affineDensity pa hA s) q w z=eqdAlphaRaw pa q w z := by
+  dsimp only
+  let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+  obtain ⟨_H,h,hm,hi,_hH,hN,ct,hct,rawPath,hPin,h0,hPaths,hPref⟩ :=
+    CorEqdAlphaInvariantPerturbation μX P p l u CX CY1 CY2 q hq hp hc hb hd hmixed
+  have hPa := eqdAnchorDensity_represents μX P p l u CX CY1 CY2 hp hc hb hd hmixed
+  have hHalf := (eqdAnchorDensity_regular μX P p l u CX CY1 CY2 hp hc hb hd hmixed).1
+  have hPathSmooth (s : ℝ) (hs : |s| ≤ ct) : EqdSmoothDomain l u CX CY1 CY2 (Definitions.affineDensity pa h s) := by
+    have hSmooth := (hPaths s hs).2.2.1
+    have hEq : rawPath s=Definitions.affineDensity pa h s := hPin s hs
+    rw [hEq] at hSmooth
+    exact hSmooth
+  have hDensity : ∀ s : ℝ,|s| ≤ ct → ∀ x t,t ∈ Icc (0 : ℝ) 1 →
+      Definitions.affineDensity pa h s ((x,t),eqdQuantileRaw (Definitions.affineDensity pa h s) q (x,t))=
+        pa ((x,t),eqdQuantileRaw pa q (x,t)) := by
+    intro s hs
+    have hD := (hPaths s hs).2.2.2
+    have hEq : rawPath s=Definitions.affineDensity pa h s := hPin s hs
+    rw [hEq] at hD
+    exact hD
+  have hAffZero : Definitions.affineDensity pa h 0=pa := by funext o;change pa o+0*h o=pa o;ring
+  have hBase : EqdSmoothDomain l u CX CY1 CY2 pa := by
+    have hBase0 := hPathSmooth 0 (by simpa using hct.le)
+    rw [hAffZero] at hBase0
+    exact hBase0
+  obtain ⟨M,hM,hData⟩ := direction_data_of_smooth_endpoint μX pa h l u CX CY1 CY2 ct hb.1 hct hPa.1 hm hi hBase
+    (hPathSmooth ct (le_of_eq (abs_of_pos hct))) h0
+  have hGauge := source_gauge_finite_of_smooth_endpoint μX pa h l u CX CY1 CY2 ct hct hd.1.le hd.2.1.le hd.2.2.1.le
+    hPa.1 hm hi hN hHalf (hPathSmooth ct (le_of_eq (abs_of_pos hct)))
+  refine ⟨M,hM,h,hData,hGauge,hPref,?_⟩
+  intro A B hA
+  have hProduct := direction_mul_amplitude μX M B h A hData hA
+  obtain ⟨c,hcPos,hDC⟩ := moving_density_invariant_mul_amplitude pa h q ct B hct A hA hDensity
+  refine ⟨hProduct,c,hcPos,?_⟩
+  exact raw_alpha_invariant_of_moving_density μX pa _ q c (2*B*M) l u CX CY1 CY2 hBase hProduct hDC
+
+end Papers.GeneralFunctional.RevisedEqd.EqdAmplitudeDataDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdAmplitudeDataDraft
+
+open Papers.GeneralFunctional.EqdAmplitudeDataDraft
+
+open _root_.Papers.GeneralFunctional.EqdModulatedRectanglesDraft hiding anchor_physical_direction_data anchor_common_modulated_rectangles anchor_polynomial_modulation_paths
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdModulatedRectanglesDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialSourceNormDraft hiding anchor_lifted_direction_source_gauge_finite anchor_lifted_finite_raw_direction anchor_polynomial_no_shift_paths anchor_polynomial_joint_perturbations
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialSourceNormDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialFeasibleDraft hiding anchor_polynomial_training_paths anchor_fixed_direction_global_gamma_invariant
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialFeasibleDraft
+
+lemma physical_direction_source_gauge_finite {X : Type*} [MeasurableSpace X] (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 : ℝ)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p)
+    (M : ℝ) (g : (X × ℝ) × ℝ → ℝ) (hg : PhysicalDirectionData μX M g) :
+    WeakTrainingNormDraft.weakTrainingGauge μX (((μX.prod intervalReference).prod intervalReference).withDensityᵥ g) < ⊤ := by
+  let : IsProbabilityMeasure intervalReference := by constructor;simp [intervalReference]
+  let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+  have hpa := eqdAnchorDensity_represents μX P p l u CX CY1 CY2 hp hc hb hd hmixed
+  obtain ⟨hBase,_hcpa,_hmpa,hBox⟩ := eqdAnchorDensity_regular μX P p l u CX CY1 CY2 hp hc hb hd hmixed
+  have hGN : eLpNorm g ⊤ ((μX.prod intervalReference).prod intervalReference) < ⊤ := by
+    have hLp : MemLp g ⊤ ((μX.prod intervalReference).prod intervalReference) := by
+      apply MemLp.of_bound hg.measurable.aestronglyMeasurable M
+      filter_upwards [EqdInvariantPathComponents.reference_points_ae μX] with o ho
+      simpa only [Real.norm_eq_abs] using (hg.bounds o.1.1 o.1.2 ho.1 o.2 ho.2).1
+    exact hLp.2
+  obtain ⟨ct,hct,hStep⟩ := EqdInvariantPathComponents.common_step l u CX CY1 CY2 1 M M M M
+    hb.1 hb.2.1 hd.1 hd.2.1 hd.2.2.1 (by norm_num) hg.nonneg hg.nonneg hg.nonneg hg.nonneg
+  have hS := hStep ct (le_of_eq (abs_of_pos hct))
+  have hEnd := physical_affine_smooth_domain pa g l u CX CY1 CY2 M ct hBase
+    (fun x t ht y hy => hBox x t y ht hy) hg.treatment hg.outcome hg.bounds
+    ⟨hS.1,hS.2.1,hS.2.2.1,hS.2.2.2.1,hS.2.2.2.2.1⟩
+  exact source_gauge_finite_of_smooth_endpoint μX pa g l u CX CY1 CY2 ct hct hd.1.le hd.2.1.le hd.2.2.1.le
+    hpa.1 hg.measurable hg.integrable hGN hBase hEnd
+
+end Papers.GeneralFunctional.RevisedEqd.EqdAmplitudeDataDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdAmplitudeDataDraft
+
+open Papers.GeneralFunctional.EqdAmplitudeDataDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdAmplitudeDataDraft
+
+end
+
+section
+
+set_option autoImplicit false
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+open scoped ENNReal NNReal Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdAnchorNondegeneracyDraft
+
+open Papers.GeneralFunctional.EqdAnchorNondegeneracyDraft
+
+export _root_.Papers.GeneralFunctional.EqdAnchorNondegeneracyDraft (separately_continuous_physical_square_ae physical_components_equal mixedCoefficient diagonalCoefficient coefficients_measurable rational_coefficient_bounds coefficients_memLp coefficients_not_ae_zero)
+
+lemma anchor_physical_square_ae {X : Type*} [MeasurableSpace X] (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 : ℝ)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    ∀ᵐ x ∂μX,∀ t ∈ Icc (0 : ℝ) 1,∀ y ∈ Icc (0 : ℝ) 1,p ((x,t),y)=pa ((x,t),y) := by
+  let : IsFiniteMeasure intervalReference := by unfold intervalReference;infer_instance
+  dsimp only
+  let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+  have hpa := eqdAnchorDensity_represents μX P p l u CX CY1 CY2 hp hc hb hd hmixed
+  have hSmooth := (eqdAnchorDensity_regular μX P p l u CX CY1 CY2 hp hc hb hd hmixed).1
+  have hEq : p=ᵐ[(μX.prod intervalReference).prod intervalReference] pa :=
+    (ApplicationDensityComponents.density_rn_toReal_ae _ P p hp).symm.trans
+      (ApplicationDensityComponents.density_rn_toReal_ae _ P pa hpa)
+  apply separately_continuous_physical_square_ae μX p pa _ _ _ _ hEq
+  · intro x y hy t ht
+    exact ((hc.1 x y hy t ht).1).continuousWithinAt
+  · intro x t ht y hy
+    exact (hc.2 x t ht y hy).continuousWithinAt
+  · intro x y hy
+    exact ((hSmooth x).1 y hy).continuousOn
+  · intro x t ht
+    exact ((hSmooth x).2.1 t ht).continuousOn
+
+lemma anchor_nondegeneracy_transfer {X : Type*} [MeasurableSpace X] (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 q : ℝ) (w : X × ℝ → ℝ) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    (Assumptions.EqdAlphaNonzero μX p q w ↔ Assumptions.EqdAlphaNonzero μX pa q w) ∧
+    (Assumptions.EqdCurvatureMass μX p q w ↔ Assumptions.EqdCurvatureMass μX pa q w) := by
+  let : IsFiniteMeasure intervalReference := by unfold intervalReference;infer_instance
+  dsimp only
+  let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+  have hPhysical := anchor_physical_square_ae μX P p l u CX CY1 CY2 hp hc hb hd hmixed
+  have hX := (Measure.quasiMeasurePreserving_fst (μ := μX) (ν := intervalReference)).ae hPhysical
+  have hDose := EqdInvariantPathComponents.reference_treatment_ae μX
+  have hAll : ∀ᵐ z ∂μX.prod intervalReference,
+      eqdAlphaRaw p q w z=eqdAlphaRaw pa q w z ∧
+      eqdAlphaRaw p q w z*(derivWithin (fun y => p (z,y)) (Icc (0 : ℝ) 1) (eqdQuantileRaw p q z)/eqdMarginal p z)=
+        eqdAlphaRaw pa q w z*(derivWithin (fun y => pa (z,y)) (Icc (0 : ℝ) 1) (eqdQuantileRaw pa q z)/eqdMarginal pa z) := by
+    filter_upwards [hX,hDose] with z hx hz
+    have h := physical_components_equal p pa w q hq z.1 hx z.2 hz
+    exact ⟨h.2.2.1,by rw [h.2.2.1,h.2.2.2.2,h.2.1]⟩
+  have hAlpha : {z | eqdAlphaRaw p q w z ≠ 0}=ᵐ[μX.prod intervalReference]{z | eqdAlphaRaw pa q w z ≠ 0} := by
+    filter_upwards [hAll] with z hz
+    change (eqdAlphaRaw p q w z ≠ 0)=(eqdAlphaRaw pa q w z ≠ 0)
+    rw [hz.1]
+  have hCurv : {z | eqdAlphaRaw p q w z*(derivWithin (fun y => p (z,y)) (Icc (0 : ℝ) 1) (eqdQuantileRaw p q z)/eqdMarginal p z) ≠ 0}=ᵐ[μX.prod intervalReference]
+      {z | eqdAlphaRaw pa q w z*(derivWithin (fun y => pa (z,y)) (Icc (0 : ℝ) 1) (eqdQuantileRaw pa q z)/eqdMarginal pa z) ≠ 0} := by
+    filter_upwards [hAll] with z hz
+    change (eqdAlphaRaw p q w z*(derivWithin (fun y => p (z,y)) (Icc (0 : ℝ) 1) (eqdQuantileRaw p q z)/eqdMarginal p z) ≠ 0)=
+      (eqdAlphaRaw pa q w z*(derivWithin (fun y => pa (z,y)) (Icc (0 : ℝ) 1) (eqdQuantileRaw pa q z)/eqdMarginal pa z) ≠ 0)
+    rw [hz.2]
+  have hAlphaMeasure := measure_congr hAlpha
+  have hCurvMeasure := measure_congr hCurv
+  unfold Assumptions.EqdAlphaNonzero Assumptions.EqdCurvatureMass
+  rw [hAlphaMeasure,hCurvMeasure]
+  exact ⟨Iff.rfl,Iff.rfl⟩
+
+end Papers.GeneralFunctional.RevisedEqd.EqdAnchorNondegeneracyDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdAnchorNondegeneracyDraft
+
+open Papers.GeneralFunctional.EqdAnchorNondegeneracyDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawPopulationDraft hiding original_anchor_in_smooth_laws
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawPopulationDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawAuxiliaryMeasurableDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawAuxiliaryMeasurableDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawRawQuantileMeasurableDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawRawQuantileMeasurableDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdAnchorNondegeneracyDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdAnchorNondegeneracyDraft
+
+open Papers.GeneralFunctional.EqdAnchorNondegeneracyDraft
+
+lemma original_anchor_coefficients {X : Type*} [MeasurableSpace X] (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 W CW q : ℝ) (w : X × ℝ → ℝ) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p)
+    (hw : Assumptions.EqdWeightSmoothBounded w W CW) (hwm : Assumptions.EqdWeightJointMeasurable w)
+    (hAlpha : Assumptions.EqdAlphaNonzero μX p q w) (hCurv : Assumptions.EqdCurvatureMass μX p q w) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    (Measurable (eqdAlphaRaw pa q w) ∧ MemLp (eqdAlphaRaw pa q w) 2 (μX.prod intervalReference) ∧
+      ¬ eqdAlphaRaw pa q w=ᵐ[μX.prod intervalReference] 0) ∧
+    (Measurable (mixedCoefficient pa q w) ∧ MemLp (mixedCoefficient pa q w) 2 (μX.prod intervalReference) ∧
+      ¬ mixedCoefficient pa q w=ᵐ[μX.prod intervalReference] 0) ∧
+    (Measurable (diagonalCoefficient pa q w) ∧ MemLp (diagonalCoefficient pa q w) 2 (μX.prod intervalReference) ∧
+      ¬ diagonalCoefficient pa q w=ᵐ[μX.prod intervalReference] 0) := by
+  dsimp only
+  let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+  have hPA := eqdAnchorDensity_represents μX P p l u CX CY1 CY2 hp hc hb hd hmixed
+  have hSmooth := (eqdAnchorDensity_regular μX P p l u CX CY1 CY2 hp hc hb hd hmixed).1
+  have hTransfer := anchor_nondegeneracy_transfer μX P p l u CX CY1 CY2 q w hq hp hc hb hd hmixed
+  obtain ⟨hAM,hMM,hDM⟩ := coefficients_measurable pa hPA.1 w l u (CX/2) (CY1/2) (CY2/2) W CW q hSmooth hw hwm hq
+  obtain ⟨hAL,hML,hDL⟩ := coefficients_memLp μX pa hPA.1 w l u (CX/2) (CY1/2) (CY2/2) W CW q hSmooth hb.1 hw hwm hq
+  obtain ⟨hAN,hMN,hDN⟩ := coefficients_not_ae_zero μX pa w l u (CX/2) (CY1/2) (CY2/2) q hSmooth hb.1 hq
+    (hTransfer.1.mp hAlpha) (hTransfer.2.mp hCurv)
+  exact ⟨⟨hAM,hAL,hAN⟩,⟨hMM,hML,hMN⟩,⟨hDM,hDL,hDN⟩⟩
+
+end Papers.GeneralFunctional.RevisedEqd.EqdAnchorNondegeneracyDraft
+
+end
+
+section
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+open scoped ENNReal NNReal Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdTargetHessianDraft
+
+open Papers.GeneralFunctional.EqdTargetHessianDraft
+
+export _root_.Papers.GeneralFunctional.EqdTargetHessianDraft (inner_bound_of_ae three_pairing_bound original_target_second_formula original_reference_hessian_bound original_target_hessian_bound)
+
+end Papers.GeneralFunctional.RevisedEqd.EqdTargetHessianDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdTargetHessianDraft
+
+open Papers.GeneralFunctional.EqdTargetHessianDraft
+
+open _root_.Papers.GeneralFunctional.EqdUniformCoefficientBoundsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdUniformCoefficientBoundsDraft
+
+open _root_.Papers.GeneralFunctional.WeakTrainingNormDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.WeakTrainingNormDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdTargetHessianDraft
+
+end
+
+section
+
+set_option autoImplicit false
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+open scoped ENNReal NNReal Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdActualTargetPairingsDraft
+
+open Papers.GeneralFunctional.EqdActualTargetPairingsDraft
+
+export _root_.Papers.GeneralFunctional.EqdActualTargetPairingsDraft (zero_row_numerator_zero weighted_diagonal_coefficient_of_alpha_first_zero presentationL2_zero inner_eq_integral_of_ae original_target_first_formula original_first_coefficient_version original_zero_row_target_first_integral original_zero_row_target_second_integral density_distance_self_zero fixed_scaled_moving_mixed_coefficient)
+
+open _root_.Papers.GeneralFunctional.EqdModulatedRectanglesDraft hiding anchor_physical_direction_data anchor_common_modulated_rectangles anchor_polynomial_modulation_paths
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdModulatedRectanglesDraft
+
+open _root_.Papers.GeneralFunctional.EqdAmplitudeDataDraft hiding alpha_direction_physical_data alpha_invariant_witness_data physical_direction_source_gauge_finite
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAmplitudeDataDraft
+
+open _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdDenominatorDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdDenominatorDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaDerivativesDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdActualTargetPairingsDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdActualTargetPairingsDraft
+
+open Papers.GeneralFunctional.EqdActualTargetPairingsDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdActualTargetPairingsDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdActualTargetPairingsDraft
+
+open Papers.GeneralFunctional.EqdActualTargetPairingsDraft
+
+open _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdActualTargetPairingsDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdHessianChangeDraft
+
+open Papers.GeneralFunctional.EqdHessianChangeDraft
+
+export _root_.Papers.GeneralFunctional.EqdHessianChangeDraft (original_mixed_coefficient_version)
+
+open _root_.Papers.GeneralFunctional.EqdDenominatorDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdDenominatorDerivativesDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdHessianChangeDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdActualTargetPairingsDraft
+
+open Papers.GeneralFunctional.EqdActualTargetPairingsDraft
+
+open _root_.Papers.GeneralFunctional.EqdModulatedRectanglesDraft hiding anchor_physical_direction_data anchor_common_modulated_rectangles anchor_polynomial_modulation_paths
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdModulatedRectanglesDraft
+
+open _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdDenominatorDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdDenominatorDerivativesDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdActualTargetPairingsDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdActualTargetPairingsDraft
+
+open Papers.GeneralFunctional.EqdActualTargetPairingsDraft
+
+open _root_.Papers.GeneralFunctional.EqdModulatedRectanglesDraft hiding anchor_physical_direction_data anchor_common_modulated_rectangles anchor_polynomial_modulation_paths
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdModulatedRectanglesDraft
+
+open _root_.Papers.GeneralFunctional.EqdAmplitudeDataDraft hiding alpha_direction_physical_data alpha_invariant_witness_data physical_direction_source_gauge_finite
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAmplitudeDataDraft
+
+open _root_.Papers.GeneralFunctional.WeakTrainingNormDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.WeakTrainingNormDraft
+
+lemma anchor_regular_base {X : Type*} [MeasurableSpace X] (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 r : ℝ)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    let qraw := applicationDensity (μX.prod intervalReference) (fun _ => True) (trainingMarginal P)
+    let laws := applicationLawClass ((μX.prod intervalReference).prod intervalReference) (EqdSmoothDomain l u CX CY1 CY2) pa r (l/2) (2*u)
+    RegularBase μX intervalReference intervalReference (eqdSliceClass l u CX CY1 CY2) (noShiftLocalModel laws)
+      pa qraw r P (trainingMarginal P) pa qraw := by
+  let : IsFiniteMeasure intervalReference := by unfold intervalReference;infer_instance
+  dsimp only
+  let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+  let qraw := applicationDensity (μX.prod intervalReference) (fun _ => True) (trainingMarginal P)
+  let ν := (μX.prod intervalReference).prod intervalReference
+  let laws := applicationLawClass ν (EqdSmoothDomain l u CX CY1 CY2) pa r (l/2) (2*u)
+  have hpa := eqdAnchorDensity_represents μX P p l u CX CY1 CY2 hp hc hb hd hmixed
+  obtain ⟨hHalf,_hcpa,_hmpa,hBox⟩ := eqdAnchorDensity_regular μX P p l u CX CY1 CY2 hp hc hb hd hmixed
+  have hFull := EqdLawPopulationDraft.smooth_domain_full_budgets pa l u CX CY1 CY2 hd.1.le hd.2.1.le hd.2.2.1.le hHalf
+  have hDist : densityDistance ν pa pa ≤ ENNReal.ofReal r := by rw [density_distance_self_zero];exact zero_le
+  have hBounds : ∀ᵐ o ∂ν,l/2 ≤ pa o ∧ pa o ≤ 2*u := by
+    filter_upwards [EqdInvariantPathComponents.reference_points_ae μX] with o ho
+    have h := hBox o.1.1 o.1.2 o.2 ho.1 ho.2
+    exact ⟨by linarith [hb.1],by linarith [hb.2.1]⟩
+  have hClass : P ∈ laws := ⟨pa,hpa,hFull,hDist,hBounds⟩
+  have hModel : (P,trainingMarginal P) ∈ noShiftLocalModel laws := ⟨hClass,rfl⟩
+  have hMarg := GeneralUpperBiasComponents.marginal_represents (μX.prod intervalReference) intervalReference P pa hpa
+  have hQ := ApplicationDensityComponents.application_density_represents (μX.prod intervalReference) (fun _ => True) (trainingMarginal P) _ hMarg
+  refine ⟨raw_smooth_admissible μX (noShiftLocalModel laws) P (trainingMarginal P) pa qraw l u CX CY1 CY2 hb.1 hModel hpa hQ hFull,hDist,?_⟩
+  rw [density_distance_self_zero]
+  exact zero_le
+
+lemma physical_finite_raw_direction {X : Type*} [MeasurableSpace X] (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 : ℝ)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p)
+    (M : ℝ) (g : (X × ℝ) × ℝ → ℝ) (hg : PhysicalDirectionData μX M g) :
+    FiniteRawDirection ((μX.prod intervalReference).prod intervalReference) (μX.prod intervalReference)
+      (weakTrainingGauge μX) (WeakDoseNormDraft.weakDoseGauge μX) (g,(0 : X × ℝ → ℝ)) := by
+  let : IsFiniteMeasure intervalReference := by unfold intervalReference;infer_instance
+  have hNorm := physical_direction_source_gauge_finite μX P p l u CX CY1 CY2 hp hc hb hd hmixed M g hg
+  refine ⟨hg.measurable,hg.integrable,measurable_const,integrable_zero _ _ _,?_⟩
+  change weakTrainingGauge μX (((μX.prod intervalReference).prod intervalReference).withDensityᵥ g)+
+    WeakDoseNormDraft.weakDoseGauge μX ((μX.prod intervalReference).withDensityᵥ (0 : X × ℝ → ℝ)) < ⊤
+  rw [withDensityᵥ_zero,WeakDoseNormDraft.gauge_zero,add_zero]
+  exact hNorm
+
+lemma physical_local_directions_and_rectangle {X : Type*} [MeasurableSpace X] (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 r : ℝ) (hr : 0 < r)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p)
+    (M : ℝ) (g h : (X × ℝ) × ℝ → ℝ) (hg : PhysicalDirectionData μX M g) (hh : PhysicalDirectionData μX M h) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    let qraw := applicationDensity (μX.prod intervalReference) (fun _ => True) (trainingMarginal P)
+    let model := noShiftLocalModel (applicationLawClass ((μX.prod intervalReference).prod intervalReference)
+      (EqdSmoothDomain l u CX CY1 CY2) pa r (l/2) (2*u))
+    let d : RawDirection (X × ℝ) ℝ := (g,0)
+    let e : RawDirection (X × ℝ) ℝ := (h,0)
+    LocalDirection μX intervalReference intervalReference (eqdSliceClass l u CX CY1 CY2) model pa qraw
+      (weakTrainingGauge μX) (WeakDoseNormDraft.weakDoseGauge μX) r P (trainingMarginal P) pa qraw d ∧
+    LocalDirection μX intervalReference intervalReference (eqdSliceClass l u CX CY1 CY2) model pa qraw
+      (weakTrainingGauge μX) (WeakDoseNormDraft.weakDoseGauge μX) r P (trainingMarginal P) pa qraw e ∧
+    RegularRectangle μX intervalReference intervalReference (eqdSliceClass l u CX CY1 CY2) model pa qraw r
+      P (trainingMarginal P) pa qraw d e := by
+  let : IsFiniteMeasure intervalReference := by unfold intervalReference;infer_instance
+  dsimp only
+  let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+  let qraw := applicationDensity (μX.prod intervalReference) (fun _ => True) (trainingMarginal P)
+  have hpa := eqdAnchorDensity_represents μX P p l u CX CY1 CY2 hp hc hb hd hmixed
+  obtain ⟨hHalf,_hcpa,_hmpa,hBox⟩ := eqdAnchorDensity_regular μX P p l u CX CY1 CY2 hp hc hb hd hmixed
+  have hMarg := GeneralUpperBiasComponents.marginal_represents (μX.prod intervalReference) intervalReference P pa hpa
+  have hQ := ApplicationDensityComponents.application_density_represents (μX.prod intervalReference) (fun _ => True) (trainingMarginal P) _ hMarg
+  obtain ⟨ct,hct,hRects⟩ := physical_modulated_rectangles μX P pa qraw l u CX CY1 CY2 r M hb.1 hb.2.1 hd.1 hd.2.1 hd.2.2.1 hr hg.nonneg
+    hpa hQ hHalf (fun x t ht y hy => hBox x t y ht hy)
+  have hPair := hRects g h hg hh (fun _ => 1) measurable_const (fun _ => by norm_num)
+  simp only [one_mul] at hPair
+  have hFiniteG := physical_finite_raw_direction μX P p l u CX CY1 CY2 hp hc hb hd hmixed M g hg
+  have hFiniteH := physical_finite_raw_direction μX P p l u CX CY1 CY2 hp hc hb hd hmixed M h hh
+  have hZ : |(0 : ℝ)| ≤ ct := by simpa only [abs_zero] using hct.le
+  refine ⟨?_,?_,ct,ct,hct,hct,hPair.1,hPair.2⟩
+  · refine ⟨hFiniteG,ct,hct,?_⟩
+    intro s hs
+    obtain ⟨R,S,hR,hS,hAd⟩ := hPair.1 s 0 hs hZ
+    have hD := hPair.2 s 0 hs hZ
+    have hRaw : Definitions.twoParameterDensity pa g h s 0=Definitions.affineDensity pa g s := by funext o;change pa o+s*g o+0*h o=pa o+s*g o;ring
+    have hRawQ : Definitions.twoParameterDensity qraw (0 : X × ℝ → ℝ) 0 s 0=Definitions.affineDensity qraw 0 s := by funext z;change qraw z+s*0+0*0=qraw z+s*0;ring
+    rw [hRaw,hRawQ] at hAd hD
+    exact ⟨R,S,by simpa only [zero_smul,add_zero] using hR,by simpa only [zero_smul,add_zero] using hS,hAd,hD.1,hD.2⟩
+  · refine ⟨hFiniteH,ct,hct,?_⟩
+    intro s hs
+    obtain ⟨R,S,hR,hS,hAd⟩ := hPair.1 0 s hZ hs
+    have hD := hPair.2 0 s hZ hs
+    have hRaw : Definitions.twoParameterDensity pa g h 0 s=Definitions.affineDensity pa h s := by funext o;change pa o+0*g o+s*h o=pa o+s*h o;ring
+    have hRawQ : Definitions.twoParameterDensity qraw (0 : X × ℝ → ℝ) 0 0 s=Definitions.affineDensity qraw 0 s := by funext z;change qraw z+0*0+s*0=qraw z+s*0;ring
+    rw [hRaw,hRawQ] at hAd hD
+    exact ⟨R,S,by simpa only [zero_smul,add_zero] using hR,by simpa only [zero_smul,add_zero] using hS,hAd,hD.1,hD.2⟩
+
+end Papers.GeneralFunctional.RevisedEqd.EqdActualTargetPairingsDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdActualTargetPairingsDraft
+
+open Papers.GeneralFunctional.EqdActualTargetPairingsDraft
+
+open _root_.Papers.GeneralFunctional.EqdModulatedRectanglesDraft hiding anchor_physical_direction_data anchor_common_modulated_rectangles anchor_polynomial_modulation_paths
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdModulatedRectanglesDraft
+
+open _root_.Papers.GeneralFunctional.EqdAmplitudeDataDraft hiding alpha_direction_physical_data alpha_invariant_witness_data physical_direction_source_gauge_finite
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAmplitudeDataDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialDirectionsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialDirectionsDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialLiftDraft hiding anchor_lifted_direction_data
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialLiftDraft
+
+open _root_.Papers.GeneralFunctional.WeakTrainingNormDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.WeakTrainingNormDraft
+
+open _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+lemma physical_joint_perturbation {X : Type*} [MeasurableSpace X] (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 r : ℝ) (hr : 0 < r)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p)
+    (M : ℝ) (g : (X × ℝ) × ℝ → ℝ) (hg : PhysicalDirectionData μX M g) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    let ν := (μX.prod intervalReference).prod intervalReference
+    let μZ := μX.prod intervalReference
+    let pSel := anchoredApplicationDensity ν (EqdSmoothDomain l u CX CY1 CY2) P pa
+    let qSel := applicationDensity μZ (fun _ => True)
+    let model := noShiftLocalModel (applicationLawClass ν (EqdSmoothDomain l u CX CY1 CY2) pa r (l/2) (2*u))
+    Definitions.JointPerturbation ν μZ pSel qSel model P (trainingMarginal P)
+      (ν.withDensityᵥ g) (μZ.withDensityᵥ (0 : X × ℝ → ℝ)) := by
+  let : IsFiniteMeasure intervalReference := by unfold intervalReference;infer_instance
+  dsimp only
+  let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+  let ν := (μX.prod intervalReference).prod intervalReference
+  let μZ := μX.prod intervalReference
+  let pSel := anchoredApplicationDensity ν (EqdSmoothDomain l u CX CY1 CY2) P pa
+  let qSel := applicationDensity μZ (fun _ => True)
+  have hpa := eqdAnchorDensity_represents μX P p l u CX CY1 CY2 hp hc hb hd hmixed
+  have hHalf := (eqdAnchorDensity_regular μX P p l u CX CY1 CY2 hp hc hb hd hmixed).1
+  have hFull := EqdLawPopulationDraft.smooth_domain_full_budgets pa l u CX CY1 CY2 hd.1.le hd.2.1.le hd.2.2.1.le hHalf
+  have hSelf : pSel P=pa := by simp [pSel,anchoredApplicationDensity]
+  have hGN : eLpNorm g ⊤ ν < ⊤ := by
+    have hLp : MemLp g ⊤ ν := by
+      apply MemLp.of_bound hg.measurable.aestronglyMeasurable M
+      filter_upwards [EqdInvariantPathComponents.reference_points_ae μX] with o ho
+      simpa only [Real.norm_eq_abs] using (hg.bounds o.1.1 o.1.2 ho.1 o.2 ho.2).1
+    exact hLp.2
+  have hLocal := (physical_local_directions_and_rectangle μX P p l u CX CY1 CY2 r hr hp hc hb hd hmixed M g g hg hg).1
+  constructor
+  · refine ⟨?_,?_,⟨g,hg.measurable,hg.integrable,rfl,hGN⟩,⟨(0 : X × ℝ → ℝ),measurable_const,integrable_zero _ _ _,rfl,?_⟩⟩
+    · rw [withDensityᵥ_apply hg.integrable MeasurableSet.univ,Measure.restrict_univ,
+        EqdInvariantPathComponents.integral_zero_of_outcome_mass_zero μX g hg.integrable hg.row_zero]
+    · rw [withDensityᵥ_zero]
+      rfl
+    · rw [eLpNorm_zero]
+      exact ENNReal.zero_lt_top
+  · obtain ⟨ct,hct,hSeg⟩ := hLocal.2
+    refine ⟨ct,hct,?_⟩
+    intro s hs
+    obtain ⟨R,S,hR,hS,hReg⟩ := hSeg s hs
+    have hTarget : S=trainingMarginal P := by
+      apply Case1FeasibilityComponents.probability_eq_of_signed
+      simpa only [withDensityᵥ_zero,smul_zero,add_zero] using hS
+    subst S
+    have hSelected := EqdLawPopulationDraft.selected_candidate μX P pa hpa l u CX CY1 CY2 r hFull R hReg.1.1.1
+    refine ⟨R,trainingMarginal P,hR,hS,hReg.1.1,?_,?_⟩
+    · change densityDistance ν (pSel R) (pSel P) < ⊤
+      rw [hSelf]
+      exact hSelected.2.2.trans_lt ENNReal.ofReal_lt_top
+    · rw [density_distance_self_zero]
+      exact ENNReal.zero_lt_top
+
+lemma anchor_moving_target_first_pairing {X : Type*} [MeasurableSpace X] (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 W CW q r : ℝ) (w : X × ℝ → ℝ) (hr : 0 < r) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p)
+    (hw : Assumptions.EqdWeightSmoothBounded w W CW) (hwm : Assumptions.EqdWeightJointMeasurable w)
+    (hwb : Assumptions.EqdWeightBoundary w) (B : ℝ) (A : X × ℝ → ℝ) (hA : DoseAmplitudeData B A) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    let v := liftedDirection movingQuantileDirection (eqdQuantileRaw pa q)
+    let d : RawDirection (X × ℝ) ℝ := (fun o => A o.1*v o,0)
+    targetFirstRaw μX intervalReference intervalReference P (trainingMarginal P)
+      (fun R _ => Definitions.EqdTarget μX R q w) d=∫ z,A z*eqdAlphaRaw pa q w z ∂μX.prod intervalReference := by
+  let : IsFiniteMeasure intervalReference := by unfold intervalReference;infer_instance
+  dsimp only
+  let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+  let qraw := applicationDensity (μX.prod intervalReference) (fun _ => True) (trainingMarginal P)
+  let v := liftedDirection movingQuantileDirection (eqdQuantileRaw pa q)
+  let g := fun o : (X × ℝ) × ℝ => A o.1*v o
+  let d : RawDirection (X × ℝ) ℝ := (g,0)
+  have hpa := eqdAnchorDensity_represents μX P p l u CX CY1 CY2 hp hc hb hd hmixed
+  have hHalf := (eqdAnchorDensity_regular μX P p l u CX CY1 CY2 hp hc hb hd hmixed).1
+  have hFull := EqdLawPopulationDraft.smooth_domain_full_budgets pa l u CX CY1 CY2 hd.1.le hd.2.1.le hd.2.2.1.le hHalf
+  obtain ⟨M,_hM,hData⟩ := anchor_physical_direction_data μX P p l u CX CY1 CY2 q hq hp hc hb hd hmixed
+  have hG : PhysicalDirectionData μX (2*B*M) g := direction_mul_amplitude μX M B v A (hData movingQuantileDirection (by simp)) hA
+  have hBase := anchor_regular_base μX P p l u CX CY1 CY2 r hp hc hb hd hmixed
+  have hLocal := (physical_local_directions_and_rectangle μX P p l u CX CY1 CY2 r hr hp hc hb hd hmixed (2*B*M) g g hG hG).1
+  have hFirst := original_zero_row_target_first_integral μX P pa hpa w l u CX CY1 CY2 W CW r r q hFull hb.1 hd.1.le hq hw hwm hwb
+    pa qraw (weakTrainingGauge μX) (WeakDoseNormDraft.weakDoseGauge μX) P (trainingMarginal P) pa qraw d hBase hLocal (2*B*M) hG
+  rw [hFirst,← integral_neg]
+  apply integral_congr_ae
+  filter_upwards [EqdInvariantPathComponents.reference_treatment_ae μX] with z hz
+  let c := eqdQuantileRaw pa q z
+  have hRoot := EqdLawPopulationDraft.physical_quantile_root pa l u CX CY1 CY2 q hFull hb.1 hq z hz
+  have hProfile : (fun y => g (z,y))=(fun y => A z*movingQuantileDirection c y) := by
+    funext y
+    change A z*(if z.2 ∈ Icc (0 : ℝ) 1 then movingQuantileDirection c y else 0)=A z*movingQuantileDirection c y
+    rw [if_pos hz]
+  have hPrefix : (∫ y in (0 : ℝ)..c,g (z,y))=A z := by
+    rw [hProfile,intervalIntegral.integral_const_mul,(moving_direction_moments c hRoot.1).2,mul_one]
+  have hCF : firstCoefficient (fun y => pa (z,y)) (fun y => g (z,y)) q c= -A z/pa (z,c) := by
+    unfold firstCoefficient
+    rw [hG.row_zero z.1 z.2 hz,hPrefix]
+    simp only [mul_zero,zero_sub]
+  change -(firstCoefficient (fun y => pa (z,y)) (fun y => g (z,y)) q c*eqdNumerator pa w z)=A z*eqdAlphaRaw pa q w z
+  rw [hCF]
+  unfold eqdAlphaRaw
+  change -((-A z/pa (z,c))*eqdNumerator pa w z)=A z*(eqdNumerator pa w z/pa (z,c))
+  ring
+
+lemma original_parametric_direction_nonzero {X : Type*} [MeasurableSpace X] (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 W CW q r : ℝ) (w : X × ℝ → ℝ) (hr : 0 < r) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p)
+    (hw : Assumptions.EqdWeightSmoothBounded w W CW) (hwm : Assumptions.EqdWeightJointMeasurable w)
+    (hwb : Assumptions.EqdWeightBoundary w) (hAlpha : Assumptions.EqdAlphaNonzero μX p q w) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    let ν := (μX.prod intervalReference).prod intervalReference
+    let μZ := μX.prod intervalReference
+    let pSel := anchoredApplicationDensity ν (EqdSmoothDomain l u CX CY1 CY2) P pa
+    let qSel := applicationDensity μZ (fun _ => True)
+    let model := noShiftLocalModel (applicationLawClass ν (EqdSmoothDomain l u CX CY1 CY2) pa r (l/2) (2*u))
+    Assumptions.ParametricDirectionNonzero μX intervalReference intervalReference model P (trainingMarginal P)
+      pSel qSel (weakTrainingGauge μX) (WeakDoseNormDraft.weakDoseGauge μX) (fun R _ => Definitions.EqdTarget μX R q w) := by
+  let : IsFiniteMeasure intervalReference := by unfold intervalReference;infer_instance
+  dsimp only
+  let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+  have hpa := eqdAnchorDensity_represents μX P p l u CX CY1 CY2 hp hc hb hd hmixed
+  have hHalf := (eqdAnchorDensity_regular μX P p l u CX CY1 CY2 hp hc hb hd hmixed).1
+  have hAM := (EqdAnchorNondegeneracyDraft.coefficients_measurable pa hpa.1 w l u (CX/2) (CY1/2) (CY2/2) W CW q hHalf hw hwm hq).1
+  have hAL := (EqdAnchorNondegeneracyDraft.coefficients_memLp μX pa hpa.1 w l u (CX/2) (CY1/2) (CY2/2) W CW q hHalf hb.1 hw hwm hq).1
+  have hAP := (EqdAnchorNondegeneracyDraft.anchor_nondegeneracy_transfer μX P p l u CX CY1 CY2 q w hq hp hc hb hd hmixed).1.mp hAlpha
+  have hAN : ¬ eqdAlphaRaw pa q w=ᵐ[μX.prod intervalReference] 0 := by
+    intro hZero
+    change ∀ᵐ z ∂μX.prod intervalReference,eqdAlphaRaw pa q w z=0 at hZero
+    have hNull : (μX.prod intervalReference) {z | eqdAlphaRaw pa q w z ≠ 0}=0 := ae_iff.mp hZero
+    exact (hAP : 0 < (μX.prod intervalReference) {z | eqdAlphaRaw pa q w z ≠ 0}).ne' hNull
+  obtain ⟨B,_hB,A,hA,hPair⟩ := linear_amplitude_exists μX (eqdAlphaRaw pa q w) hAM hAL hAN
+  obtain ⟨M,_hM,hData⟩ := anchor_physical_direction_data μX P p l u CX CY1 CY2 q hq hp hc hb hd hmixed
+  let v := liftedDirection movingQuantileDirection (eqdQuantileRaw pa q)
+  let g := fun o : (X × ℝ) × ℝ => A o.1*v o
+  have hG : PhysicalDirectionData μX (2*B*M) g := direction_mul_amplitude μX M B v A (hData movingQuantileDirection (by simp)) hA
+  refine ⟨(g,(0 : X × ℝ → ℝ)),physical_finite_raw_direction μX P p l u CX CY1 CY2 hp hc hb hd hmixed _ g hG,
+    physical_joint_perturbation μX P p l u CX CY1 CY2 r hr hp hc hb hd hmixed _ g hG,?_⟩
+  rw [anchor_moving_target_first_pairing μX P p l u CX CY1 CY2 W CW q r w hr hq hp hc hb hd hmixed hw hwm hwb B A hA]
+  exact hPair
+
+end Papers.GeneralFunctional.RevisedEqd.EqdActualTargetPairingsDraft
+
+end
+
+section
+
+set_option autoImplicit false
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+open scoped ENNReal NNReal Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdActualTargetPairingsDraft
+
+open Papers.GeneralFunctional.EqdActualTargetPairingsDraft
+
+open _root_.Papers.GeneralFunctional.EqdModulatedRectanglesDraft hiding anchor_physical_direction_data anchor_common_modulated_rectangles anchor_polynomial_modulation_paths
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdModulatedRectanglesDraft
+
+open _root_.Papers.GeneralFunctional.EqdAmplitudeDataDraft hiding alpha_direction_physical_data alpha_invariant_witness_data physical_direction_source_gauge_finite
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAmplitudeDataDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialDirectionsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialDirectionsDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialLiftDraft hiding anchor_lifted_direction_data
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialLiftDraft
+
+open _root_.Papers.GeneralFunctional.WeakTrainingNormDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.WeakTrainingNormDraft
+
+open _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdDenominatorDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdDenominatorDerivativesDraft
+
+lemma anchor_fixed_moving_target_second_pairing {X : Type*} [MeasurableSpace X] (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 W CW q r : ℝ) (w : X × ℝ → ℝ) (hr : 0 < r) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p)
+    (hw : Assumptions.EqdWeightSmoothBounded w W CW) (hwm : Assumptions.EqdWeightJointMeasurable w)
+    (hwb : Assumptions.EqdWeightBoundary w) (B : ℝ) (A : X × ℝ → ℝ) (hA : DoseAmplitudeData B A) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    let v0 := liftedDirection fixedQuantileDirection (eqdQuantileRaw pa q)
+    let v1 := liftedDirection movingQuantileDirection (eqdQuantileRaw pa q)
+    let d : RawDirection (X × ℝ) ℝ := (v0,0)
+    let e : RawDirection (X × ℝ) ℝ := (fun o => A o.1*v1 o,0)
+    targetSecondRaw μX intervalReference intervalReference P (trainingMarginal P)
+      (fun R _ => Definitions.EqdTarget μX R q w) d e=
+        ∫ z,A z*EqdAnchorNondegeneracyDraft.mixedCoefficient pa q w z ∂μX.prod intervalReference := by
+  let : IsFiniteMeasure intervalReference := by unfold intervalReference;infer_instance
+  dsimp only
+  let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+  let qraw := applicationDensity (μX.prod intervalReference) (fun _ => True) (trainingMarginal P)
+  let v0 := liftedDirection fixedQuantileDirection (eqdQuantileRaw pa q)
+  let v1 := liftedDirection movingQuantileDirection (eqdQuantileRaw pa q)
+  let g := fun o : (X × ℝ) × ℝ => A o.1*v1 o
+  let d : RawDirection (X × ℝ) ℝ := (v0,0)
+  let e : RawDirection (X × ℝ) ℝ := (g,0)
+  have hpa := eqdAnchorDensity_represents μX P p l u CX CY1 CY2 hp hc hb hd hmixed
+  have hHalf := (eqdAnchorDensity_regular μX P p l u CX CY1 CY2 hp hc hb hd hmixed).1
+  have hFull := EqdLawPopulationDraft.smooth_domain_full_budgets pa l u CX CY1 CY2 hd.1.le hd.2.1.le hd.2.2.1.le hHalf
+  obtain ⟨M,_hM,hData⟩ := anchor_physical_direction_data μX P p l u CX CY1 CY2 q hq hp hc hb hd hmixed
+  have hV : PhysicalDirectionData μX M v0 := hData fixedQuantileDirection (by simp)
+  have hG : PhysicalDirectionData μX (2*B*M) g := direction_mul_amplitude μX M B v1 A (hData movingQuantileDirection (by simp)) hA
+  have hVG := physical_local_directions_and_rectangle μX P p l u CX CY1 CY2 r hr hp hc hb hd hmixed
+    (max M (2*B*M)) v0 g
+    (PhysicalDirectionData.mono μX M (max M (2*B*M)) v0 hV (le_max_left _ _))
+    (PhysicalDirectionData.mono μX (2*B*M) (max M (2*B*M)) g hG (le_max_right _ _))
+  have hBase := anchor_regular_base μX P p l u CX CY1 CY2 r hp hc hb hd hmixed
+  have hSecond := original_zero_row_target_second_integral μX P pa hpa w l u CX CY1 CY2 W CW r r q hFull hb.1 hd.1.le hq hw hwm hwb
+    pa qraw (weakTrainingGauge μX) (WeakDoseNormDraft.weakDoseGauge μX) P (trainingMarginal P) pa qraw d e hBase hVG.1 hVG.2.1 hVG.2.2 M (2*B*M) hV hG
+  rw [hSecond,← integral_neg]
+  apply integral_congr_ae
+  filter_upwards [EqdInvariantPathComponents.reference_treatment_ae μX] with z hz
+  let c := eqdQuantileRaw pa q z
+  have hRoot := EqdLawPopulationDraft.physical_quantile_root pa l u CX CY1 CY2 q hFull hb.1 hq z hz
+  have hDen : pa (z,c) ≠ 0 := ((half_pos hb.1).trans_le hRoot.2.2.1).ne'
+  have hProfile0 : (fun y => v0 (z,y))=fixedQuantileDirection c := by
+    funext y
+    change (if z.2 ∈ Icc (0 : ℝ) 1 then fixedQuantileDirection c y else 0)=fixedQuantileDirection c y
+    rw [if_pos hz]
+  have hProfile1 : (fun y => g (z,y))=(fun y => A z*movingQuantileDirection c y) := by
+    funext y
+    change A z*(if z.2 ∈ Icc (0 : ℝ) 1 then movingQuantileDirection c y else 0)=A z*movingQuantileDirection c y
+    rw [if_pos hz]
+  change -(quantileMixedCoefficient (fun y => pa (z,y)) (fun y => v0 (z,y)) (fun y => g (z,y)) q c*eqdNumerator pa w z)=_
+  rw [hProfile0,hProfile1,fixed_scaled_moving_mixed_coefficient (fun y => pa (z,y)) q c (A z) hRoot.1 hDen]
+  unfold EqdAnchorNondegeneracyDraft.mixedCoefficient eqdAlphaRaw
+  change -((-A z/(4*pa (z,c)^2))*eqdNumerator pa w z)=A z*((eqdNumerator pa w z/pa (z,c))/(4*pa (z,c)))
+  field_simp
+
+end Papers.GeneralFunctional.RevisedEqd.EqdActualTargetPairingsDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdActualTargetPairingsDraft
+
+open Papers.GeneralFunctional.EqdActualTargetPairingsDraft
+
+open _root_.Papers.GeneralFunctional.EqdModulatedRectanglesDraft hiding anchor_physical_direction_data anchor_common_modulated_rectangles anchor_polynomial_modulation_paths
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdModulatedRectanglesDraft
+
+open _root_.Papers.GeneralFunctional.EqdAmplitudeDataDraft hiding alpha_direction_physical_data alpha_invariant_witness_data physical_direction_source_gauge_finite
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAmplitudeDataDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialDirectionsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialDirectionsDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialLiftDraft hiding anchor_lifted_direction_data
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialLiftDraft
+
+lemma original_mixed_curvature_amplitude_exists {X : Type*} [MeasurableSpace X] (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 W CW q r : ℝ) (w : X × ℝ → ℝ) (hr : 0 < r) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p)
+    (hw : Assumptions.EqdWeightSmoothBounded w W CW) (hwm : Assumptions.EqdWeightJointMeasurable w)
+    (hwb : Assumptions.EqdWeightBoundary w) (hAlpha : Assumptions.EqdAlphaNonzero μX p q w)
+    (hCurv : Assumptions.EqdCurvatureMass μX p q w) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    let v0 := liftedDirection fixedQuantileDirection (eqdQuantileRaw pa q)
+    let v1 := liftedDirection movingQuantileDirection (eqdQuantileRaw pa q)
+    ∃ B : ℝ,0 < B ∧ ∃ A : X × ℝ → ℝ,DoseAmplitudeData B A ∧
+      targetSecondRaw μX intervalReference intervalReference P (trainingMarginal P)
+        (fun R _ => Definitions.EqdTarget μX R q w) (v0,(0 : X × ℝ → ℝ)) (fun o => A o.1*v1 o,0) ≠ 0 := by
+  dsimp only
+  have hCoeff := EqdAnchorNondegeneracyDraft.original_anchor_coefficients μX P p l u CX CY1 CY2 W CW q w hq hp hc hb hd hmixed hw hwm hAlpha hCurv
+  obtain ⟨B,hB,A,hA,hPair⟩ := linear_amplitude_exists μX _ hCoeff.2.1.1 hCoeff.2.1.2.1 hCoeff.2.1.2.2
+  refine ⟨B,hB,A,hA,?_⟩
+  rw [anchor_fixed_moving_target_second_pairing μX P p l u CX CY1 CY2 W CW q r w hr hq hp hc hb hd hmixed hw hwm hwb B A hA]
+  exact hPair
+
+end Papers.GeneralFunctional.RevisedEqd.EqdActualTargetPairingsDraft
+
+end
+
+section
+
+set_option autoImplicit false
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+open scoped ENNReal NNReal Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdActualTargetPairingsDraft
+
+open Papers.GeneralFunctional.EqdActualTargetPairingsDraft
+
+open _root_.Papers.GeneralFunctional.EqdModulatedRectanglesDraft hiding anchor_physical_direction_data anchor_common_modulated_rectangles anchor_polynomial_modulation_paths
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdModulatedRectanglesDraft
+
+open _root_.Papers.GeneralFunctional.EqdAmplitudeDataDraft hiding alpha_direction_physical_data alpha_invariant_witness_data physical_direction_source_gauge_finite
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAmplitudeDataDraft
+
+open _root_.Papers.GeneralFunctional.WeakTrainingNormDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.WeakTrainingNormDraft
+
+open _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdDenominatorDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdDenominatorDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaDerivativesDraft
+
+lemma anchor_alpha_first_zero_of_invariance {X : Type*} [MeasurableSpace X] (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 W CW q r : ℝ) (w : X × ℝ → ℝ) (hr : 0 < r) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p)
+    (hw : Assumptions.EqdWeightSmoothBounded w W CW)
+    (M : ℝ) (g : (X × ℝ) × ℝ → ℝ) (hG : PhysicalDirectionData μX M g)
+    (c : ℝ) (hcPos : 0 < c)
+    (hInv : ∀ s : ℝ,|s| ≤ c → ∀ z : X × ℝ,
+      eqdAlphaRaw (Definitions.affineDensity (eqdAnchorDensity μX P l u CX CY1 CY2) g s) q w z=
+        eqdAlphaRaw (eqdAnchorDensity μX P l u CX CY1 CY2) q w z) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    ∀ᵐ z ∂μX.prod intervalReference,
+      alphaFirstCoefficient (fun y => pa (z,y)) (fun y => g (z,y)) q (eqdNumerator pa w z) 0
+        (eqdQuantileRaw pa q z)=0 := by
+  let : IsFiniteMeasure intervalReference := by unfold intervalReference;infer_instance
+  dsimp only
+  let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+  let qraw := applicationDensity (μX.prod intervalReference) (fun _ => True) (trainingMarginal P)
+  let model := noShiftLocalModel (applicationLawClass ((μX.prod intervalReference).prod intervalReference)
+    (EqdSmoothDomain l u CX CY1 CY2) pa r (l/2) (2*u))
+  let d : RawDirection (X × ℝ) ℝ := (g,0)
+  let η := rawAlpha (eqdAlphaSlice q w)
+  have hBase := anchor_regular_base μX P p l u CX CY1 CY2 r hp hc hb hd hmixed
+  have hLocal := (physical_local_directions_and_rectangle μX P p l u CX CY1 CY2 r hr hp hc hb hd hmixed M g g hG hG).1
+  have hRaw := EqdRawAlphaDerivativesDraft.original_local_directions_raw_alpha_derivatives μX l u CX CY1 CY2 r W CW q hb.1 hq w hw
+    model pa qraw (weakTrainingGauge μX) (WeakDoseNormDraft.weakDoseGauge μX) P (trainingMarginal P) pa qraw d d hBase hLocal hLocal
+  have hRawZ := (Measure.quasiMeasurePreserving_fst (μ := μX) (ν := intervalReference)).ae hRaw
+  have hNum := zero_row_numerator_zero μX M g hG w
+  filter_upwards [hRawZ,EqdInvariantPathComponents.reference_treatment_ae μX] with z hz ht
+  have hVersion := (hz z.2 ht).1
+  have hZero : rawFirst η pa qraw d z=0 := by
+    unfold rawFirst
+    have hNear : (fun s => η (Definitions.affineDensity pa d.1 s) (Definitions.affineDensity qraw d.2 s) z)=ᶠ[𝓝 (0 : ℝ)]
+        (fun _ : ℝ => eqdAlphaRaw pa q w z) := by
+      filter_upwards [Ioo_mem_nhds (neg_neg_of_pos hcPos) hcPos] with s hs
+      exact hInv s (abs_le.mpr ⟨hs.1.le,hs.2.le⟩) z
+    rw [hNear.deriv_eq]
+    exact deriv_const _ _
+  rw [hZero] at hVersion
+  change (0 : ℝ)=alphaFirstCoefficient (fun y => pa (z,y)) (fun y => g (z,y)) q (eqdNumerator pa w z)
+    (eqdNumerator g w z) (eqdQuantileRaw pa q z) at hVersion
+  rw [hNum] at hVersion
+  exact hVersion.symm
+
+lemma anchor_invariant_diagonal_target_second_pairing {X : Type*} [MeasurableSpace X] (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 W CW q r : ℝ) (w : X × ℝ → ℝ) (hr : 0 < r) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p)
+    (hw : Assumptions.EqdWeightSmoothBounded w W CW) (hwm : Assumptions.EqdWeightJointMeasurable w)
+    (hwb : Assumptions.EqdWeightBoundary w)
+    (M : ℝ) (g : (X × ℝ) × ℝ → ℝ) (hG : PhysicalDirectionData μX M g)
+    (A : X × ℝ → ℝ)
+    (hPrefix : ∀ z : X × ℝ,z.2 ∈ Icc (0 : ℝ) 1 →
+      (∫ y in (0 : ℝ)..eqdQuantileRaw (eqdAnchorDensity μX P l u CX CY1 CY2) q z,g (z,y))=
+        A z*eqdMarginal (eqdAnchorDensity μX P l u CX CY1 CY2) z)
+    (c : ℝ) (hcPos : 0 < c)
+    (hInv : ∀ s : ℝ,|s| ≤ c → ∀ z : X × ℝ,
+      eqdAlphaRaw (Definitions.affineDensity (eqdAnchorDensity μX P l u CX CY1 CY2) g s) q w z=
+        eqdAlphaRaw (eqdAnchorDensity μX P l u CX CY1 CY2) q w z) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    let d : RawDirection (X × ℝ) ℝ := (g,0)
+    targetSecondRaw μX intervalReference intervalReference P (trainingMarginal P)
+      (fun R _ => Definitions.EqdTarget μX R q w) d d=
+        ∫ z,(A z)^2*EqdAnchorNondegeneracyDraft.diagonalCoefficient pa q w z ∂μX.prod intervalReference := by
+  let : IsFiniteMeasure intervalReference := by unfold intervalReference;infer_instance
+  dsimp only
+  let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+  let qraw := applicationDensity (μX.prod intervalReference) (fun _ => True) (trainingMarginal P)
+  let d : RawDirection (X × ℝ) ℝ := (g,0)
+  have hpa := eqdAnchorDensity_represents μX P p l u CX CY1 CY2 hp hc hb hd hmixed
+  have hHalf := (eqdAnchorDensity_regular μX P p l u CX CY1 CY2 hp hc hb hd hmixed).1
+  have hFull := EqdLawPopulationDraft.smooth_domain_full_budgets pa l u CX CY1 CY2 hd.1.le hd.2.1.le hd.2.2.1.le hHalf
+  have hBase := anchor_regular_base μX P p l u CX CY1 CY2 r hp hc hb hd hmixed
+  have hLocal := physical_local_directions_and_rectangle μX P p l u CX CY1 CY2 r hr hp hc hb hd hmixed M g g hG hG
+  have hSecond := original_zero_row_target_second_integral μX P pa hpa w l u CX CY1 CY2 W CW r r q hFull hb.1 hd.1.le hq hw hwm hwb
+    pa qraw (weakTrainingGauge μX) (WeakDoseNormDraft.weakDoseGauge μX) P (trainingMarginal P) pa qraw d d hBase hLocal.1 hLocal.2.1 hLocal.2.2 M M hG hG
+  have hZero := anchor_alpha_first_zero_of_invariance μX P p l u CX CY1 CY2 W CW q r w hr hq hp hc hb hd hmixed hw M g hG c hcPos hInv
+  rw [hSecond,← integral_neg]
+  apply integral_congr_ae
+  filter_upwards [hZero,EqdInvariantPathComponents.reference_treatment_ae μX] with z hz ht
+  let y := eqdQuantileRaw pa q z
+  let f := fun v => pa (z,v)
+  let h := fun v => g (z,v)
+  have hRoot := EqdLawPopulationDraft.physical_quantile_root pa l u CX CY1 CY2 q hFull hb.1 hq z ht
+  have hDen : f y ≠ 0 := ((half_pos hb.1).trans_le hRoot.2.2.1).ne'
+  have hMarg : eqdMarginal pa z ≠ 0 := ((half_pos hb.1).trans_le
+    (EqdLawPopulationDraft.physical_marginal_bounds pa l u CX CY1 CY2 hFull z ht).1).ne'
+  have hFirst : firstCoefficient f h q y= -(A z*eqdMarginal pa z)/f y := by
+    unfold firstCoefficient
+    rw [hG.row_zero z.1 z.2 ht,hPrefix z ht]
+    simp only [mul_zero,zero_sub]
+    rfl
+  have hWeighted := weighted_diagonal_coefficient_of_alpha_first_zero f h q (eqdNumerator pa w z) y hDen hz
+  change -(quantileMixedCoefficient f h h q y*eqdNumerator pa w z)=_
+  rw [mul_comm (quantileMixedCoefficient f h h q y),hWeighted,hFirst]
+  unfold EqdAnchorNondegeneracyDraft.diagonalCoefficient eqdAlphaRaw
+  change -(eqdNumerator pa w z*(derivWithin f (Icc (0 : ℝ) 1) y/f y)*(-(A z*eqdMarginal pa z)/f y)^2)=
+    (A z)^2*(-((eqdNumerator pa w z/f y)*(derivWithin f (Icc (0 : ℝ) 1) y/eqdMarginal pa z))*((eqdMarginal pa z)^3/(f y)^2))
+  field_simp
+
+end Papers.GeneralFunctional.RevisedEqd.EqdActualTargetPairingsDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdActualTargetPairingsDraft
+
+open Papers.GeneralFunctional.EqdActualTargetPairingsDraft
+
+open _root_.Papers.GeneralFunctional.EqdModulatedRectanglesDraft hiding anchor_physical_direction_data anchor_common_modulated_rectangles anchor_polynomial_modulation_paths
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdModulatedRectanglesDraft
+
+open _root_.Papers.GeneralFunctional.EqdAmplitudeDataDraft hiding alpha_direction_physical_data alpha_invariant_witness_data physical_direction_source_gauge_finite
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAmplitudeDataDraft
+
+lemma original_diagonal_curvature_witness {X : Type*} [MeasurableSpace X] (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 W CW q r : ℝ) (w : X × ℝ → ℝ) (hr : 0 < r) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p)
+    (hw : Assumptions.EqdWeightSmoothBounded w W CW) (hwm : Assumptions.EqdWeightJointMeasurable w)
+    (hwb : Assumptions.EqdWeightBoundary w) (hAlpha : Assumptions.EqdAlphaNonzero μX p q w)
+    (hCurv : Assumptions.EqdCurvatureMass μX p q w) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    ∃ M : ℝ,0 < M ∧ ∃ g : (X × ℝ) × ℝ → ℝ,PhysicalDirectionData μX M g ∧
+      ∃ c : ℝ,0 < c ∧
+        (∀ s : ℝ,|s| ≤ c → ∀ z : X × ℝ,
+          eqdAlphaRaw (Definitions.affineDensity pa g s) q w z=eqdAlphaRaw pa q w z) ∧
+        targetSecondRaw μX intervalReference intervalReference P (trainingMarginal P)
+          (fun R _ => Definitions.EqdTarget μX R q w) (g,(0 : X × ℝ → ℝ)) (g,0) ≠ 0 := by
+  dsimp only
+  let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+  have hCoeff := EqdAnchorNondegeneracyDraft.original_anchor_coefficients μX P p l u CX CY1 CY2 W CW q w hq hp hc hb hd hmixed hw hwm hAlpha hCurv
+  obtain ⟨B,hB,A,hA,hPair⟩ := quadratic_amplitude_exists μX _ hCoeff.2.2.1 hCoeff.2.2.2.1 hCoeff.2.2.2.2
+  obtain ⟨M,hM,h,hH,_hGauge,hPrefix,hTest⟩ := alpha_invariant_witness_data μX P p l u CX CY1 CY2 q hq hp hc hb hd hmixed
+  obtain ⟨hG,c,hcPos,hInv⟩ := hTest A B hA
+  let g := fun o : (X × ℝ) × ℝ => A o.1*h o
+  have hGP : ∀ z : X × ℝ,z.2 ∈ Icc (0 : ℝ) 1 →
+      (∫ y in (0 : ℝ)..eqdQuantileRaw pa q z,g (z,y))=A z*eqdMarginal pa z := by
+    intro z hz
+    change (∫ y in (0 : ℝ)..eqdQuantileRaw pa q z,A z*h (z,y))=A z*eqdMarginal pa z
+    rw [intervalIntegral.integral_const_mul,(hPrefix z.1 z.2 hz).1]
+  refine ⟨2*B*M,by positivity,g,hG,c,hcPos,hInv w,?_⟩
+  rw [anchor_invariant_diagonal_target_second_pairing μX P p l u CX CY1 CY2 W CW q r w hr hq hp hc hb hd hmixed hw hwm hwb
+    (2*B*M) g hG A hGP c hcPos (hInv w)]
+  exact hPair
+
+end Papers.GeneralFunctional.RevisedEqd.EqdActualTargetPairingsDraft
+
+end
+
+section
+
+set_option autoImplicit false
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+open scoped ENNReal NNReal Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdActualTargetPairingsDraft
+
+open Papers.GeneralFunctional.EqdActualTargetPairingsDraft
+
+open _root_.Papers.GeneralFunctional.EqdModulatedRectanglesDraft hiding anchor_physical_direction_data anchor_common_modulated_rectangles anchor_polynomial_modulation_paths
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdModulatedRectanglesDraft
+
+open _root_.Papers.GeneralFunctional.EqdAmplitudeDataDraft hiding alpha_direction_physical_data alpha_invariant_witness_data physical_direction_source_gauge_finite
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAmplitudeDataDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialDirectionsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialDirectionsDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialLiftDraft hiding anchor_lifted_direction_data
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialLiftDraft
+
+open _root_.Papers.GeneralFunctional.WeakTrainingNormDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.WeakTrainingNormDraft
+
+lemma original_parametric_physical_witness {X : Type*} [MeasurableSpace X] (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 W CW q r : ℝ) (w : X × ℝ → ℝ) (hr : 0 < r) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p)
+    (hw : Assumptions.EqdWeightSmoothBounded w W CW) (hwm : Assumptions.EqdWeightJointMeasurable w)
+    (hwb : Assumptions.EqdWeightBoundary w) (hAlpha : Assumptions.EqdAlphaNonzero μX p q w)
+    (hCurv : Assumptions.EqdCurvatureMass μX p q w) :
+    ∃ M : ℝ,0 < M ∧ ∃ g : (X × ℝ) × ℝ → ℝ,PhysicalDirectionData μX M g ∧
+      targetFirstRaw μX intervalReference intervalReference P (trainingMarginal P)
+        (fun R _ => Definitions.EqdTarget μX R q w) (g,(0 : X × ℝ → ℝ)) ≠ 0 := by
+  have hCoeff := EqdAnchorNondegeneracyDraft.original_anchor_coefficients μX P p l u CX CY1 CY2 W CW q w hq hp hc hb hd hmixed hw hwm hAlpha hCurv
+  obtain ⟨B,hB,A,hA,hPair⟩ := linear_amplitude_exists μX _ hCoeff.1.1 hCoeff.1.2.1 hCoeff.1.2.2
+  obtain ⟨M,hM,hData⟩ := anchor_physical_direction_data μX P p l u CX CY1 CY2 q hq hp hc hb hd hmixed
+  let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+  let v := liftedDirection movingQuantileDirection (eqdQuantileRaw pa q)
+  let g := fun o : (X × ℝ) × ℝ => A o.1*v o
+  have hG : PhysicalDirectionData μX (2*B*M) g := direction_mul_amplitude μX M B v A (hData movingQuantileDirection (by simp)) hA
+  refine ⟨2*B*M,by positivity,g,hG,?_⟩
+  rw [anchor_moving_target_first_pairing μX P p l u CX CY1 CY2 W CW q r w hr hq hp hc hb hd hmixed hw hwm hwb B A hA]
+  exact hPair
+
+lemma anchor_all_physical_modulated_rectangles {X : Type*} [MeasurableSpace X] (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 r : ℝ) (hr : 0 < r)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p) (M : ℝ) (hM : 0 ≤ M) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    let qraw := applicationDensity (μX.prod intervalReference) (fun _ => True) (trainingMarginal P)
+    let model := noShiftLocalModel (applicationLawClass ((μX.prod intervalReference).prod intervalReference)
+      (EqdSmoothDomain l u CX CY1 CY2) pa r (l/2) (2*u))
+    ∃ ct : ℝ,0 < ct ∧ ∀ g h : (X × ℝ) × ℝ → ℝ,
+      PhysicalDirectionData μX M g → PhysicalDirectionData μX M h →
+      ∀ ψ : X → ℝ,Measurable ψ → (∀ x,|ψ x| ≤ 1) →
+      PresentedRectangle μX intervalReference intervalReference (eqdSliceClass l u CX CY1 CY2) model P (trainingMarginal P) pa qraw
+        (modulateRaw ψ (g,(0 : X × ℝ → ℝ))) (modulateRaw ψ (h,0)) ct ct := by
+  let : IsFiniteMeasure intervalReference := by unfold intervalReference;infer_instance
+  dsimp only
+  let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+  let qraw := applicationDensity (μX.prod intervalReference) (fun _ => True) (trainingMarginal P)
+  have hpa := eqdAnchorDensity_represents μX P p l u CX CY1 CY2 hp hc hb hd hmixed
+  obtain ⟨hHalf,_hcpa,_hmpa,hBox⟩ := eqdAnchorDensity_regular μX P p l u CX CY1 CY2 hp hc hb hd hmixed
+  have hMarg := GeneralUpperBiasComponents.marginal_represents (μX.prod intervalReference) intervalReference P pa hpa
+  have hQ := ApplicationDensityComponents.application_density_represents (μX.prod intervalReference) (fun _ => True) (trainingMarginal P) _ hMarg
+  obtain ⟨ct,hct,hRects⟩ := physical_modulated_rectangles μX P pa qraw l u CX CY1 CY2 r M
+    hb.1 hb.2.1 hd.1 hd.2.1 hd.2.2.1 hr hM hpa hQ hHalf (fun x t ht y hy => hBox x t y ht hy)
+  refine ⟨ct,hct,?_⟩
+  intro g h hg hh ψ hψ hψB
+  have hRes := (hRects g h hg hh ψ hψ hψB).1
+  have hMod (f : (X × ℝ) × ℝ → ℝ) :
+      modulateRaw ψ (f,(0 : X × ℝ → ℝ))=((fun o => ψ o.1.1*f o),(0 : X × ℝ → ℝ)) := by
+    apply Prod.ext
+    · rfl
+    · funext z
+      change ψ z.1*0=0
+      exact mul_zero _
+  rw [hMod g,hMod h]
+  exact hRes
+
+end Papers.GeneralFunctional.RevisedEqd.EqdActualTargetPairingsDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdActualTargetPairingsDraft
+
+open Papers.GeneralFunctional.EqdActualTargetPairingsDraft
+
+open _root_.Papers.GeneralFunctional.EqdModulatedRectanglesDraft hiding anchor_physical_direction_data anchor_common_modulated_rectangles anchor_polynomial_modulation_paths
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdModulatedRectanglesDraft
+
+open _root_.Papers.GeneralFunctional.EqdAmplitudeDataDraft hiding alpha_direction_physical_data alpha_invariant_witness_data physical_direction_source_gauge_finite
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAmplitudeDataDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialDirectionsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialDirectionsDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialLiftDraft hiding anchor_lifted_direction_data
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialLiftDraft
+
+open _root_.Papers.GeneralFunctional.WeakTrainingNormDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.WeakTrainingNormDraft
+
+lemma original_shared_main_directions {X : Type*} [MeasurableSpace X] (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 W CW q r : ℝ) (w : X × ℝ → ℝ) (hr : 0 < r) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p)
+    (hw : Assumptions.EqdWeightSmoothBounded w W CW) (hwm : Assumptions.EqdWeightJointMeasurable w)
+    (hwb : Assumptions.EqdWeightBoundary w) (hAlpha : Assumptions.EqdAlphaNonzero μX p q w)
+    (hCurv : Assumptions.EqdCurvatureMass μX p q w) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    let ν := (μX.prod intervalReference).prod intervalReference
+    let μZ := μX.prod intervalReference
+    let pSel := anchoredApplicationDensity ν (EqdSmoothDomain l u CX CY1 CY2) P pa
+    let qSel := applicationDensity μZ (fun _ => True)
+    let model := noShiftLocalModel (applicationLawClass ν (EqdSmoothDomain l u CX CY1 CY2) pa r (l/2) (2*u))
+    Assumptions.MainDirectionsWith μX intervalReference intervalReference (eqdSliceClass l u CX CY1 CY2)
+      model P (trainingMarginal P) pSel qSel pa (qSel (trainingMarginal P))
+      (weakTrainingGauge μX) (WeakDoseNormDraft.weakDoseGauge μX) (fun R _ => Definitions.EqdTarget μX R q w)
+      (fun x h => eqdGammaSlice x h q) (eqdAlphaSlice q w) true true := by
+  classical
+  let : IsFiniteMeasure intervalReference := by unfold intervalReference;infer_instance
+  dsimp only
+  let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+  let ν := (μX.prod intervalReference).prod intervalReference
+  let μZ := μX.prod intervalReference
+  let pSel := anchoredApplicationDensity ν (EqdSmoothDomain l u CX CY1 CY2) P pa
+  let qSel := applicationDensity μZ (fun _ => True)
+  let qraw := qSel (trainingMarginal P)
+  let model := noShiftLocalModel (applicationLawClass ν (EqdSmoothDomain l u CX CY1 CY2) pa r (l/2) (2*u))
+  let χ := fun R (_ : ProbabilityMeasure (X × ℝ)) => Definitions.EqdTarget μX R q w
+  obtain ⟨B,hB,A,hA,hMix⟩ := original_mixed_curvature_amplitude_exists μX P p l u CX CY1 CY2 W CW q r w hr hq hp hc hb hd hmixed hw hwm hwb hAlpha hCurv
+  obtain ⟨Me,hMe,ge,hGe,ce,hce,hAlphaInv,hDiag⟩ := original_diagonal_curvature_witness μX P p l u CX CY1 CY2 W CW q r w hr hq hp hc hb hd hmixed hw hwm hwb hAlpha hCurv
+  obtain ⟨Mc,hMc,gc,hGc,hParam⟩ := original_parametric_physical_witness μX P p l u CX CY1 CY2 W CW q r w hr hq hp hc hb hd hmixed hw hwm hwb hAlpha hCurv
+  obtain ⟨M,hM,hData⟩ := anchor_physical_direction_data μX P p l u CX CY1 CY2 q hq hp hc hb hd hmixed
+  let g0 := liftedDirection fixedQuantileDirection (eqdQuantileRaw pa q)
+  let v1 := liftedDirection movingQuantileDirection (eqdQuantileRaw pa q)
+  let g1 := fun o : (X × ℝ) × ℝ => A o.1*v1 o
+  have hG0 : PhysicalDirectionData μX M g0 := hData fixedQuantileDirection (by simp)
+  have hG1 : PhysicalDirectionData μX (2*B*M) g1 := direction_mul_amplitude μX M B v1 A (hData movingQuantileDirection (by simp)) hA
+  let U := max M (max (2*B*M) (max Me Mc))
+  have hU : 0 ≤ U := hM.le.trans (le_max_left _ _)
+  have hG0U : PhysicalDirectionData μX U g0 := PhysicalDirectionData.mono μX M U g0 hG0 (le_max_left _ _)
+  have hG1U : PhysicalDirectionData μX U g1 := PhysicalDirectionData.mono μX (2*B*M) U g1 hG1
+    ((le_max_left _ _).trans (le_max_right _ _))
+  have hGeU : PhysicalDirectionData μX U ge := PhysicalDirectionData.mono μX Me U ge hGe
+    ((le_max_left _ _).trans ((le_max_right _ _).trans (le_max_right _ _)))
+  have hGcU : PhysicalDirectionData μX U gc := PhysicalDirectionData.mono μX Mc U gc hGc
+    ((le_max_right _ _).trans ((le_max_right _ _).trans (le_max_right _ _)))
+  obtain ⟨ct,hct,hRects⟩ := anchor_all_physical_modulated_rectangles μX P p l u CX CY1 CY2 r hr hp hc hb hd hmixed U hU
+  obtain ⟨cg,hcg,hGammaInv⟩ := EqdPolynomialFeasibleDraft.anchor_fixed_direction_global_gamma_invariant μX P p l u CX CY1 CY2 q r hr hq hp hc hb hd hmixed
+  let ctMain := min ct (min cg ce)
+  have hctMain : 0 < ctMain := lt_min hct (lt_min hcg hce)
+  have hctBound : ctMain ≤ ct := min_le_left _ _
+  have hcgBound : ctMain ≤ cg := (min_le_right _ _).trans (min_le_left _ _)
+  have hceBound : ctMain ≤ ce := (min_le_right _ _).trans (min_le_right _ _)
+  have hJoint (g : (X × ℝ) × ℝ → ℝ) (hG : PhysicalDirectionData μX U g) :
+      FiniteRawDirection ν μZ (weakTrainingGauge μX) (WeakDoseNormDraft.weakDoseGauge μX) (g,(0 : X × ℝ → ℝ)) ∧
+      Definitions.JointPerturbation ν μZ pSel qSel model P (trainingMarginal P)
+        (ν.withDensityᵥ g) (μZ.withDensityᵥ (0 : X × ℝ → ℝ)) :=
+    ⟨physical_finite_raw_direction μX P p l u CX CY1 CY2 hp hc hb hd hmixed U g hG,
+      physical_joint_perturbation μX P p l u CX CY1 CY2 r hr hp hc hb hd hmixed U g hG⟩
+  have hMod (g : (X × ℝ) × ℝ → ℝ) (hG : PhysicalDirectionData μX U g) :
+      Assumptions.Z1ModulationPath μX intervalReference intervalReference model P (trainingMarginal P) g (0 : X × ℝ → ℝ) := by
+    refine ⟨ct,hct,?_⟩
+    intro ψ hψ hψB
+    dsimp only
+    intro _hG0 _hK0 s hs
+    obtain ⟨R,S,hR,hS,hAd⟩ := hRects g g hG hG ψ hψ hψB s 0 hs (by simpa using hct.le)
+    refine ⟨R,S,?_,?_,hAd.1⟩
+    · simpa only [zero_smul,add_zero,modulateRaw] using hR
+    · simpa only [zero_smul,add_zero,modulateRaw] using hS
+  refine ⟨(g0,0),(g1,0),(ge,0),(ge,0),(gc,0),ctMain,⟨hctMain,?_⟩,?_,?_,⟨hMix,hDiag⟩,?_,?_,?_⟩
+  · intro d hd
+    simp only [Set.mem_insert_iff,Set.mem_singleton_iff] at hd
+    rcases hd with rfl | rfl | rfl | rfl
+    · exact hJoint g0 hG0U
+    · exact hJoint g1 hG1U
+    · exact hJoint ge hGeU
+    · exact hJoint ge hGeU
+  · intro s hs
+    constructor
+    · exact hGammaInv s (hs.trans hcgBound)
+    · exact hAlphaInv s (hs.trans hceBound)
+  · intro ψ hψ hψB
+    constructor
+    · intro _ _ s t hs ht
+      exact hRects g0 g1 hG0U hG1U ψ hψ hψB s t (hs.trans hctBound) (ht.trans hctBound)
+    · intro _ _ s t hs ht
+      exact hRects ge ge hGeU hGeU ψ hψ hψB s t (hs.trans hctBound) (ht.trans hctBound)
+  · exact ⟨(hJoint gc hGcU).1,(hJoint gc hGcU).2,hParam⟩
+  · intro _ d hd
+    simp only [Set.mem_insert_iff,Set.mem_singleton_iff] at hd
+    rcases hd with rfl | rfl | rfl | rfl | rfl
+    · exact hMod g0 hG0U
+    · exact hMod g1 hG1U
+    · exact hMod ge hGeU
+    · exact hMod ge hGeU
+    · exact hMod gc hGcU
+  · intro _
+    exact hDiag
+
+end Papers.GeneralFunctional.RevisedEqd.EqdActualTargetPairingsDraft
+
+end
+
+section
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+open scoped ENNReal NNReal Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdPopulationDraft
+
+open Papers.GeneralFunctional.AEGeneration.EqdPopulationDraft
+
+export _root_.Papers.GeneralFunctional.AEGeneration.EqdPopulationDraft (smooth_domain_full_budgets smooth_ae_box selected_candidate physical_marginal_bounds actual_marginal_data physical_quantile_root physical_quantile_bounds raw_gamma_eq physical_quantile_measurable doseClamp quantileVersion dose_clamp_measurable dose_clamp_eq quantile_version_measurable quantile_version_eq quantile_version_ae_reference raw_quantile_memLp)
+
+lemma original_anchor_in_smooth_laws {X : Type*} [MeasurableSpace X]
+    (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 r : ℝ) (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2) (hm : Assumptions.EqdDensityMixedDerivatives p) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P pa ∧
+    EqdSmoothDomain l u CX CY1 CY2 pa ∧
+    P ∈ applicationLawClass ((μX.prod intervalReference).prod intervalReference) (EqdSmoothDomain l u CX CY1 CY2) pa r (l/2) (2*u) := by
+  dsimp only
+  have hRep := eqdAnchorDensity_represents μX P p l u CX CY1 CY2 hp hc hb hd hm
+  have hReg := (eqdAnchorDensity_regular μX P p l u CX CY1 CY2 hp hc hb hd hm).1
+  have hFull := smooth_domain_full_budgets _ l u CX CY1 CY2 hd.1.le hd.2.1.le hd.2.2.1.le hReg
+  refine ⟨hRep,hFull,_,hRep,hFull,?_,smooth_ae_box μX _ l u CX CY1 CY2 hFull⟩
+  change eLpNorm (fun o => eqdAnchorDensity μX P l u CX CY1 CY2 o-eqdAnchorDensity μX P l u CX CY1 CY2 o) ⊤ _ ≤ _
+  simp only [sub_self]
+  change eLpNorm (0 : ((X × ℝ) × ℝ) → ℝ) ⊤ _ ≤ _
+  rw [eLpNorm_zero]
+  exact bot_le
+
+end Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdPopulationDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdRawQuantileMeasurableDraft
+
+open Papers.GeneralFunctional.AEGeneration.EqdRawQuantileMeasurableDraft
+
+export _root_.Papers.GeneralFunctional.AEGeneration.EqdRawQuantileMeasurableDraft (capped_quantile_le_iff_exists exists_above_iff_sup measurable_compact_sup measurable_capped_quantile zero_mass_quantile measurable_raw_conditional_quantile original_raw_gamma_measurable)
+
+end Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdRawQuantileMeasurableDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdScoreMomentDraft
+
+open Papers.GeneralFunctional.AEGeneration.EqdScoreMomentDraft
+
+export _root_.Papers.GeneralFunctional.AEGeneration.EqdScoreMomentDraft (score_measurable score_integrable indicator_prefix conditional_mean_root candidate_score_moment original_model_score_moment)
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdPopulationDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdRawQuantileMeasurableDraft
+
+end Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdScoreMomentDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdScoreDerivativeDraft
+
+open Papers.GeneralFunctional.AEGeneration.EqdScoreDerivativeDraft
+
+export _root_.Papers.GeneralFunctional.AEGeneration.EqdScoreDerivativeDraft (conditional_mean_formula conditional_mean_hasDerivAt conditional_first_formula conditional_second_formula conditional_derivative_bounds raw_alpha_eq negative_riesz_coefficient actual_marginal_first_nonzero)
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdPopulationDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdScoreMomentDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdScoreMomentDraft
+
+end Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdScoreDerivativeDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdDerivativeMeasurableDraft
+
+open Papers.GeneralFunctional.AEGeneration.EqdDerivativeMeasurableDraft
+
+export _root_.Papers.GeneralFunctional.AEGeneration.EqdDerivativeMeasurableDraft (windowClamp window_clamp_continuous window_clamp_eq measurable_continuous_family_bundle measurable_deriv_family_at_zero)
+
+local instance : Nonempty (Icc (-1 : ℝ) 1) := ⟨⟨0,by norm_num,by norm_num⟩⟩
+
+local instance : MeasurableSpace C(Icc (-1 : ℝ) 1,ℝ) := borel _
+
+local instance : BorelSpace C(Icc (-1 : ℝ) 1,ℝ) := ⟨rfl⟩
+
+end Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdDerivativeMeasurableDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdActualDerivativeMeasurableDraft
+
+open Papers.GeneralFunctional.AEGeneration.EqdActualDerivativeMeasurableDraft
+
+export _root_.Papers.GeneralFunctional.AEGeneration.EqdActualDerivativeMeasurableDraft (outcome_clamp_continuous threshold_prefix_clamp conditional_mean_global_formula conditional_mean_param_measurable conditional_mean_continuous_scalar actual_conditional_score_derivative_measurable original_eqd_actual_score_derivative_measurable)
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdPopulationDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdScoreMomentDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdScoreMomentDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdRawQuantileMeasurableDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdDerivativeMeasurableDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdDerivativeMeasurableDraft
+
+end Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdActualDerivativeMeasurableDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdAuxiliaryDraft
+
+open Papers.GeneralFunctional.AEGeneration.EqdAuxiliaryDraft
+
+export _root_.Papers.GeneralFunctional.AEGeneration.EqdAuxiliaryDraft (marginal_hasDerivWithinAt marginal_derivWithin_formula marginal_derivWithin_bound weighted_marginal_hasDerivWithinAt numerator_formula numerator_bound auxiliary_riesz_bounds)
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdPopulationDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdScoreDerivativeDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdScoreDerivativeDraft
+
+end Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdAuxiliaryDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdAuxiliaryMeasurableDraft
+
+open Papers.GeneralFunctional.AEGeneration.EqdAuxiliaryMeasurableDraft
+
+export _root_.Papers.GeneralFunctional.AEGeneration.EqdAuxiliaryMeasurableDraft (closed_interval_deriv_measurable original_numerator_measurable original_alpha_measurable original_riesz_coefficient_measurable original_coefficients_global_bounds original_coefficients_memLp ordered_mixed_score_integrable)
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdAuxiliaryDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdPopulationDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdRawQuantileMeasurableDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdScoreDerivativeDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdScoreDerivativeDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdActualDerivativeMeasurableDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdActualDerivativeMeasurableDraft
+
+end Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdAuxiliaryMeasurableDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdRegressionDerivativeDraft
+
+open Papers.GeneralFunctional.AEGeneration.EqdRegressionDerivativeDraft
+
+export _root_.Papers.GeneralFunctional.AEGeneration.EqdRegressionDerivativeDraft (physical_density_joint_continuous actual_quantile_hasDerivWithinAt actual_quantile_derivWithin_bound)
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdPopulationDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdActualDerivativeMeasurableDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdActualDerivativeMeasurableDraft
+
+end Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdRegressionDerivativeDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdTestDomainDraft
+
+open Papers.GeneralFunctional.AEGeneration.EqdTestDomainDraft
+
+export _root_.Papers.GeneralFunctional.AEGeneration.EqdTestDomainDraft (boundedDoseDomain candidate_gamma_mem_domain linear_on_domain domain_memLp_under_absolute_continuity domain_linear_map_integrable original_model_expectations_integrable)
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdPopulationDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdRawQuantileMeasurableDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdRegressionDerivativeDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdRegressionDerivativeDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdAuxiliaryMeasurableDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdAuxiliaryMeasurableDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdScoreDerivativeDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdScoreDerivativeDraft
+
+end Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdTestDomainDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdFibrePairingDraft
+
+open Papers.GeneralFunctional.AEGeneration.EqdFibrePairingDraft
+
+export _root_.Papers.GeneralFunctional.AEGeneration.EqdFibrePairingDraft (bounded_interval_integrable original_fibre_pairing original_population_pairing original_population_dual_agreement)
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdTestDomainDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdTestDomainDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdAuxiliaryDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdAuxiliaryMeasurableDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdAuxiliaryMeasurableDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdPopulationDraft
+
+end Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdFibrePairingDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdScalarDensityDraft
+
+open Papers.GeneralFunctional.AEGeneration.EqdScalarDensityDraft
+
+export _root_.Papers.GeneralFunctional.AEGeneration.EqdScalarDensityDraft (clampedContinuousToLp clampedContinuousToLp_coeFn clampedContinuousToLp_denseRange clamped_polynomials_dense polynomial_memLp polynomial_pairings_zero monomial_moments_determine_L2)
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdPopulationDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdActualDerivativeMeasurableDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdActualDerivativeMeasurableDraft
+
+local instance : IsFiniteMeasure intervalReference := by unfold intervalReference;infer_instance
+
+end Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdScalarDensityDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdDomainLinearDraft
+
+open Papers.GeneralFunctional.AEGeneration.EqdDomainLinearDraft
+
+export _root_.Papers.GeneralFunctional.AEGeneration.EqdDomainLinearDraft (zero_mem_domain add_mem_domain smul_mem_domain indicator_monomial_mem_domain)
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdTestDomainDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdTestDomainDraft
+
+end Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdDomainLinearDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdReferenceTotalDraft
+
+open Papers.GeneralFunctional.AEGeneration.EqdReferenceTotalDraft
+
+export _root_.Papers.GeneralFunctional.AEGeneration.EqdReferenceTotalDraft (all_fibre_moments_zero reference_domain_total)
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdTestDomainDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdTestDomainDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdDomainLinearDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdDomainLinearDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdScalarDensityDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdScalarDensityDraft
+
+local instance : IsFiniteMeasure intervalReference := by unfold intervalReference;infer_instance
+
+end Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdReferenceTotalDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdActualDomainDensityDraft
+
+open Papers.GeneralFunctional.AEGeneration.EqdActualDomainDensityDraft
+
+export _root_.Papers.GeneralFunctional.AEGeneration.EqdActualDomainDensityDraft (domainLpSubmodule actual_domain_total actual_domain_dense)
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdPopulationDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdTestDomainDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdTestDomainDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdDomainLinearDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdDomainLinearDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdReferenceTotalDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdReferenceTotalDraft
+
+local instance : IsFiniteMeasure intervalReference := by unfold intervalReference;infer_instance
+
+end Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdActualDomainDensityDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdFullRieszDraft
+
+open Papers.GeneralFunctional.AEGeneration.EqdFullRieszDraft
+
+export _root_.Papers.GeneralFunctional.AEGeneration.EqdFullRieszDraft (original_model_linear_riesz_objects)
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdPopulationDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdTestDomainDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdTestDomainDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdActualDomainDensityDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdActualDomainDensityDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdFibrePairingDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdFibrePairingDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdActualDerivativeMeasurableDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdActualDerivativeMeasurableDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdScoreDerivativeDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdScoreDerivativeDraft
+
+end Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdFullRieszDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdWeakTargetDraft
+
+open Papers.GeneralFunctional.AEGeneration.EqdWeakTargetDraft
+
+export _root_.Papers.GeneralFunctional.AEGeneration.EqdWeakTargetDraft (weak_quantile_derivatives_congr_reference smooth_quantile_weak_eq_within actual_target_eq_classical_joint actual_target_framework_agreement original_model_actual_target_agreement)
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdPopulationDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdRegressionDerivativeDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdRegressionDerivativeDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdTestDomainDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdTestDomainDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdRawQuantileMeasurableDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdAuxiliaryMeasurableDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdAuxiliaryMeasurableDraft
+
+end Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdWeakTargetDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdWeakSliceTargetDraft
+
+open Papers.GeneralFunctional.AEGeneration.EqdWeakSliceTargetDraft
+
+export _root_.Papers.GeneralFunctional.AEGeneration.EqdWeakSliceTargetDraft (weakTargetSlice raw_weak_integrand_eq_selected_map target_slice_representation original_model_target_slice_integral smooth_slice_target_eq_classical)
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdPopulationDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdWeakTargetDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdWeakTargetDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdTestDomainDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdTestDomainDraft
+
+end Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdWeakSliceTargetDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdPresentationSlicesDraft
+
+open Papers.GeneralFunctional.AEGeneration.EqdPresentationSlicesDraft
+
+export _root_.Papers.GeneralFunctional.AEGeneration.EqdPresentationSlicesDraft (smooth_slice_integrable original_model_selected_admissible physical_square_equal_on_ae_fibres physical_nuisance_sections_equal)
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdPopulationDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdScoreDerivativeDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdScoreDerivativeDraft
+
+end Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdPresentationSlicesDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdConditionalSlicesDraft
+
+open Papers.GeneralFunctional.AEGeneration.EqdConditionalSlicesDraft
+
+export _root_.Papers.GeneralFunctional.AEGeneration.EqdConditionalSlicesDraft (raw_slice_nuisance_versions selected_nuisance_versions conditional_slice_dependence original_model_conditional_slice_dependence)
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdPopulationDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdPresentationSlicesDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdRawQuantileMeasurableDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdAuxiliaryMeasurableDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdAuxiliaryMeasurableDraft
+
+end Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdConditionalSlicesDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdAEOwnerDraft
+
+open Papers.GeneralFunctional.AEGeneration.EqdAEOwnerDraft
+
+export _root_.Papers.GeneralFunctional.AEGeneration.EqdAEOwnerDraft (owner original_model_owner)
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdPopulationDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdPresentationSlicesDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdRawQuantileMeasurableDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdAuxiliaryMeasurableDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdAuxiliaryMeasurableDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdConditionalSlicesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdConditionalSlicesDraft
+
+end Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdAEOwnerDraft
+
+end
+
+section
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+open scoped ENNReal NNReal Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdGammaThirdDraft
+
+open Papers.GeneralFunctional.AEGeneration.EqdGammaThirdDraft
+
+export _root_.Papers.GeneralFunctional.AEGeneration.EqdGammaThirdDraft (quantileThirdCoefficient moving_outcome_derivative_hasDerivAt negative_quotient_derivative_identity actual_mixed_coefficient_hasDerivAt quantileThirdBound third_numerator_bound quantileThirdBound_pos actual_third_coefficient_bound actual_mixed_coefficient_change)
+
+open _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdDenominatorDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdDenominatorDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdGammaMixedScalarDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdGammaMixedScalarDraft
+
+end Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdGammaThirdDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdGammaThirdDraft
+
+open Papers.GeneralFunctional.AEGeneration.EqdGammaThirdDraft
+
+end Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdGammaThirdDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdGammaThirdDraft
+
+open Papers.GeneralFunctional.AEGeneration.EqdGammaThirdDraft
+
+open _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdDenominatorDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdDenominatorDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdGammaMixedScalarDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdGammaMixedScalarDraft
+
+end Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdGammaThirdDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdGammaThirdDraft
+
+open Papers.GeneralFunctional.AEGeneration.EqdGammaThirdDraft
+
+open _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdDenominatorDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdDenominatorDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdGammaMixedScalarDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdGammaMixedScalarDraft
+
+end Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdGammaThirdDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdHessianChangeDraft
+
+open Papers.GeneralFunctional.AEGeneration.EqdHessianChangeDraft
+
+export _root_.Papers.GeneralFunctional.AEGeneration.EqdHessianChangeDraft (rectangle_local_directions original_mixed_coefficient_change_reference hessian_pairing_difference_bound original_mixed_coefficient_version original_target_hessian_change original_target_hessian_bounds)
+
+open Set
+
+open _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdDenominatorDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdDenominatorDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdGammaMixedScalarDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdGammaMixedScalarDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdGammaThirdDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdGammaThirdDraft
+
+open _root_.Papers.GeneralFunctional.WeakTrainingNormDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.WeakTrainingNormDraft
+
+open _root_.Papers.GeneralFunctional.EqdSourceJetBoundsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdSourceJetBoundsDraft
+
+open _root_.Papers.GeneralFunctional.EqdUniformCoefficientBoundsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdUniformCoefficientBoundsDraft
+
+end Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdHessianChangeDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdHessianChangeDraft
+
+open Papers.GeneralFunctional.AEGeneration.EqdHessianChangeDraft
+
+end Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdHessianChangeDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdHessianChangeDraft
+
+open Papers.GeneralFunctional.AEGeneration.EqdHessianChangeDraft
+
+open _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdDenominatorDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdDenominatorDerivativesDraft
+
+end Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdHessianChangeDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdHessianChangeDraft
+
+open Papers.GeneralFunctional.AEGeneration.EqdHessianChangeDraft
+
+open _root_.Papers.GeneralFunctional.EqdUniformCoefficientBoundsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdUniformCoefficientBoundsDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdGammaThirdDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdGammaThirdDraft
+
+open _root_.Papers.GeneralFunctional.WeakTrainingNormDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.WeakTrainingNormDraft
+
+end Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdHessianChangeDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdHessianChangeDraft
+
+open Papers.GeneralFunctional.AEGeneration.EqdHessianChangeDraft
+
+open _root_.Papers.GeneralFunctional.EqdUniformCoefficientBoundsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdUniformCoefficientBoundsDraft
+
+open _root_.Papers.GeneralFunctional.AEGeneration.EqdGammaThirdDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdGammaThirdDraft
+
+open _root_.Papers.GeneralFunctional.WeakTrainingNormDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.WeakTrainingNormDraft
+
+end Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdHessianChangeDraft
+
+end
+
+section
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+open scoped ENNReal NNReal Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdSliceIntegrandDraft
+
+open Papers.GeneralFunctional.EqdSliceIntegrandDraft
+
+export _root_.Papers.GeneralFunctional.EqdSliceIntegrandDraft (referenceIntegrand affine_quantile_rebase reference_integrand_rebase reference_integrand_vertical_at_zero reference_integrand_vertical_hasDerivAt reference_integrand_mixed_at_zero reference_integrand_mixed_hasDerivAt reference_integrand_envelopes)
+
+open _root_.Papers.GeneralFunctional.EqdAffinePrefixDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAffinePrefixDraft
+
+open _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdDenominatorDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdDenominatorDerivativesDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdSliceIntegrandDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdSliceIntegrandDraft
+
+open Papers.GeneralFunctional.EqdSliceIntegrandDraft
+
+open _root_.Papers.GeneralFunctional.EqdAffinePrefixDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAffinePrefixDraft
+
+open _root_.Papers.GeneralFunctional.EqdAffineImplicitDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAffineImplicitDraft
+
+open _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdDenominatorDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdDenominatorDerivativesDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdSliceIntegrandDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdSliceIntegrandDraft
+
+open Papers.GeneralFunctional.EqdSliceIntegrandDraft
+
+open _root_.Papers.GeneralFunctional.EqdAffinePrefixDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAffinePrefixDraft
+
+open _root_.Papers.GeneralFunctional.EqdQuantileDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdQuantileDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdDenominatorDerivativesDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdDenominatorDerivativesDraft
+
+open _root_.Papers.GeneralFunctional.EqdGammaMixedScalarDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdGammaMixedScalarDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdSliceIntegrandDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdSliceIntegralDraft
+
+open Papers.GeneralFunctional.EqdSliceIntegralDraft
+
+export _root_.Papers.GeneralFunctional.EqdSliceIntegralDraft (integral_hasDerivAt_zero integral_mixed_hasDerivAt_zero reference_fibre_integral_derivatives integral_hasDerivAt_at integral_mixed_hasDerivAt_at reference_fibre_rectangle_derivatives)
+
+end Papers.GeneralFunctional.RevisedEqd.EqdSliceIntegralDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdSliceIntegralDraft
+
+open Papers.GeneralFunctional.EqdSliceIntegralDraft
+
+open _root_.Papers.GeneralFunctional.EqdSliceIntegrandDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdSliceIntegrandDraft
+
+open _root_.Papers.GeneralFunctional.EqdAffinePrefixDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAffinePrefixDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdSliceIntegralDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdSliceIntegralDraft
+
+open Papers.GeneralFunctional.EqdSliceIntegralDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdSliceIntegralDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdSliceIntegralDraft
+
+open Papers.GeneralFunctional.EqdSliceIntegralDraft
+
+open _root_.Papers.GeneralFunctional.EqdSliceIntegrandDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdSliceIntegrandDraft
+
+open _root_.Papers.GeneralFunctional.EqdAffinePrefixDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAffinePrefixDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdSliceIntegralDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdNoShiftRectangleDraft
+
+open Papers.GeneralFunctional.EqdNoShiftRectangleDraft
+
+export _root_.Papers.GeneralFunctional.EqdNoShiftRectangleDraft (outcome_integral_affine affine_rectangle_eq_of_corners original_no_shift_raw_marginal original_rectangle_common_marginal original_fibre_weak_target_pairing original_fibre_pairing_bound original_rectangle_common_weak_target original_weak_slice_measurable)
+
+end Papers.GeneralFunctional.RevisedEqd.EqdNoShiftRectangleDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdNoShiftRectangleDraft
+
+open Papers.GeneralFunctional.EqdNoShiftRectangleDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdNoShiftRectangleDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdNoShiftRectangleDraft
+
+open Papers.GeneralFunctional.EqdNoShiftRectangleDraft
+
+open _root_.Papers.GeneralFunctional.EqdLawPopulationDraft hiding original_anchor_in_smooth_laws
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdLawPopulationDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdNoShiftRectangleDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdSliceDataDraft
+
+open Papers.GeneralFunctional.EqdSliceDataDraft
+
+export _root_.Papers.GeneralFunctional.EqdSliceDataDraft (original_rectangle_common_fibre_data)
+
+open _root_.Papers.GeneralFunctional.EqdDirectionJetsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdDirectionJetsDraft
+
+open _root_.Papers.GeneralFunctional.EqdAuxiliaryDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAuxiliaryDraft
+
+open _root_.Papers.GeneralFunctional.EqdAlphaSourcePathDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAlphaSourcePathDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdSliceDataDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdSliceTransferDraft
+
+open Papers.GeneralFunctional.EqdSliceTransferDraft
+
+export _root_.Papers.GeneralFunctional.EqdSliceTransferDraft (rectangle_derivatives_congr derivative_aestronglyMeasurable_at rectangle_derivatives_aestronglyMeasurable rectangle_differentiation_and_bounds_congr)
+
+end Papers.GeneralFunctional.RevisedEqd.EqdSliceTransferDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdSliceTransferDraft
+
+open Papers.GeneralFunctional.EqdSliceTransferDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdSliceTransferDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdWeakSliceTransferDraft
+
+open Papers.GeneralFunctional.EqdWeakSliceTransferDraft
+
+export _root_.Papers.GeneralFunctional.EqdWeakSliceTransferDraft (reference_fibre_integrand_aestronglyMeasurable original_slice_differentiation_under_integral)
+
+open _root_.Papers.GeneralFunctional.EqdSliceIntegrandDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdSliceIntegrandDraft
+
+open _root_.Papers.GeneralFunctional.EqdAffinePrefixDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAffinePrefixDraft
+
+end Papers.GeneralFunctional.RevisedEqd.EqdWeakSliceTransferDraft
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdWeakSliceTransferDraft
+
+open Papers.GeneralFunctional.EqdWeakSliceTransferDraft
+
+open _root_.Papers.GeneralFunctional.EqdSliceIntegrandDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdSliceIntegrandDraft
+
+open _root_.Papers.GeneralFunctional.EqdAffinePrefixDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAffinePrefixDraft
+
+set_option autoImplicit false
+
+end Papers.GeneralFunctional.RevisedEqd.EqdWeakSliceTransferDraft
+
+end
+
+section
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+open scoped ENNReal NNReal Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.FrameworkTargetCongruenceDraft
+
+open Papers.GeneralFunctional.FrameworkTargetCongruenceDraft
+
+export _root_.Papers.GeneralFunctional.FrameworkTargetCongruenceDraft (first_joint second_presented diagonal_presented hessian_on_model directions_on_model)
+
+variable {Z₁ Z₂ W : Type*} [MeasurableSpace Z₁] [MeasurableSpace Z₂] [MeasurableSpace W]
+
+variable (μ₁ : Measure Z₁) (μ₂ : Measure Z₂) (μW : Measure W)
+
+variable (M : Set (Z₂ × W → ℝ))
+
+variable (model : Set (ProbabilityMeasure ((Z₁ × Z₂) × W) × ProbabilityMeasure (Z₁ × Z₂)))
+
+variable (χ ψ : ProbabilityMeasure ((Z₁ × Z₂) × W) → ProbabilityMeasure (Z₁ × Z₂) → ℝ)
+
+end Papers.GeneralFunctional.RevisedEqd.FrameworkTargetCongruenceDraft
+
+end
+
+section
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+open scoped ENNReal NNReal Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdFrameworkDraft
+
+open Papers.GeneralFunctional.AEGeneration.EqdFrameworkDraft
+
+lemma original_application_framework {X : Type*} [MeasurableSpace X]
+    (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 W CW q r : ℝ) (w : X × ℝ → ℝ) (hr : 0 < r) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p)
+    (hw : Assumptions.EqdWeightSmoothBounded w W CW) (hwm : Assumptions.EqdWeightJointMeasurable w)
+    (hwb : Assumptions.EqdWeightBoundary w) (hAlpha : Assumptions.EqdAlphaNonzero μX p q w)
+    (hCurv : Assumptions.EqdCurvatureMass μX p q w) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    let pSel := anchoredApplicationDensity ((μX.prod intervalReference).prod intervalReference)
+      (EqdSmoothDomain l u CX CY1 CY2) P pa
+    let qSel := applicationDensity (μX.prod intervalReference) (fun _ => True)
+    let model := noShiftLocalModel (applicationLawClass ((μX.prod intervalReference).prod intervalReference)
+      (EqdSmoothDomain l u CX CY1 CY2) pa r (l/2) (2*u))
+    ApplicationFramework μX intervalReference intervalReference (eqdSliceClass l u CX CY1 CY2)
+      model P (trainingMarginal P) pSel qSel (fun x h => eqdGammaSlice x h q) (eqdAlphaSlice q w)
+      (eqdLinearMap w) (fun o a => (if o.2 < a then 1 else 0)-q)
+      (fun R _ => Definitions.EqdTarget μX R q w) true := by
+  classical
+  let : IsProbabilityMeasure intervalReference := by constructor; simp [intervalReference]
+  dsimp only
+  let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+  let μZ := μX.prod intervalReference
+  let ν := μZ.prod intervalReference
+  let pSel := anchoredApplicationDensity ν (EqdSmoothDomain l u CX CY1 CY2) P pa
+  let qSel := applicationDensity μZ (fun _ => True)
+  let laws := applicationLawClass ν (EqdSmoothDomain l u CX CY1 CY2) pa r (l/2) (2*u)
+  let model := noShiftLocalModel laws
+  let nG := WeakTrainingNormDraft.weakTrainingGauge μX
+  let nK := WeakDoseNormDraft.weakDoseGauge μX
+  have hAnchorData := EqdLawPopulationDraft.original_anchor_in_smooth_laws μX P p l u CX CY1 CY2 r hp hc hb hd hmixed
+  have hpa : RepresentsDensity ν P pa := hAnchorData.1
+  have hs : EqdSmoothDomain l u CX CY1 CY2 pa := hAnchorData.2.1
+  have hSelf : pSel P=pa := by simp [pSel,anchoredApplicationDensity]
+  have hAnchorRaw := (EqdActualTargetPairingsDraft.anchor_regular_base μX P p l u CX CY1 CY2 r hp hc hb hd hmixed).1
+  have hAnchor : Assumptions.AdmissiblePresentation μX intervalReference intervalReference
+      (eqdSliceClass l u CX CY1 CY2) model P (trainingMarginal P) (pSel P) (qSel (trainingMarginal P)) := by
+    rw [hSelf]
+    exact hAnchorRaw
+  have hG := WeakTrainingNormDraft.gauge_isDirectionNorm μX
+  have hK := WeakDoseNormDraft.gauge_isDirectionNorm μX
+  have hModG : ∀ (ψ : X → ℝ) (C : ℝ), Measurable ψ → (∀ x,|ψ x| ≤ C) →
+      ∀ g : (X × ℝ) × ℝ → ℝ, Integrable g ν →
+      nG (ν.withDensityᵥ (fun o => ψ o.1.1*g o)) ≤ ENNReal.ofReal C*nG (ν.withDensityᵥ g) := by
+    intro ψ C hψ hBound g hg
+    exact WeakTrainingNormDraft.gauge_modulation μX ψ hψ g hg C hBound
+  have hModK : ∀ (ψ : X → ℝ) (C : ℝ), Measurable ψ → (∀ x,|ψ x| ≤ C) →
+      ∀ k : X × ℝ → ℝ, Integrable k μZ →
+      nK (μZ.withDensityᵥ (fun z => ψ z.1*k z)) ≤ ENNReal.ofReal C*nK (μZ.withDensityᵥ k) := by
+    intro ψ C hψ hBound k hk
+    exact WeakDoseNormDraft.gauge_modulation μX ψ hψ k hk C hBound
+  have hOwner := EqdAEOwnerDraft.original_model_owner μX P pa hpa w l u CX CY1 CY2 r W CW q hs hb.1 hw hwm hq
+  have hSlice := EqdConditionalSlicesDraft.original_model_conditional_slice_dependence μX P pa hpa w l u CX CY1 CY2 r W CW q hs hb.1 hw hwm hq
+  have hRiesz := EqdLawFullRieszDraft.original_model_linear_riesz_objects μX P pa hpa w l u CX CY1 CY2 r W CW q hs hb.1 hd.1.le hw hwm hwb hq
+  have hInt := EqdLawTestDomainDraft.original_model_expectations_integrable μX P pa hpa w l u CX CY1 CY2 r W CW q hs hb.1 hw hwm hq
+  have hRep := EqdLawWeakSliceTargetDraft.original_model_target_slice_integral μX P pa hpa w l u CX CY1 CY2 r W CW q hs hb.1 hd.1.le hw hwm hq
+  have hChi := EqdLawWeakTargetDraft.original_model_actual_target_agreement μX P pa hpa w l u CX CY1 CY2 r W CW q hs hb.1 hd.1.le hw hwm hq
+  have hMom := EqdLawScoreMomentDraft.original_model_score_moment μX P pa hpa l u CX CY1 CY2 r q hs hb.1 hq
+  obtain ⟨d₀,d₁,e₀,e₁,dc,ct,hMain,hInv,hTwo,hCurv,hParam,hMod,hPure⟩ :=
+    EqdActualTargetPairingsDraft.original_shared_main_directions μX P p l u CX CY1 CY2 W CW q r w hr hq hp hc hb hd hmixed hw hwm hwb hAlpha hCurv
+  have hUniform := EqdFirstChangesDraft.original_uniform_nuisance_regularity μX w l u CX CY1 CY2 W CW q hb.1 hq hw hwm P pa hpa model (pSel P) (qSel (trainingMarginal P))
+  obtain ⟨hC2,hDeriv,hTaylor,hChanges⟩ := hUniform.2 r ct
+  have hDom := EqdWeakSliceTransferDraft.original_slice_differentiation_under_integral μX w l u CX CY1 CY2 W CW r q hb.1 hd.1.le hq hw hwm hwb laws (pSel P) (qSel (trainingMarginal P)) nG nK
+  have hTargetC2 := EqdTargetMixedDraft.original_target_twice_differentiable μX P pa hpa w l u CX CY1 CY2 W CW r r q hs hb.1 hd.1.le hq hw hwm hwb (pSel P) (qSel (trainingMarginal P)) nG nK
+  obtain ⟨hLχ₂,hLχ₃,hHess⟩ := EqdHessianChangeDraft.original_target_hessian_bounds μX P pa hpa w l u CX CY1 CY2 W CW r q hs hb.1 hd.1.le hq hw hwm hwb (pSel P) (qSel (trainingMarginal P))
+  refine ⟨nG,nK,EqdLawTestDomainDraft.boundedDoseDomain X,EqdLawWeakSliceTargetDraft.weakTargetSlice q w,
+    r,ct,_,_,_,_,d₀,d₁,e₀,e₁,dc,hG,hK,hModG,hModK,hAnchor,EqdSliceConvexDraft.slice_class_convex l u CX CY1 CY2,
+    hOwner,hSlice,hRiesz,hInt,hRep,?_,hDom,?_,⟨hr,hMain.1,hUniform.1,hUniform.1,hLχ₂,hLχ₃⟩,
+    hC2,hDeriv,hTaylor,hChanges,hTargetC2,hHess r ct,hMain,?_,?_,hCurv,hParam,hMod rfl,hPure,hMom⟩
+  · intro RS hRS
+    exact hChi RS hRS
+  · exact le_min hUniform.1.le hUniform.1.le
+  · change Assumptions.InvariantDirections (pSel P) (qSel (trainingMarginal P))
+      (fun x h => eqdGammaSlice x h q) (eqdAlphaSlice q w) d₀ e₀ ct
+    rw [hSelf]
+    exact hInv
+  · change Assumptions.TwoStepFeasibility μX intervalReference intervalReference (eqdSliceClass l u CX CY1 CY2)
+      model P (trainingMarginal P) (pSel P) (qSel (trainingMarginal P)) d₀ d₁ e₀ e₁ ct
+    rw [hSelf]
+    exact hTwo
+
+end Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdFrameworkDraft
+
+end
+
+section
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+open scoped ENNReal NNReal Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdRateDraft
+
+open Papers.GeneralFunctional.AEGeneration.EqdRateDraft
+
+lemma original_smooth_lower_rate {X : Type*} [MeasurableSpace X]
+    (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 W CW q r : ℝ) (w : X × ℝ → ℝ) (hr : 0 < r) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p)
+    (hw : Assumptions.EqdWeightSmoothBounded w W CW) (hwm : Assumptions.EqdWeightJointMeasurable w)
+    (hwb : Assumptions.EqdWeightBoundary w) (hAlpha : Assumptions.EqdAlphaNonzero μX p q w)
+    (hCurv : Assumptions.EqdCurvatureMass μX p q w)
+    (hnondeg : Assumptions.EqdSlicingNondegeneracy μX)
+    (ξ cmin : ℝ) (hξ : Assumptions.ExamplesQuantileLevel ξ) (hFloor : 0 < cmin) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    let pSel := anchoredApplicationDensity ((μX.prod intervalReference).prod intervalReference)
+      (EqdSmoothDomain l u CX CY1 CY2) P pa
+    let qSel := applicationDensity (μX.prod intervalReference) (fun _ => True)
+    let model := noShiftLocalModel (applicationLawClass ((μX.prod intervalReference).prod intervalReference)
+      (EqdSmoothDomain l u CX CY1 CY2) pa r (l/2) (2*u))
+    let γ := fun R => Definitions.selectedGamma (fun x h => eqdGammaSlice x h q) (pSel R)
+    let α := fun R S => Definitions.selectedAlpha (eqdAlphaSlice q w) (pSel R) (qSel S)
+    ConcreteLowerRate (fun R _ => Definitions.EqdTarget μX R q w) γ α model P (trainingMarginal P)
+      ξ cmin ⟨lt_trans (by norm_num) hξ.1,hξ.2⟩ true := by
+  classical
+  let : IsProbabilityMeasure intervalReference := by constructor; simp [intervalReference]
+  dsimp only
+  let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+  let ν := (μX.prod intervalReference).prod intervalReference
+  let μZ := μX.prod intervalReference
+  let M := eqdSliceClass l u CX CY1 CY2
+  let pSel := anchoredApplicationDensity ν (EqdSmoothDomain l u CX CY1 CY2) P pa
+  let qSel := applicationDensity μZ (fun _ => True)
+  let γ := fun R => Definitions.selectedGamma (fun x h => eqdGammaSlice x h q) (pSel R)
+  let α := fun R S => Definitions.selectedAlpha (eqdAlphaSlice q w) (pSel R) (qSel S)
+  let χA := fun R (_ : ProbabilityMeasure (X × ℝ)) => Definitions.EqdTarget μX R q w
+  let χI := Definitions.CsTargetFunctional (eqdLinearMap w) γ
+  let model := noShiftLocalModel (applicationLawClass ν (EqdSmoothDomain l u CX CY1 CY2) pa r (l/2) (2*u))
+  let coupling := fun R S => (R,S) ∈ model
+  let ρ := fun o : (X × ℝ) × ℝ => fun a => (if o.2 < a then (1 : ℝ) else 0)-q
+  let νρ := fun R => conditionalScoreDerivative intervalReference (pSel R) ρ (γ R)
+  let νm := fun R S z => -α R S z*νρ R z
+  let γC := fun R => selectedFunctionClass μZ (γ R)
+  let αC := fun R S => selectedFunctionClass μZ (α R S)
+  let Γγ := fun (x : X) h => selectedFunctionClass intervalReference (eqdGammaSlice x h q)
+  let Γα := fun (x : X) h k => selectedFunctionClass intervalReference (eqdAlphaSlice q w x h k)
+  have hData := EqdLawPopulationDraft.original_anchor_in_smooth_laws μX P p l u CX CY1 CY2 r hp hc hb hd hmixed
+  have hpa : RepresentsDensity ν P pa := hData.1
+  have hs : EqdSmoothDomain l u CX CY1 CY2 pa := hData.2.1
+  have hAll : ∀ PQ ∈ model, Assumptions.AdmissiblePresentation μX intervalReference intervalReference M model
+      PQ.1 PQ.2 (pSel PQ.1) (qSel PQ.2) := by
+    intro PQ hPQ
+    have hP := EqdLawPopulationDraft.selected_candidate μX P pa hpa l u CX CY1 CY2 r hs PQ.1 hPQ.1
+    have hMarg := GeneralUpperBiasComponents.marginal_represents μZ intervalReference PQ.1 (pSel PQ.1) hP.1
+    have hQ : RepresentsDensity μZ PQ.2 (qSel PQ.2) := by
+      rw [hPQ.2]
+      exact ApplicationDensityComponents.application_density_represents μZ (fun _ => True) (trainingMarginal PQ.1) _ hMarg
+    exact EqdModulatedRectanglesDraft.raw_smooth_admissible μX model PQ.1 PQ.2 (pSel PQ.1) (qSel PQ.2)
+      l u CX CY1 CY2 hb.1 hPQ hP.1 hQ hP.2.1
+  have hModelEq : feasibleModel μX intervalReference intervalReference M pSel qSel coupling=model :=
+    AteConcreteApplicationComponents.selected_feasible_model_eq μX intervalReference intervalReference M model pSel qSel hAll
+  have hFrame := EqdFrameworkDraft.original_application_framework μX P p l u CX CY1 CY2 W CW q r w hr hq hp hc hb hd hmixed hw hwm hwb hAlpha hCurv
+  obtain ⟨normG,normK,domain,Φ,rReg,ct,L₁,L₂,Lχ₂,Lχ₃,d₀,d₁,e₀,e₁,dc,
+    hG,hK,hModG,hModK,hAnchor,hConv,hOwner,hSlice,hRiesz,hInt,hRep,hChi,hDom,_hFloorFrame,hNeigh,
+    hC2,hBounds,hTaylor,hChange,hTargetC2,hHessian,hAt,hInv,hTwo,hCurv,hParam,hMod,hPure,_hScore⟩ := hFrame
+  have hEq : ∀ PQ ∈ model,χI PQ.1 PQ.2=χA PQ.1 PQ.2 := fun PQ hPQ => (hChi PQ hPQ).symm
+  have hIntegralC2 := DsTargetRegularityComponents.target_C2_congr_on_model μX intervalReference intervalReference M model
+    (pSel P) (qSel (trainingMarginal P)) normG normK rReg χI χA hEq hTargetC2
+  have hIntegralHess := FrameworkTargetCongruenceDraft.hessian_on_model μX intervalReference intervalReference M model χI χA
+    (pSel P) (qSel (trainingMarginal P)) normG normK rReg ct Lχ₂ Lχ₃ hEq hHessian
+  have hDirsA : Assumptions.MainDirectionsWith μX intervalReference intervalReference M model P (trainingMarginal P)
+      pSel qSel (pSel P) (qSel (trainingMarginal P)) normG normK χA (fun x h => eqdGammaSlice x h q) (eqdAlphaSlice q w) true true :=
+    ⟨d₀,d₁,e₀,e₁,dc,ct,hAt,hInv,hTwo,hCurv,hParam,(fun _ => hMod),hPure⟩
+  have hDirsI := FrameworkTargetCongruenceDraft.directions_on_model μX intervalReference intervalReference M model χI χA
+    P (trainingMarginal P) pSel qSel (pSel P) (qSel (trainingMarginal P)) normG normK
+    (fun x h => eqdGammaSlice x h q) (eqdAlphaSlice q w) true hEq hDirsA
+  have hSelf : pSel P=pa := by simp [pSel,anchoredApplicationDensity]
+  have hMarg := EqdLawPopulationDraft.actual_marginal_data μX P pa hpa l u CX CY1 CY2 hs
+  have hQ := ApplicationDensityComponents.application_density_represents μZ (fun _ => True) (trainingMarginal P) _ hMarg.1
+  have hQeq := ApplicationDensityComponents.application_density_ae μZ (fun _ => True) (trainingMarginal P) _ hMarg.1
+  have hDensity : Assumptions.DensityBounded ν μZ P (trainingMarginal P) (pSel P) (qSel (trainingMarginal P)) := by
+    rw [hSelf]
+    refine ⟨l/2,max (l/2) (2*u),hpa,hQ,half_pos hb.1,le_max_left _ _,?_,?_⟩
+    · exact (EqdLawPopulationDraft.smooth_ae_box μX pa l u CX CY1 CY2 hs).mono fun _ hx => ⟨hx.1,hx.2.trans (le_max_right _ _)⟩
+    · filter_upwards [hQeq,hMarg.2] with z hz hbz
+      have hz' : qSel (trainingMarginal P) z=eqdMarginal pa z := hz
+      rw [hz']
+      exact ⟨hbz.1,hbz.2.trans (le_max_right _ _)⟩
+  have hNontriv : Assumptions.CondSpaceNontrivial μX := Classical.choice hnondeg.2
+  obtain ⟨_δ,_hδ,C,hC,hRate⟩ := Main
+    (μ₁ := μX) (μ₂ := intervalReference) (μW := intervalReference)
+    (M := M) (p := pSel) (q := qSel) (coupling := coupling) (Phat := P) (Qhat := trainingMarginal P)
+    (normG := normG) (normK := normK) (m₁ := eqdLinearMap w) (ρ := ρ)
+    (νm := νm) (νρ := νρ) (domain := domain) (γClass := γC) (αClass := αC)
+    (Γγ := Γγ) (Γα := Γα) (valueγ := fun x h => eqdGammaSlice x h q) (valueα := eqdAlphaSlice q w)
+    (Φ := Φ) (r := rReg) (ct := ct) (L₁ := L₁) (L₂ := L₂) (Lχ₂ := Lχ₂) (Lχ₃ := Lχ₃)
+    (cmin := cmin) (ξ := ξ)
+    (h_anchor := by simpa only [hModelEq] using hAnchor)
+    (h_normG := hG) (h_normK := hK) (h_normModG := hModG) (h_normModK := hModK)
+    (h_density := hDensity) (h_nontrivial := hNontriv) (h_convex := hConv)
+    (h_slice := by simpa only [hModelEq] using hSlice)
+    (h_riesz := by simpa only [hModelEq] using hRiesz)
+    (h_integrable := by simpa only [hModelEq] using hInt)
+    (h_representation := by simpa only [hModelEq] using hRep)
+    (h_dominated := by simpa only [hModelEq] using hDom)
+    (h_neighborhood := hNeigh)
+    (h_nuisanceC2 := by simpa only [hModelEq] using hC2)
+    (h_nuisanceBounds := by simpa only [hModelEq] using hBounds)
+    (h_remainder := by simpa only [hModelEq] using hTaylor)
+    (h_change := by simpa only [hModelEq] using hChange)
+    (h_targetC2 := by simpa only [hModelEq] using hIntegralC2)
+    (h_hessian := by simpa only [hModelEq] using hIntegralHess)
+    (h_directions := by simpa only [hModelEq] using hDirsI)
+    (h_owner := by simpa only [hModelEq] using hOwner)
+    (h_quantile := hξ) (h_floorConstant := hFloor)
+  refine ⟨C,hC,?_⟩
+  intro εγ εα hRegime
+  have hReg := AteConcreteApplicationComponents.example_regime_main_floor cmin εγ εα hRegime
+  obtain ⟨N,hLarge⟩ := hRate εγ εα hReg.1 hReg.2
+  refine ⟨N,?_⟩
+  intro n hn hN
+  have hBound := hLarge n hn hN
+  simp only [hModelEq] at hBound
+  have hRiskEq := AttRateTransportComponents.cs_minimax_congr_on_class χI χA n hN ξ
+    ⟨lt_trans (by norm_num) hξ.1,hξ.2⟩ (fittedUncertaintyClass model γ α (γ P) (α P (trainingMarginal P)) (εγ n) (εα n))
+    (fun PQ hPQ => hEq PQ hPQ.1)
+  rw [hRiskEq] at hBound
+  change ENNReal.ofReal (C*((εγ n : ℝ)*(εα n : ℝ)+(εγ n : ℝ)^2+(Real.sqrt n)⁻¹)) ≤ _
+  simpa only [csRiskAt,dif_pos hN] using hBound
+
+end Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdRateDraft
+
+end
+
+section
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+open scoped ENNReal NNReal Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdWeakClassDraft
+
+open Papers.GeneralFunctional.AEGeneration.EqdWeakClassDraft
+
+export _root_.Papers.GeneralFunctional.AEGeneration.EqdWeakClassDraft (weak_alpha_of_smooth_density_ae smooth_fitted_subset_weak)
+
+end Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdWeakClassDraft
+
+end
+
+section
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+open scoped ENNReal NNReal Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdFullResultDraft
+
+open Papers.GeneralFunctional.AEGeneration.EqdFullResultDraft
+
+set_option linter.unusedVariables false in
+theorem Eqd_approved {X : Type*} [MeasurableSpace X]
+    (K : ℕ) (hK : Assumptions.EqdDimensionSlicing K)
+    (μX : Measure X) [IsProbabilityMeasure μX]
+    (Phat : ProbabilityMeasure ((X × ℝ) × ℝ)) (phat : (X × ℝ) × ℝ → ℝ)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) Phat phat)
+    (w : X × ℝ → ℝ) (W CW l u CX CY₁ CY₂ q ξ cmin : ℝ)
+    (hq : 0 < q ∧ q < 1)
+    (hw : Assumptions.EqdWeightSmoothBounded w W CW)
+    (hwmeas : Assumptions.EqdWeightJointMeasurable w)
+    (hboundary : Assumptions.EqdWeightBoundary w)
+    (hc : Assumptions.EqdDensityDifferentiability phat)
+    (hb : Assumptions.EqdDensityBounds μX phat l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX phat CX CY₁ CY₂)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives phat)
+    (hslack : eLpNorm (fun o => derivWithin (fun t => phat ((o.1.1, t), o.2))
+      (Set.Icc 0 1) o.1.2) ⊤ ((μX.prod intervalReference).prod intervalReference) <
+        ENNReal.ofReal CX ∧
+      eLpNorm (fun o => derivWithin (fun y => phat (o.1, y)) (Set.Icc 0 1) o.2)
+        ⊤ ((μX.prod intervalReference).prod intervalReference) < ENNReal.ofReal CY₁ ∧
+      eLpNorm (fun o => derivWithin (fun y => derivWithin (fun v => phat (o.1, v))
+        (Set.Icc 0 1) y) (Set.Icc 0 1) o.2)
+        ⊤ ((μX.prod intervalReference).prod intervalReference) < ENNReal.ofReal CY₂)
+    (hnondeg : Assumptions.EqdSlicingNondegeneracy μX)
+    (hnonzero : Assumptions.EqdAlphaNonzero μX phat q w)
+    (hcurvature : Assumptions.EqdCurvatureMass μX phat q w)
+    (hξ : Assumptions.ExamplesQuantileLevel ξ) (hfloor : 0 < cmin) :
+    let pa := eqdAnchorDensity μX Phat l u CX CY₁ CY₂
+    ∃ r : ℝ, 0 < r ∧ r ≤ l / 2 ∧
+    let p := anchoredApplicationDensity ((μX.prod intervalReference).prod intervalReference)
+      (EqdSmoothDomain l u CX CY₁ CY₂) Phat pa
+    let qdens := applicationDensity (μX.prod intervalReference) (fun _ => True)
+    let smooth := applicationLawClass ((μX.prod intervalReference).prod intervalReference)
+      (EqdSmoothDomain l u CX CY₁ CY₂) pa r (l / 2) (2 * u)
+    let model := noShiftLocalModel smooth
+    let χ := fun P (_Q : ProbabilityMeasure (X × ℝ)) => Definitions.EqdTarget μX P q w
+    ApplicationFramework μX intervalReference intervalReference (eqdSliceClass l u CX CY₁ CY₂)
+      model Phat (trainingMarginal Phat) p qdens
+      (fun x h => eqdGammaSlice x h q) (eqdAlphaSlice q w) (eqdLinearMap w)
+      (fun o a => (if o.2 < a then 1 else 0) - q) χ true ∧
+    (∀ P ∈ smooth, P ∈ applicationLawClass ((μX.prod intervalReference).prod intervalReference)
+      (EqdWeakDomain μX l u CX CY₁ CY₂) pa r (l / 2) (2 * u)) ∧
+    ∃ C : ℝ, 0 < C ∧ ∀ εγ εα : ℕ → ℝ≥0,
+      Assumptions.ExampleRadiusRegime cmin εγ εα → ∃ n₀ : ℕ,
+      ∀ n ≥ n₀, 0 < n →
+        ENNReal.ofReal (C * ((εγ n : ℝ) ^ 2 + (εγ n : ℝ) * (εα n : ℝ) + (Real.sqrt n)⁻¹)) ≤
+          csRiskAt χ ξ ⟨lt_trans (by norm_num) hξ.1, hξ.2⟩ n
+            (noShiftLocalModel (eqdUncertaintyClass μX Phat pa q w r l u CX CY₁ CY₂
+              (εγ n) (εα n))) := by
+  classical
+  let : IsProbabilityMeasure intervalReference := by constructor; simp [intervalReference]
+  dsimp only
+  let pa := eqdAnchorDensity μX Phat l u CX CY₁ CY₂
+  let r := l/2
+  have hr : 0 < r := half_pos hb.1
+  refine ⟨r,hr,le_rfl,?_⟩
+  let pSel := anchoredApplicationDensity ((μX.prod intervalReference).prod intervalReference)
+    (EqdSmoothDomain l u CX CY₁ CY₂) Phat pa
+  let qSel := applicationDensity (μX.prod intervalReference) (fun _ => True)
+  let smooth := applicationLawClass ((μX.prod intervalReference).prod intervalReference)
+    (EqdSmoothDomain l u CX CY₁ CY₂) pa r (l/2) (2*u)
+  let model := noShiftLocalModel smooth
+  let γ := fun P => Definitions.selectedGamma (fun x h => eqdGammaSlice x h q) (pSel P)
+  let α := fun P Q => Definitions.selectedAlpha (eqdAlphaSlice q w) (pSel P) (qSel Q)
+  let χ := fun P (_ : ProbabilityMeasure (X × ℝ)) => Definitions.EqdTarget μX P q w
+  have hData := EqdLawPopulationDraft.original_anchor_in_smooth_laws μX Phat phat l u CX CY₁ CY₂ r hp hc hb hd hmixed
+  have hpa := hData.1
+  have hs := hData.2.1
+  have hFrame := EqdFrameworkDraft.original_application_framework μX Phat phat l u CX CY₁ CY₂ W CW q r w hr hq hp hc hb hd hmixed hw hwmeas hboundary hnonzero hcurvature
+  have hSubset : ∀ P ∈ smooth, P ∈ applicationLawClass ((μX.prod intervalReference).prod intervalReference)
+      (EqdWeakDomain μX l u CX CY₁ CY₂) pa r (l/2) (2*u) := by
+    intro P hP
+    obtain ⟨p,hp,hs,hDist,hBox⟩ := hP
+    exact ⟨p,hp,eqd_smooth_domain_subset_weak μX l u CX CY₁ CY₂ p hp.1 hs,hDist,hBox⟩
+  refine ⟨hFrame,hSubset,?_⟩
+  obtain ⟨C,hC,hRate⟩ := EqdRateDraft.original_smooth_lower_rate μX Phat phat l u CX CY₁ CY₂ W CW q r w hr hq hp hc hb hd hmixed hw hwmeas hboundary hnonzero hcurvature hnondeg ξ cmin hξ hfloor
+  refine ⟨C,hC,?_⟩
+  intro εγ εα hRegime
+  obtain ⟨N,hLarge⟩ := hRate εγ εα hRegime
+  refine ⟨N,?_⟩
+  intro n hn hN
+  have hBound := hLarge n hn hN
+  let small := fittedUncertaintyClass model γ α (γ Phat) (α Phat (trainingMarginal Phat)) (εγ n) (εα n)
+  let large := noShiftLocalModel (eqdUncertaintyClass μX Phat pa q w r l u CX CY₁ CY₂ (εγ n) (εα n))
+  have hSub : small ⊆ large := EqdWeakClassDraft.smooth_fitted_subset_weak μX Phat pa hpa w l u CX CY₁ CY₂ W CW q r hs hb.1 hq hw hwmeas (εγ n) (εα n)
+  have hMono : csRiskAt χ ξ ⟨lt_trans (by norm_num) hξ.1,hξ.2⟩ n small ≤
+      csRiskAt χ ξ ⟨lt_trans (by norm_num) hξ.1,hξ.2⟩ n large := by
+    simp only [csRiskAt,dif_pos hN]
+    exact MainRateComponents.cs_minimax_mono_class χ n hN ξ _ small large hSub
+  apply le_trans _ hMono
+  simpa only [ite_true,add_comm ((εγ n : ℝ)*(εα n : ℝ)) ((εγ n : ℝ)^2)] using hBound
+
+end Papers.GeneralFunctional.RevisedEqd.AEGeneration.EqdFullResultDraft
+
+end
+
+end
+
+section
+-- Source: EqdJointFamilyComponents.lean
+open MeasureTheory
+
+open Set
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdJointSliceScopeProposal
+
+open Papers.GeneralFunctional.EqdJointSliceScopeProposal
+
+export _root_.Papers.GeneralFunctional.EqdJointSliceScopeProposal (sourceCanonicalJointSliceDomain jointSliceDomain_implies_existing SourceJointSliceCarrier forgetJointSlice)
+
+end Papers.GeneralFunctional.RevisedEqd.EqdJointSliceScopeProposal
+
+open MeasureTheory
+
+open Set
+
+open scoped Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open Papers.GeneralFunctional.EqdJointFamilyBridge
+
+export _root_.Papers.GeneralFunctional.EqdJointFamilyBridge (interval square PhysicalJointRegularity joint_domain_regular joint_domain_of_existing_and_regular physical_joint_add physical_joint_const_mul modulated_rectangle_regular modulated_rectangle_joint_domain anchor_joint_regularity physical_joint_separable_product momentCorrection_joint_from_coefficients mixed_lambda_outcome_joint_continuity delta_outcome_joint_from_explicit_formula cutoff_joint_continuous physical_joint_congr_on fixed_polynomial_joint_regularity moving_polynomial_amplitude_joint_regularity canonical_lifted_G0_joint canonical_lifted_G1_joint physical_joint_treatment_mul momentCorrection_joint_value cutoff_outcome_joint_continuity cutoff_physical_joint_regularity jointSmoothDensityDomain jointSmoothSliceClass joint_slice_subset_existing joint_slice_class_convex joint_application_laws_subset_existing joint_noShift_model_subset_existing joint_slice_member_source_plan old_selector_joint_on_ae_fibres physical_joint_modulated_rectangles jointPerturbation_rebuild_on_actual_model joint_application_member_of_actual_density joint_noShift_pair_of_actual_density admissiblePresentation_restrict regularBase_restrict presentedRectangle_restrict regularSegment_restrict localDirection_restrict regularRectangle_restrict linearOnDomain_restrict rawC2At_restrict nuisance_twice_differentiable_restrict regularityFeasiblePathDomain_restrict nuisance_bounds_restrict nuisance_taylor_restrict nuisance_first_changes_restrict target_twice_differentiable_restrict target_hessian_bounds_restrict sliceDifferentiationUnderIntegral_restrict eqd_gamma_target_slice_independent eqd_alpha_target_slice_independent canonicalPin67_eqd_gamma canonicalPin67_eqd_alpha plan_slice_joint_value source_joint_slice_iff_registered law_with_ae_joint_slices_has_global_joint_version sourceJointSliceClass sourceJointDensityDomain joint_slice_class_eq_source joint_application_laws_eq_source)
+
+end Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open MeasureTheory
+
+open Set
+
+open scoped Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open Papers.GeneralFunctional.EqdJointFamilyBridge
+
+end Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+open scoped Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open Papers.GeneralFunctional.EqdJointFamilyBridge
+
+end Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open MeasureTheory
+
+open Set
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open Papers.GeneralFunctional.EqdJointFamilyBridge
+
+end Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+open scoped Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open Papers.GeneralFunctional.EqdJointFamilyBridge
+
+end Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open MeasureTheory
+
+open Set
+
+open scoped Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open Papers.GeneralFunctional.EqdJointFamilyBridge
+
+end Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open MeasureTheory
+
+open Set
+
+open scoped Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open Papers.GeneralFunctional.EqdJointFamilyBridge
+
+end Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+open scoped Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open Papers.GeneralFunctional.EqdJointFamilyBridge
+
+end Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+open scoped Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open Papers.GeneralFunctional.EqdJointFamilyBridge
+
+lemma anchor_cutoff_joint_from_recipe {X : Type*} [MeasurableSpace X]
+    (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY₁ CY₂ q : ℝ) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p)
+    (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY₁ CY₂)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p)
+    (r : ℝ) (hr : 0 < r) (hsmall : r ≤ 1/16)
+    (χ : ℝ → ℝ) (hχ : ContDiff ℝ 2 χ)
+    (hSupp : tsupport χ ⊆ Ioo (r/2) (1-r/2))
+    (hBand : ∀ x t, t ∈ interval →
+      eqdQuantileRaw (eqdAnchorDensity μX P l u CX CY₁ CY₂) q (x,t)
+        ∈ Icc (4*r) (1-4*r)) :
+    let pa := eqdAnchorDensity μX P l u CX CY₁ CY₂
+    ∀ x,
+      let e := fun z : ℝ × ℝ => χ z.2*(Definitions.AlphaInvariantDelta
+        (fun v => pa ((x,z.1),v)/eqdMarginal pa (x,z.1))
+        (eqdQuantileRaw pa q (x,z.1))).2 z.2
+      PhysicalJointRegularity e ∧ ContinuousOn e square := by
+  let pa := eqdAnchorDensity μX P l u CX CY₁ CY₂
+  obtain ⟨hs,_hcpa,hmpa,hBounds⟩ := eqdAnchorDensity_regular
+    μX P p l u CX CY₁ CY₂ hp hc hb hd hmixed
+  have hGamma := EqdTreatmentComponents.anchor_quantile_C1
+    μX P p l u CX CY₁ CY₂ q hq hp hc hb hd hmixed
+  change ∀ x,
+    let e := fun z : ℝ × ℝ => χ z.2*(Definitions.AlphaInvariantDelta
+      (fun v => pa ((x,z.1),v)/eqdMarginal pa (x,z.1))
+      (eqdQuantileRaw pa q (x,z.1))).2 z.2
+    PhysicalJointRegularity e ∧ ContinuousOn e square
+  intro x
+  let γ := fun t => eqdQuantileRaw pa q (x,t)
+  let a := r/2
+  let b := 1-r/2
+  let L := r/4
+  let U := 1-r/4
+  have ha : 0 < a := by dsimp only [a]; positivity
+  have hb1 : b < 1 := by dsimp only [b]; linarith
+  have hL : 0 < L := by dsimp only [L]; positivity
+  have hU1 : U < 1 := by dsimp only [U]; linarith
+  have hLa : L < a := by dsimp only [L,a]; linarith
+  have hbU : b < U := by dsimp only [b,U]; linarith
+  have hab : a < b := by dsimp only [a,b]; linarith
+  have hLU : L < U := hLa.trans (hab.trans hbU)
+  have hγ : ContDiffOn ℝ 1 γ interval := hGamma x
+  have hγ01 (t : ℝ) (ht : t ∈ interval) : γ t ∈ Ioo (0 : ℝ) 1 := by
+    have h := hBand x t ht
+    constructor <;> dsimp only [γ] at * <;> linarith [h.1,h.2]
+  have hγAB (t : ℝ) (ht : t ∈ interval) : γ t ∈ Ioo a b := by
+    have h := hBand x t ht
+    dsimp only [a,b,γ]
+    constructor <;> linarith [h.1,h.2]
+  have hγLU (t : ℝ) (ht : t ∈ interval) : γ t ∈ Ioo L U :=
+    ⟨hLa.trans (hγAB t ht).1,(hγAB t ht).2.trans hbU⟩
+  have hLower (t : ℝ) (ht : t ∈ interval) (y : ℝ) (hy : y ∈ interval) :
+      l ≤ pa ((x,t),y) := (hBounds x t y ht hy).1
+  let F := fun z : ℝ × ℝ =>
+    Definitions.AlphaInvariantLambda (fun y => pa ((x,z.1),y)) (γ z.1) z.2
+  let Ft := fun z : ℝ × ℝ => derivWithin (fun t => F (t,z.2)) interval z.1
+  let d := fun z : ℝ × ℝ => F z*Real.exp (∫ v in γ z.1..z.2,F (z.1,v))
+  have hJoint := EqdExponentialComponents.mixed_lambda_joint_regular
+    pa hmpa x γ hγ hγ01 L U l hL hU1 hb.1 hLower
+  have hT (y : ℝ) (hy : y ∈ Icc L U) : ContDiffOn ℝ 1 (fun t => F (t,y)) interval :=
+    EqdTreatmentComponents.mixed_lambda_treatment_C1 pa hmpa x γ hγ hγ01 y l
+      ⟨hL.trans_le hy.1,hy.2.trans_lt hU1⟩ hb.1 hLower
+  have hD (t : ℝ) (ht : t ∈ interval) (y : ℝ) (hy : y ∈ Icc L U) :
+      HasDerivWithinAt (fun v => F (v,y)) (Ft (t,y)) interval t :=
+    ((hT y hy).differentiableOn (by norm_num) t ht).hasDerivWithinAt
+  have hExp := EqdExponentialComponents.exponential_joint_regular F Ft L U hLU
+    hJoint.1 hJoint.2 hD γ hγ hγLU
+  have hFLU (t : ℝ) (ht : t ∈ interval) : ContDiffOn ℝ 2 (fun y => F (t,y)) (Icc L U) :=
+    UnivariateAverageComponents.removable_ratio_C2 (fun y => pa ((x,t),y)) (γ t) L U l
+      (EqdInvariantMeasurableComponents.mixed_y_C3 pa hmpa x t ht)
+      hb.1 (hLower t ht) hL (hγLU t ht).1 (hγLU t ht).2 hU1
+  have hSub : interval ×ˢ Icc a b ⊆ interval ×ˢ Icc L U :=
+    fun z hz => ⟨hz.1,⟨hLa.le.trans hz.2.1,hz.2.2.trans hbU.le⟩⟩
+  have hLambdaY := mixed_lambda_outcome_joint_continuity pa hmpa x γ hγ.continuousOn
+    hγ01 a b l ha hb1 hb.1 hLower
+  have hdY := delta_outcome_joint_from_explicit_formula F γ L U a b hLU hLa hbU
+    (fun t ht => Ioo_subset_Icc_self (hγLU t ht)) hFLU
+    (hJoint.1.mono hSub) hLambdaY.1 hLambdaY.2 (hExp.1.mono hSub)
+  have hdT (y : ℝ) (hy : y ∈ Icc a b) : ContDiffOn ℝ 1 (fun t => d (t,y)) interval :=
+    (EqdExponentialComponents.exponential_interval_regular F Ft L U hLU
+      hJoint.1 hJoint.2 hD γ hγ hγLU y
+      ⟨hLa.le.trans hy.1,hy.2.trans hbU.le⟩).2.1
+  have hdC2 (t : ℝ) (ht : t ∈ interval) : ContDiffOn ℝ 2 (fun y => d (t,y)) (Icc a b) :=
+    ((EqdInvariantExtensionComponents.exp_primitive_C2 (fun y => F (t,y))
+      (γ t) L U hLU (Ioo_subset_Icc_self (hγLU t ht)) (hFLU t ht)).2).mono
+      (Icc_subset_Icc hLa.le hbU.le)
+  have hCutJoint := cutoff_physical_joint_regularity χ d a b hχ hSupp hdT hdC2
+    (hExp.2.1.mono hSub) (hExp.2.2.2.mono hSub) hdY.1 hdY.2
+  have hCutValue := cutoff_joint_continuous χ d a b hχ.continuous
+    (hExp.2.1.mono hSub) hSupp
+  have hMargPos (t : ℝ) (ht : t ∈ interval) : 0 < eqdMarginal pa (x,t) :=
+    hb.1.trans_le (EqdInvariantBoundsComponents.section_marginal_bounds _ l u
+      ((hs x).2.1 t ht).continuousOn (hBounds x t · ht ·)).1
+  have hEq (z : ℝ × ℝ) (hz : z ∈ square) :
+      χ z.2*(Definitions.AlphaInvariantDelta
+        (fun v => pa ((x,z.1),v)/eqdMarginal pa (x,z.1)) (γ z.1)).2 z.2 =
+      χ z.2*d z := by
+    rw [EqdLambdaBoundsComponents.delta_div_const _ _ _ (hMargPos z.1 hz.1).ne']
+    rfl
+  exact ⟨physical_joint_congr_on _ _ hCutJoint hEq,hCutValue.congr hEq⟩
+
+end Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+open scoped ENNReal NNReal Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open Papers.GeneralFunctional.EqdJointFamilyBridge
+
+open _root_.Papers.GeneralFunctional.EqdSmoothDirectionComponents hiding anchor_cutoff_moments_regular anchor_cutoff_outcome_bounds anchor_bounded_regular_extension anchor_smooth_direction
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdSmoothDirectionComponents
+
+set_option maxHeartbeats 1000000
+
+lemma anchor_bounded_regular_extension_joint {X : Type*} [MeasurableSpace X]
+    (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY₁ CY₂ q : ℝ) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p)
+    (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY₁ CY₂)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p) :
+    let pa := eqdAnchorDensity μX P l u CX CY₁ CY₂
+    ∃ r C0 CT CY CYY : ℝ, 0 < r ∧ r ≤ 1/16 ∧
+      0 ≤ C0 ∧ 0 ≤ CT ∧ 0 ≤ CY ∧ 0 ≤ CYY ∧
+      (∀ x t, t ∈ Set.Icc (0 : ℝ) 1 → eqdQuantileRaw pa q (x,t) ∈ Set.Icc (4*r) (1-4*r)) ∧
+      ∃ bar : (X × ℝ) × ℝ → ℝ, Measurable bar ∧
+        (∀ x y, ContDiffOn ℝ 1 (fun t => bar ((x,t),y)) (Set.Icc (0 : ℝ) 1)) ∧
+        (∀ x t, t ∈ Set.Icc (0 : ℝ) 1 → ContDiff ℝ 2 (fun y => bar ((x,t),y))) ∧
+        (∀ x t, t ∈ Set.Icc (0 : ℝ) 1 → ∀ y,
+          |bar ((x,t),y)| ≤ C0 ∧
+          |derivWithin (fun v => bar ((x,v),y)) (Set.Icc 0 1) t| ≤ CT ∧
+          |deriv (fun v => bar ((x,t),v)) y| ≤ CY ∧
+          |deriv (deriv (fun v => bar ((x,t),v))) y| ≤ CYY) ∧
+        (∀ x t, t ∈ Set.Icc (0 : ℝ) 1 →
+          Assumptions.AlphaInvariantExtension (fun y => pa ((x,t),y)/eqdMarginal pa (x,t))
+            (fun y => bar ((x,t),y)) (eqdQuantileRaw pa q (x,t)) (2*r) (1-2*r) ∧
+          (∫ y in (0 : ℝ)..eqdQuantileRaw pa q (x,t), bar ((x,t),y)) = 1) ∧
+        (∀ x, PhysicalJointRegularity (fun z : ℝ × ℝ => bar ((x,z.1),z.2))) ∧
+        (∀ x, ContinuousOn (fun z : ℝ × ℝ => bar ((x,z.1),z.2)) square) := by
+  let pa := eqdAnchorDensity μX P l u CX CY₁ CY₂
+  obtain ⟨r,CD,Ce,χ,hr,hsmall,hCD,hCe,hχ,hχcomp,hχrange,hχone,hχsupp,hBand,hReg⟩ :=
+    anchor_cutoff_moments_regular μX P p l u CX CY₁ CY₂ q hq hp hc hb hd hmixed
+  obtain ⟨ηL,ηR,hL,hR,hLcomp,hRcomp,_hsL,_hsR,hL1,hR1,hLl,hRl,hzero⟩ :=
+    EqdInvariantExtensionComponents.fixed_bumps r hr hsmall
+  obtain ⟨L0,L1,L2,hL0,hL1n,hL2,hLB⟩ := compact_C2_jet_bounds ηL hL hLcomp
+  obtain ⟨R0,R1,R2,hR0,hR1n,hR2,hRB⟩ := compact_C2_jet_bounds ηR hR hRcomp
+  obtain ⟨E0,E1,E2,hE0,hE1,hE2,heB⟩ := anchor_cutoff_outcome_bounds
+    μX P p l u CX CY₁ CY₂ q hq hp hc hb hd hmixed r hr χ hχ hχcomp hχsupp hBand
+  let K := (CY₁/l)/(l/u)
+  let A0 := Real.exp K+E0
+  let B0 := E0+A0
+  have hA0 : 0 ≤ A0 := add_nonneg (Real.exp_pos K).le hE0
+  have hB0 : 0 ≤ B0 := add_nonneg hE0 hA0
+  let C0 := E0+A0*L0+B0*R0
+  let CT := Ce+(CD+Ce)*L0+(Ce+(CD+Ce))*R0
+  let CY := E1+A0*L1+B0*R1
+  let CYY := E2+A0*L2+B0*R2
+  let e := fun (x : X) (z : ℝ × ℝ) => χ z.2*(Definitions.AlphaInvariantDelta
+    (fun v => pa ((x,z.1),v)/eqdMarginal pa (x,z.1)) (eqdQuantileRaw pa q (x,z.1))).2 z.2
+  let dl := fun (x : X) t => (Definitions.AlphaInvariantDelta
+    (fun v => pa ((x,t),v)/eqdMarginal pa (x,t)) (eqdQuantileRaw pa q (x,t))).1 (2*r)
+  let raw := fun (x : X) t y => EqdInvariantExtensionComponents.momentCorrection
+    (fun v => e x (t,v)) (dl x t) (2*r) ηL ηR y
+  have hRawT (x : X) (y : ℝ) : ContDiffOn ℝ 1 (fun t => raw x t y) (Set.Icc (0 : ℝ) 1) ∧
+      ∀ t ∈ Set.Icc (0 : ℝ) 1, |derivWithin (fun v => raw x v y) (Set.Icc 0 1) t| ≤ CT := by
+    rcases hReg x with ⟨heT,heC2,heYT,heTB,hdlT,hdlB,_hA,_hB,_hAB⟩
+    exact momentCorrection_treatment_regular (e x) (dl x) ηL ηR (2*r) Ce CD L0 R0
+      (by constructor <;> linarith) hCe hCD heT (fun t ht => (heC2 t ht).continuous) heYT heTB hdlT hdlB
+      (fun y => (hLB y).1) (fun y => (hRB y).1) y
+  have hZero := EqdInvariantBoundsComponents.normalized_anchor_formula_bounds
+    μX P p l u CX CY₁ CY₂ q hq hp hc hb hd hmixed
+  have hCoeff (x : X) (t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) 1) :
+      |dl x t-∫ y in (0 : ℝ)..2*r, e x (t,y)| ≤ A0 ∧
+      |-(∫ y in (0 : ℝ)..1, e x (t,y))-(dl x t-∫ y in (0 : ℝ)..2*r, e x (t,y))| ≤ B0 := by
+    have hI2 := EqdInvariantBoundsComponents.signed_integral_abs_bound (fun y => e x (t,y)) 0 (2*r) E0
+      (by norm_num) (by constructor <;> linarith) hE0 (fun y _hy => (heB x t ht y).1)
+    have hI1 := EqdInvariantBoundsComponents.signed_integral_abs_bound (fun y => e x (t,y)) 0 1 E0
+      (by norm_num) (by norm_num) hE0 (fun y _hy => (heB x t ht y).1)
+    have hDl : |dl x t| ≤ Real.exp K := (hZero.2 x t ht (2*r) (by constructor <;> linarith)).2.1
+    have hA : |dl x t-∫ y in (0 : ℝ)..2*r, e x (t,y)| ≤ A0 :=
+      (abs_sub _ _).trans (add_le_add hDl hI2)
+    exact ⟨hA,(abs_sub _ _).trans (add_le_add (by simpa only [abs_neg] using hI1) hA)⟩
+  have hRawY (x : X) (t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) 1) :
+      ContDiff ℝ 2 (raw x t) ∧ ∀ y, |raw x t y| ≤ C0 ∧ |deriv (raw x t) y| ≤ CY ∧
+        |deriv (deriv (raw x t)) y| ≤ CYY := by
+    have heC2 := (hReg x).2.1 t ht
+    exact linear_C2_jet_bounds (fun y => e x (t,y)) ηL ηR
+      (dl x t-∫ y in (0 : ℝ)..2*r, e x (t,y))
+      (-(∫ y in (0 : ℝ)..1, e x (t,y))-(dl x t-∫ y in (0 : ℝ)..2*r, e x (t,y))) A0 B0 E0 E1 E2 L0 L1 L2 R0 R1 R2
+      heC2 hL hR (hCoeff x t ht) (heB x t ht) hLB hRB
+  let eF : (X × Set.Icc (0 : ℝ) 1) × ℝ → ℝ := fun z => e z.1.1 (z.1.2,z.2)
+  let dlF : X × Set.Icc (0 : ℝ) 1 → ℝ := fun z => dl z.1 z.2
+  have hMeas := EqdInvariantMeasurableComponents.measurable_anchor_exp_delta
+    μX P p l u CX CY₁ CY₂ q hq hp hc hb hd hmixed
+  have heMeas : Measurable eF := (hχ.continuous.measurable.comp measurable_snd).mul hMeas.2
+  have hEval : Measurable (fun z : X × Set.Icc (0 : ℝ) 1 => (z,(2*r : ℝ))) := measurable_id.prodMk measurable_const
+  have hdlMeas := hMeas.1.comp hEval
+  change Measurable dlF at hdlMeas
+  let frame : (X × Set.Icc (0 : ℝ) 1) × ℝ → ℝ := fun z =>
+    EqdInvariantExtensionComponents.momentCorrection (fun v => eF (z.1,v)) (dlF z.1) (2*r) ηL ηR z.2
+  have hFrame : Measurable frame := EqdInvariantExtensionComponents.measurable_momentCorrection eF heMeas dlF hdlMeas
+    (2*r) ηL ηR hL.continuous.measurable hR.continuous.measurable
+  let clamp : ℝ → Set.Icc (0 : ℝ) 1 := Set.projIcc 0 1 (by norm_num)
+  have hClamp : Measurable clamp := continuous_projIcc.measurable
+  let cmap : X × ℝ → X × Set.Icc (0 : ℝ) 1 := fun z => (z.1,clamp z.2)
+  have hCmap : Measurable cmap := measurable_fst.prodMk (hClamp.comp measurable_snd)
+  let bar : (X × ℝ) × ℝ → ℝ := fun z => frame (cmap z.1,z.2)
+  have hBar : Measurable bar := hFrame.comp ((hCmap.comp measurable_fst).prodMk measurable_snd)
+  have hOn (x : X) (t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) 1) : (fun y => bar ((x,t),y)) = raw x t := by
+    funext y
+    simp only [bar,frame,eF,dlF,cmap,clamp,Set.projIcc_of_mem _ ht]
+    rfl
+  have hAt (x : X) (y t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) 1) : bar ((x,t),y) = raw x t y := congrFun (hOn x t ht) y
+
+  have hRawJoint (x : X) :
+      PhysicalJointRegularity (fun z : ℝ × ℝ => raw x z.1 z.2) ∧
+      ContinuousOn (fun z : ℝ × ℝ => raw x z.1 z.2) square := by
+    have he := anchor_cutoff_joint_from_recipe μX P p l u CX CY₁ CY₂ q
+      hq hp hc hb hd hmixed r hr hsmall χ hχ hχsupp hBand x
+    rcases hReg x with ⟨_heT,_heC2,_heYT,_heTB,_hdlT,_hdlB,hA,hBC,_hAB⟩
+    constructor
+    · exact momentCorrection_joint_from_coefficients (e x) (dl x) ηL ηR (2*r)
+        he.1 hA hBC hL.contDiffOn hR.contDiffOn
+    · exact momentCorrection_joint_value (e x)
+        (fun t => dl x t-∫ y in (0 : ℝ)..2*r, e x (t,y))
+        (fun t => -(∫ y in (0 : ℝ)..1, e x (t,y))-
+          (dl x t-∫ y in (0 : ℝ)..2*r, e x (t,y))) ηL ηR
+        he.2 hA.continuousOn hBC.continuousOn hL.continuous.continuousOn hR.continuous.continuousOn
+  have hBarJoint (x : X) : PhysicalJointRegularity
+      (fun z : ℝ × ℝ => bar ((x,z.1),z.2)) :=
+    physical_joint_congr_on _ _ (hRawJoint x).1
+      (fun z hz => hAt x z.2 z.1 hz.1)
+  have hBarValue (x : X) : ContinuousOn
+      (fun z : ℝ × ℝ => bar ((x,z.1),z.2)) square :=
+    (hRawJoint x).2.congr (fun z hz => hAt x z.2 z.1 hz.1)
+
+  refine ⟨r,C0,CT,CY,CYY,hr,hsmall,by dsimp only [C0]; positivity,
+    by dsimp only [CT]; positivity,by dsimp only [CY]; positivity,by dsimp only [CYY]; positivity,hBand,bar,hBar,?_,?_,?_,?_,hBarJoint,hBarValue⟩
+  · intro x y
+    exact (hRawT x y).1.congr (fun t ht => hAt x y t ht)
+  · intro x t ht
+    rw [hOn x t ht]
+    exact (hRawY x t ht).1
+  · intro x t ht y
+    have hY := (hRawY x t ht).2 y
+    have hT := (hRawT x y).2 t ht
+    change |bar ((x,t),y)| ≤ C0 ∧ _
+    rw [hAt x y t ht]
+    have hTVal := derivWithin_congr (fun v hv => hAt x y v hv) (hAt x y t ht)
+    rw [hTVal,hOn x t ht]
+    exact ⟨hY.1,hT,hY.2⟩
+  · intro x t ht
+    rw [hOn x t ht]
+    let f := fun y => pa ((x,t),y)/eqdMarginal pa (x,t)
+    let γ := eqdQuantileRaw pa q (x,t)
+    have hΓ : 2*r < γ ∧ γ < 1-2*r := by
+      have hh := hBand x t ht
+      constructor <;> linarith [hh.1,hh.2]
+    have heC2 := (hReg x).2.1 t ht
+    have hmom := EqdInvariantExtensionComponents.momentCorrection_moments (fun y => e x (t,y)) ηL ηR
+      (dl x t) (2*r) (by constructor <;> linarith) heC2.continuous.continuousOn.integrableOn_Icc
+      hL.continuous.continuousOn.integrableOn_Icc hR.continuous.continuousOn.integrableOn_Icc hL1 hR1 hLl hRl
+    have hmatch (y : ℝ) (hy : y ∈ Set.Icc (2*r) (1-2*r)) :
+        raw x t y = (Definitions.AlphaInvariantDelta f γ).2 y := by
+      change EqdInvariantExtensionComponents.momentCorrection _ _ _ _ _ y = _
+      rw [EqdInvariantExtensionComponents.momentCorrection_matches _ ηL ηR _ _ _ hzero y hy]
+      change χ y*(Definitions.AlphaInvariantDelta f γ).2 y = _
+      rw [hχone y hy,one_mul]
+    have hExt : Assumptions.AlphaInvariantExtension f (raw x t) γ (2*r) (1-2*r) :=
+      ⟨(hRawY x t ht).1.contDiffOn,hmatch,hmom⟩
+    have hN := EqdInvariantMeasurableComponents.normalized_anchor_sections
+      μX P p l u CX CY₁ CY₂ hp hc hb hd hmixed x t ht
+    have hLam := UnivariateAverageComponents.removable_ratio_C2 f γ (2*r) (1-2*r) (l/u) hN.2.1
+      (div_pos hb.1 hb.2.1) hN.2.2 (by positivity) hΓ.1 hΓ.2 (by linarith)
+    have hDer := UnivariateInvariantComponents.exp_primitive_within (Definitions.AlphaInvariantLambda f γ)
+      γ (2*r) (1-2*r) (hΓ.1.trans hΓ.2) ⟨hΓ.1.le,hΓ.2.le⟩ hLam.continuousOn
+    have hpref := UnivariateInvariantComponents.matching_extension_integral
+      (Definitions.AlphaInvariantDelta f γ).1 (Definitions.AlphaInvariantDelta f γ).2 (raw x t)
+      (2*r) (1-2*r) (by positivity) (by linarith) (hΓ.1.trans hΓ.2) hDer
+      (hRawY x t ht).1.continuous.continuousOn hmatch hmom.1 γ ⟨hΓ.1.le,hΓ.2.le⟩
+    exact ⟨hExt,hpref.trans (by simp [Definitions.AlphaInvariantDelta])⟩
+
+lemma anchor_smooth_direction_joint {X : Type*} [MeasurableSpace X]
+    (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY₁ CY₂ q : ℝ) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p)
+    (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY₁ CY₂)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p) :
+    let pa := eqdAnchorDensity μX P l u CX CY₁ CY₂
+    let ν := (μX.prod intervalReference).prod intervalReference
+    ∃ r C0 CT CY CYY : ℝ, 0 < r ∧ r ≤ 1/16 ∧ 0 ≤ C0 ∧ 0 ≤ CT ∧ 0 ≤ CY ∧ 0 ≤ CYY ∧
+      (∀ x t, t ∈ Set.Icc (0 : ℝ) 1 → eqdQuantileRaw pa q (x,t) ∈ Set.Icc (4*r) (1-4*r)) ∧
+      ∃ H : SignedMeasure ((X × ℝ) × ℝ), ∃ h : (X × ℝ) × ℝ → ℝ,
+        Measurable h ∧ Integrable h ν ∧ ν.withDensityᵥ h = H ∧ eLpNorm h ⊤ ν < ⊤ ∧
+        (∀ x y, ContDiffOn ℝ 1 (fun t => h ((x,t),y)) (Set.Icc (0 : ℝ) 1)) ∧
+        (∀ x t, t ∈ Set.Icc (0 : ℝ) 1 → ContDiff ℝ 2 (fun y => h ((x,t),y))) ∧
+        (∀ x t, t ∈ Set.Icc (0 : ℝ) 1 → ∀ y,
+          |h ((x,t),y)| ≤ C0 ∧ |derivWithin (fun v => h ((x,v),y)) (Set.Icc 0 1) t| ≤ CT ∧
+          |deriv (fun v => h ((x,t),v)) y| ≤ CY ∧ |deriv (deriv (fun v => h ((x,t),v))) y| ≤ CYY) ∧
+        (∀ x t, t ∈ Set.Icc (0 : ℝ) 1 →
+          Assumptions.AlphaInvariantExtension (fun y => pa ((x,t),y)/eqdMarginal pa (x,t))
+            (fun y => h ((x,t),y)/eqdMarginal pa (x,t)) (eqdQuantileRaw pa q (x,t)) (2*r) (1-2*r)) ∧
+        (∀ x t, t ∈ Set.Icc (0 : ℝ) 1 → (∫ y in (0 : ℝ)..1, h ((x,t),y)) = 0) ∧
+        (∀ x t, t ∈ Set.Icc (0 : ℝ) 1 →
+          (∫ y in (0 : ℝ)..eqdQuantileRaw pa q (x,t), h ((x,t),y)) = eqdMarginal pa (x,t) ∧
+          0 < eqdMarginal pa (x,t)) ∧
+        (∀ x, PhysicalJointRegularity (fun z : ℝ × ℝ => h ((x,z.1),z.2))) ∧
+        (∀ x, ContinuousOn (fun z : ℝ × ℝ => h ((x,z.1),z.2)) square) := by
+  let pa := eqdAnchorDensity μX P l u CX CY₁ CY₂
+  let ν := (μX.prod intervalReference).prod intervalReference
+  let : IsFiniteMeasure intervalReference := by dsimp only [intervalReference]; infer_instance
+  obtain ⟨r,B0,BT,BY,BYY,hr,hsmall,hB0,hBT,hBY,hBYY,hBand,bar,hBar,hBarT,hBarY,hBarB,hExt,hBarJoint,hBarValue⟩ :=
+    anchor_bounded_regular_extension_joint μX P p l u CX CY₁ CY₂ q hq hp hc hb hd hmixed
+  obtain ⟨hs,_hcpa,hmpa,hB⟩ := eqdAnchorDensity_regular μX P p l u CX CY₁ CY₂ hp hc hb hd hmixed
+  have hpa := eqdAnchorDensity_represents μX P p l u CX CY₁ CY₂ hp hc hb hd hmixed
+  have hmMeas : Measurable (eqdMarginal pa) := WeakIntervalComponents.measurable_interval_integral pa hpa.1
+    (fun _ => 0) (fun _ => 1) measurable_const measurable_const (fun _ => by norm_num)
+  have hmB (x : X) (t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) 1) : l ≤ eqdMarginal pa (x,t) ∧ eqdMarginal pa (x,t) ≤ u :=
+    EqdInvariantBoundsComponents.section_marginal_bounds _ l u ((hs x).2.1 t ht).continuousOn (hB x t · ht ·)
+  have hmPos (x : X) (t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) 1) : 0 < eqdMarginal pa (x,t) := hb.1.trans_le (hmB x t ht).1
+  have hmReg (x : X) : ContDiffOn ℝ 1 (fun t => eqdMarginal pa (x,t)) (Set.Icc (0 : ℝ) 1) ∧
+      ∀ t ∈ Set.Icc (0 : ℝ) 1, |derivWithin (fun v => eqdMarginal pa (x,v)) (Set.Icc 0 1) t| ≤ CX := by
+    have hCont := EqdAnchorComponents.mixed_basic_continuity pa hmpa x
+    have hPX (t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) 1) : ContinuousOn
+        (fun y => derivWithin (fun v => pa ((x,v),y)) (Set.Icc 0 1) t) (Set.Icc (0 : ℝ) 1) :=
+      hCont.2.1.comp (continuous_const.prodMk continuous_id).continuousOn (fun y hy => ⟨ht,hy⟩)
+    have hXB (t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) 1) (y : ℝ) (hy : y ∈ Set.Icc (0 : ℝ) 1) :
+        |derivWithin (fun v => pa ((x,v),y)) (Set.Icc 0 1) t| ≤ CX := by
+      have hh := ((hs x).2.2 t ht y hy).2.2.1
+      simpa only [show 2*(CX/2)=CX by ring] using hh
+    have hP := prefix_treatment_regular (fun z => pa ((x,z.1),z.2)) 1 CX (by norm_num) hd.1.le
+      (fun y hy => (hs x).1 y hy) (fun t ht => ((hs x).2.1 t ht).continuousOn) hPX hXB
+    exact ⟨hP.1,fun t ht => (hP.2 t ht).2⟩
+  let clamp : ℝ → Set.Icc (0 : ℝ) 1 := Set.projIcc 0 1 (by norm_num)
+  have hClamp : Measurable clamp := continuous_projIcc.measurable
+  let cmap : X × ℝ → X × ℝ := fun z => (z.1,clamp z.2)
+  have hCmap : Measurable cmap := measurable_fst.prodMk ((measurable_subtype_coe.comp hClamp).comp measurable_snd)
+  let h : (X × ℝ) × ℝ → ℝ := fun z => eqdMarginal pa (cmap z.1)*bar (cmap z.1,z.2)
+  have hMeas : Measurable h := ((hmMeas.comp hCmap).comp measurable_fst).mul
+    (hBar.comp ((hCmap.comp measurable_fst).prodMk measurable_snd))
+  have hBound (z : (X × ℝ) × ℝ) : |h z| ≤ u*B0 := by
+    dsimp only [h]
+    rw [abs_mul,abs_of_pos (hmPos z.1.1 (clamp z.1.2) (clamp z.1.2).property)]
+    exact mul_le_mul (hmB z.1.1 (clamp z.1.2) (clamp z.1.2).property).2
+      (hBarB z.1.1 (clamp z.1.2) (clamp z.1.2).property z.2).1 (abs_nonneg _) hb.2.1.le
+  have hInt : Integrable h ν := (integrable_const (u*B0)).mono' hMeas.aestronglyMeasurable
+    (Filter.Eventually.of_forall (fun z => by simpa only [Real.norm_eq_abs] using hBound z))
+  have hNorm : eLpNorm h ⊤ ν ≤ ENNReal.ofReal (u*B0) := by
+    rw [eLpNorm_exponent_top]
+    exact eLpNormEssSup_le_of_ae_bound (Filter.Eventually.of_forall
+      (fun z => by simpa only [Real.norm_eq_abs] using hBound z))
+  have hOn (x : X) (t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) 1) :
+      (fun y => h ((x,t),y)) = (fun y => eqdMarginal pa (x,t)*bar ((x,t),y)) := by
+    funext y
+    simp only [h,cmap,clamp,Set.projIcc_of_mem _ ht]
+  have hAt (x : X) (y t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) 1) :
+      h ((x,t),y) = eqdMarginal pa (x,t)*bar ((x,t),y) := congrFun (hOn x t ht) y
+  have hu0 : 0 ≤ u := hb.2.1.le
+  have hCX0 : 0 ≤ CX := hd.1.le
+
+  have hJoint (x : X) : PhysicalJointRegularity
+      (fun z : ℝ × ℝ => h ((x,z.1),z.2)) := by
+    have hProduct := physical_joint_treatment_mul
+      (fun z : ℝ × ℝ => bar ((x,z.1),z.2)) (fun t => eqdMarginal pa (x,t))
+      (hBarJoint x) (hBarValue x) (hmReg x).1
+    exact physical_joint_congr_on _ _ hProduct
+      (fun z hz => hAt x z.2 z.1 hz.1)
+  have hJointValue (x : X) : ContinuousOn
+      (fun z : ℝ × ℝ => h ((x,z.1),z.2)) square := by
+    have hmC : ContinuousOn (fun z : ℝ × ℝ => eqdMarginal pa (x,z.1)) square :=
+      (hmReg x).1.continuousOn.comp continuous_fst.continuousOn (fun _ hz => hz.1)
+    exact (hmC.mul (hBarValue x)).congr (fun z hz => hAt x z.2 z.1 hz.1)
+
+  refine ⟨r,u*B0,CX*B0+u*BT,u*BY,u*BYY,hr,hsmall,by positivity,by positivity,by positivity,by positivity,
+    hBand,ν.withDensityᵥ h,h,hMeas,hInt,rfl,hNorm.trans_lt ENNReal.ofReal_lt_top,?_,?_,?_,?_,?_,?_,hJoint,hJointValue⟩
+  · intro x y
+    exact ((hmReg x).1.mul (hBarT x y)).congr (fun t ht => hAt x y t ht)
+  · intro x t ht
+    rw [hOn x t ht]
+    exact contDiff_const.mul (hBarY x t ht)
+  · intro x t ht y
+    have hBase := hBarB x t ht y
+    have hT := ((((hmReg x).1.differentiableOn (by norm_num)) t ht).hasDerivWithinAt).mul
+      (((hBarT x y).differentiableOn (by norm_num)) t ht).hasDerivWithinAt
+    have hTv : derivWithin (fun v => eqdMarginal pa (x,v)*bar ((x,v),y)) (Set.Icc 0 1) t =
+        derivWithin (fun v => eqdMarginal pa (x,v)) (Set.Icc 0 1) t*bar ((x,t),y) +
+        eqdMarginal pa (x,t)*derivWithin (fun v => bar ((x,v),y)) (Set.Icc 0 1) t :=
+      hT.derivWithin (uniqueDiffOn_Icc_zero_one t ht)
+    refine ⟨hBound ((x,t),y),?_,?_,?_⟩
+    · rw [derivWithin_congr (fun v hv => hAt x y v hv) (hAt x y t ht),hTv]
+      exact (abs_add_le _ _).trans (add_le_add
+        (by rw [abs_mul]; exact mul_le_mul ((hmReg x).2 t ht) hBase.1 (abs_nonneg _) hd.1.le)
+        (by rw [abs_mul,abs_of_pos (hmPos x t ht)]; exact mul_le_mul (hmB x t ht).2 hBase.2.1 (abs_nonneg _) hb.2.1.le))
+    · rw [hOn x t ht,deriv_const_mul_field,abs_mul,abs_of_pos (hmPos x t ht)]
+      exact mul_le_mul (hmB x t ht).2 hBase.2.2.1 (abs_nonneg _) hb.2.1.le
+    · rw [hOn x t ht,deriv_const_mul_field',deriv_const_mul_field,abs_mul,abs_of_pos (hmPos x t ht)]
+      exact mul_le_mul (hmB x t ht).2 hBase.2.2.2 (abs_nonneg _) hb.2.1.le
+  · intro x t ht
+    have hDiv : (fun y => h ((x,t),y)/eqdMarginal pa (x,t)) = (fun y => bar ((x,t),y)) := by
+      funext y
+      rw [hAt x y t ht]
+      field_simp [(hmPos x t ht).ne']
+    rw [hDiv]
+    exact (hExt x t ht).1
+  · intro x t ht
+    rw [hOn x t ht,intervalIntegral.integral_const_mul,(hExt x t ht).1.2.2.2,mul_zero]
+  · intro x t ht
+    rw [hOn x t ht,intervalIntegral.integral_const_mul,(hExt x t ht).2,mul_one]
+    exact ⟨rfl,hmPos x t ht⟩
+
+end Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open Papers.GeneralFunctional.EqdJointFamilyBridge
+
+end Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open MeasureTheory
+
+open Filter
+
+open scoped ENNReal NNReal Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open Papers.GeneralFunctional.EqdJointFamilyBridge
+
+set_option maxHeartbeats 1000000
+
+theorem CorEqdAlphaInvariantPerturbationJoint {X : Type*} [MeasurableSpace X]
+    (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY₁ CY₂ q : ℝ) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p)
+    (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY₁ CY₂)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p) :
+    let pa := eqdAnchorDensity μX P l u CX CY₁ CY₂
+                                                                       
+                                                                                           
+    ∃ H : SignedMeasure ((X × ℝ) × ℝ), ∃ h : (X × ℝ) × ℝ → ℝ,
+      Measurable h ∧ Integrable h ((μX.prod intervalReference).prod intervalReference) ∧
+      ((μX.prod intervalReference).prod intervalReference).withDensityᵥ h = H ∧
+      eLpNorm h ⊤ ((μX.prod intervalReference).prod intervalReference) < ⊤ ∧
+      ∃ ct : ℝ, 0 < ct ∧
+      ∃ rawPath : ℝ → (X × ℝ) × ℝ → ℝ,
+      Assumptions.NewPin63 pa h ct rawPath ∧
+      (∀ x t, t ∈ Set.Icc (0 : ℝ) 1 → (∫ y in (0 : ℝ)..1, h ((x, t), y)) = 0) ∧
+      (∀ s : ℝ, |s| ≤ ct →
+        RepresentsDensity ((μX.prod intervalReference).prod intervalReference)
+          (signedPathLaw P H s) (rawPath s) ∧
+        EqdWeakDomain μX l u CX CY₁ CY₂ (rawPath s) ∧
+        EqdSmoothDomain l u CX CY₁ CY₂ (rawPath s) ∧
+        jointSmoothDensityDomain l u CX CY₁ CY₂ (rawPath s) ∧
+        ∀ x t, t ∈ Set.Icc (0 : ℝ) 1 →
+          let γs := eqdQuantileRaw (rawPath s) q (x, t)
+          rawPath s ((x, t), γs) = pa ((x, t), eqdQuantileRaw pa q (x, t))) ∧
+      (∀ x t, t ∈ Set.Icc (0 : ℝ) 1 →
+        (∫ y in (0 : ℝ)..eqdQuantileRaw pa q (x, t), h ((x, t), y)) =
+          eqdMarginal pa (x, t) ∧ 0 < eqdMarginal pa (x, t)) ∧
+      (∀ x, PhysicalJointRegularity (fun z : ℝ × ℝ => h ((x,z.1),z.2))) ∧
+      (∀ x, ContinuousOn (fun z : ℝ × ℝ => h ((x,z.1),z.2)) square) := by
+  let pa := eqdAnchorDensity μX P l u CX CY₁ CY₂
+  obtain ⟨r,C0,CT,CY,CYY,hr,hsmall,hC0,hCT,hCY,hCYY,hBand,H,h,hm,hi,hH,hnorm,hT,hY,hB,hExt,h0,hPref,hJoint,hValue⟩ :=
+    anchor_smooth_direction_joint μX P p l u CX CY₁ CY₂ q hq hp hc hb hd hmixed
+  obtain ⟨hpa,_hcpa,hmpa,hpaB⟩ := eqdAnchorDensity_regular μX P p l u CX CY₁ CY₂ hp hc hb hd hmixed
+  have hpaRep := eqdAnchorDensity_represents μX P p l u CX CY₁ CY₂ hp hc hb hd hmixed
+  obtain ⟨ct,hct,hStep⟩ := EqdInvariantPathComponents.common_step l u CX CY₁ CY₂ r C0 CT CY CYY
+    hb.1 hb.2.1 hd.1 hd.2.1 hd.2.2.1 hr hC0 hCT hCY hCYY
+  let rawPath := fun (s : ℝ) (o : (X × ℝ) × ℝ) => pa o+s*h o
+  refine ⟨H,h,hm,hi,hH,hnorm,ct,hct,rawPath,?_,h0,?_,hPref,hJoint,hValue⟩
+  · intro s _hs
+    rfl
+  · intro s hs
+    have hstep := hStep s hs
+    have hSmooth : EqdSmoothDomain l u CX CY₁ CY₂ (rawPath s) :=
+      EqdInvariantPathComponents.affine_smooth_domain pa h l u CX CY₁ CY₂ C0 CT CY CYY s hpa (fun x t ht y hy => hpaB x t y ht hy) hT hY hB
+        ⟨hstep.1,hstep.2.1,hstep.2.2.1,hstep.2.2.2.1,hstep.2.2.2.2.1⟩
+    have hPos (x : X) (t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) 1) (y : ℝ) (hy : y ∈ Set.Icc (0 : ℝ) 1) :
+        0 < rawPath s ((x,t),y) := by
+      have hh := ((hSmooth x).2.2 t ht y hy).1
+      linarith [hb.1]
+    have hMeas : Measurable (rawPath s) := hpaRep.1.add (measurable_const.mul hm)
+    have hLaw := EqdInvariantPathComponents.affine_actual_pathlaw μX P pa h H hpaRep hm hi hH h0 s (fun x t ht y hy => (hPos x t ht y hy).le)
+    have hWeak := eqd_smooth_domain_subset_weak μX l u CX CY₁ CY₂ (rawPath s) hMeas hSmooth
+    have hJointPath : ∀ x, PhysicalJointRegularity
+        (fun z : ℝ × ℝ => rawPath s ((x,z.1),z.2)) := by
+      intro x
+      exact physical_joint_add _ _
+        (anchor_joint_regularity pa l u (CX/2) (CY₁/2) (CY₂/2) hpa hmpa x)
+        (physical_joint_const_mul _ s (hJoint x))
+    refine ⟨hLaw,hWeak,hSmooth,⟨hSmooth,hJointPath⟩,?_⟩
+    intro x t ht
+    let m := eqdMarginal pa (x,t)
+    let f := fun y => pa ((x,t),y)/m
+    let bar := fun y => h ((x,t),y)/m
+    have hmPos : 0 < m := (hPref x t ht).2
+    have hN := EqdInvariantMeasurableComponents.normalized_anchor_sections
+      μX P p l u CX CY₁ CY₂ hp hc hb hd hmixed x t ht
+    have hBase : Assumptions.AlphaInvariantDensity f (l/u) :=
+      ⟨hN.1,hN.2.1,div_pos hb.1 hb.2.1,hN.2.2⟩
+    have hQ0 := EqdInvariantMeasurableComponents.normalized_quantile_eq pa (x,t) q hN.1 hq
+    have hInterval : Assumptions.AlphaInvariantInterval (2*r)
+        (Definitions.UnivariateQuantile f q hBase.1 hq) (1-2*r) := by
+      rw [hQ0]
+      have hh := hBand x t ht
+      exact ⟨by positivity,by linarith [hh.1],by linarith [hh.2],by linarith⟩
+    have hExtension : Assumptions.AlphaInvariantExtension f bar
+        (Definitions.UnivariateQuantile f q hBase.1 hq) (2*r) (1-2*r) := by
+      rw [hQ0]
+      exact hExt x t ht
+    have hBar0 : (∫ y in (0 : ℝ)..1, bar y) = 0 := by
+      rw [intervalIntegral.integral_div,h0 x t ht,zero_div]
+    have hAlg (y : ℝ) : f y+s*bar y = rawPath s ((x,t),y)/m := by
+      dsimp only [f,bar,rawPath]
+      rw [add_div,mul_div_assoc]
+    have hPertC : ContinuousOn (fun y => f y+s*bar y) (Set.Icc (0 : ℝ) 1) :=
+      hBase.2.1.continuousOn.add (continuousOn_const.mul hExtension.1.continuousOn)
+    have hFi : IntervalIntegrable f volume 0 1 := hBase.2.1.continuousOn.intervalIntegrable_of_Icc (by norm_num)
+    have hBi : IntervalIntegrable bar volume 0 1 := hExtension.1.continuousOn.intervalIntegrable_of_Icc (by norm_num)
+    have hPert : unitIntervalDensity (fun y => f y+s*bar y) := by
+      refine ⟨hPertC.integrableOn_Icc,?_,?_⟩
+      · intro y hy
+        change 0 ≤ f y+s*bar y
+        rw [hAlg y]
+        exact div_nonneg (hPos x t ht y hy).le hmPos.le
+      · rw [intervalIntegral.integral_add hFi (hBi.const_mul s),intervalIntegral.integral_const_mul,
+          hBase.1.2.2,hBar0,mul_zero,add_zero]
+    have hMass : eqdMarginal (rawPath s) (x,t) = m := by
+      change (∫ y in (0 : ℝ)..1, pa ((x,t),y)+s*h ((x,t),y)) = m
+      rw [intervalIntegral.integral_add (((hpa x).2.1 t ht).continuousOn.intervalIntegrable_of_Icc (by norm_num))
+        (((hY x t ht).continuous.continuousOn.intervalIntegrable_of_Icc (by norm_num)).const_mul s),
+        intervalIntegral.integral_const_mul,h0 x t ht,mul_zero,add_zero]
+      rfl
+    have hNormFn : (fun y => f y+s*bar y) = (fun y => rawPath s ((x,t),y)/eqdMarginal (rawPath s) (x,t)) := by
+      funext y
+      rw [hMass]
+      exact hAlg y
+    have hUnit : unitIntervalDensity (fun y => rawPath s ((x,t),y)/eqdMarginal (rawPath s) (x,t)) := by
+      rw [← hNormFn]
+      exact hPert
+    have hQpert : Definitions.AlphaInvariantPerturbedQuantile f bar s q hPert hq = eqdQuantileRaw (rawPath s) q (x,t) := by
+      have hh := EqdInvariantMeasurableComponents.normalized_quantile_eq (rawPath s) (x,t) q hUnit hq
+      unfold Definitions.UnivariateQuantile at hh
+      rw [← hNormFn] at hh
+      exact hh
+    have hRootData := EqdAnchorComponents.positive_density_quantile_root ((hpa x).2.1 t ht).continuousOn
+      (fun y hy => hb.1.trans_le (hpaB x t y ht hy).1) q hq
+    have hRoot : (∫ y in (0 : ℝ)..eqdQuantileRaw pa q (x,t), pa ((x,t),y)) = q*m := hRootData.2.1
+    have hLoc : eqdQuantileRaw (rawPath s) q (x,t) ∈ Set.Icc (2*r) (1-2*r) :=
+      EqdInvariantPathComponents.affine_quantile_location (fun y => pa ((x,t),y)) (fun y => h ((x,t),y)) q l r C0 s
+        (eqdQuantileRaw pa q (x,t)) ((hpa x).2.1 t ht).continuousOn (hY x t ht).continuous.continuousOn
+        hq hb.1 hr hsmall hC0 (fun y hy => (hpaB x t y ht hy).1) (fun y _hy => (hB x t ht y).1)
+        (h0 x t ht) (hBand x t ht) hRoot hstep.2.2.2.2.2 (hPos x t ht)
+    have hAlphaLoc : Assumptions.AlphaInvariantQuantileLocation
+        (Definitions.AlphaInvariantPerturbedQuantile f bar s q hPert hq) (2*r) (1-2*r) := by
+      rw [hQpert]
+      exact hLoc
+    have hInv := AlphaInvariantPerturbation f bar q (l/u) s (2*r) (1-2*r)
+      hBase hq hInterval hExtension hPert hAlphaLoc
+    rw [hQpert,hQ0] at hInv
+    have hScaled := congrArg (fun v : ℝ => v*m) hInv
+    dsimp only [f,bar] at hScaled
+    field_simp [hmPos.ne'] at hScaled
+    exact hScaled
+
+end Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+open scoped ENNReal NNReal Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open Papers.GeneralFunctional.EqdJointFamilyBridge
+
+open _root_.Papers.GeneralFunctional.EqdAmplitudeDataDraft hiding alpha_direction_physical_data alpha_invariant_witness_data physical_direction_source_gauge_finite
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAmplitudeDataDraft
+
+open _root_.Papers.GeneralFunctional.EqdModulatedRectanglesDraft hiding anchor_physical_direction_data anchor_common_modulated_rectangles anchor_polynomial_modulation_paths
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdModulatedRectanglesDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialSourceNormDraft hiding anchor_lifted_direction_source_gauge_finite anchor_lifted_finite_raw_direction anchor_polynomial_no_shift_paths anchor_polynomial_joint_perturbations
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialSourceNormDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialLiftDraft hiding anchor_lifted_direction_data
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialLiftDraft
+
+open _root_.Papers.GeneralFunctional.EqdActualTargetPairingsDraft hiding anchor_regular_base physical_finite_raw_direction physical_local_directions_and_rectangle physical_joint_perturbation anchor_moving_target_first_pairing original_parametric_direction_nonzero anchor_fixed_moving_target_second_pairing original_mixed_curvature_amplitude_exists anchor_alpha_first_zero_of_invariance anchor_invariant_diagonal_target_second_pairing original_diagonal_curvature_witness original_parametric_physical_witness anchor_all_physical_modulated_rectangles original_shared_main_directions
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdActualTargetPairingsDraft
+
+set_option maxHeartbeats 1000000
+
+lemma alpha_invariant_witness_data_joint {X : Type*} [MeasurableSpace X] (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 q : ℝ) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    let ν := (μX.prod intervalReference).prod intervalReference
+    ∃ M : ℝ,0 < M ∧ ∃ h : (X × ℝ) × ℝ → ℝ,
+      PhysicalDirectionData μX M h ∧ WeakTrainingNormDraft.weakTrainingGauge μX (ν.withDensityᵥ h) < ⊤ ∧
+      (∀ x t,t ∈ Icc (0 : ℝ) 1 →
+        (∫ y in (0 : ℝ)..eqdQuantileRaw pa q (x,t),h ((x,t),y))=eqdMarginal pa (x,t) ∧ 0 < eqdMarginal pa (x,t)) ∧
+      (∀ A : X × ℝ → ℝ,∀ B : ℝ,DoseAmplitudeData B A →
+        let hA := fun o : (X × ℝ) × ℝ => A o.1*h o
+        PhysicalDirectionData μX (2*B*M) hA ∧ ∃ c : ℝ,0 < c ∧
+          ∀ w : X × ℝ → ℝ,∀ s : ℝ,|s| ≤ c → ∀ z : X × ℝ,
+            eqdAlphaRaw (Definitions.affineDensity pa hA s) q w z=eqdAlphaRaw pa q w z) ∧
+      (∀ x, PhysicalJointRegularity (fun z : ℝ × ℝ => h ((x,z.1),z.2))) ∧
+      (∀ x, ContinuousOn (fun z : ℝ × ℝ => h ((x,z.1),z.2)) square) := by
+  dsimp only
+  let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+  obtain ⟨_H,h,hm,hi,_hH,hN,ct,hct,rawPath,hPin,h0,hPaths,hPref,hJoint,hValue⟩ :=
+    CorEqdAlphaInvariantPerturbationJoint μX P p l u CX CY1 CY2 q hq hp hc hb hd hmixed
+  have hPa := eqdAnchorDensity_represents μX P p l u CX CY1 CY2 hp hc hb hd hmixed
+  have hHalf := (eqdAnchorDensity_regular μX P p l u CX CY1 CY2 hp hc hb hd hmixed).1
+  have hPathSmooth (s : ℝ) (hs : |s| ≤ ct) : EqdSmoothDomain l u CX CY1 CY2 (Definitions.affineDensity pa h s) := by
+    have hSmooth := (hPaths s hs).2.2.1
+    have hEq : rawPath s=Definitions.affineDensity pa h s := hPin s hs
+    rw [hEq] at hSmooth
+    exact hSmooth
+  have hDensity : ∀ s : ℝ,|s| ≤ ct → ∀ x t,t ∈ Icc (0 : ℝ) 1 →
+      Definitions.affineDensity pa h s ((x,t),eqdQuantileRaw (Definitions.affineDensity pa h s) q (x,t))=
+        pa ((x,t),eqdQuantileRaw pa q (x,t)) := by
+    intro s hs
+    have hD := (hPaths s hs).2.2.2.2
+    have hEq : rawPath s=Definitions.affineDensity pa h s := hPin s hs
+    rw [hEq] at hD
+    exact hD
+  have hAffZero : Definitions.affineDensity pa h 0=pa := by funext o;change pa o+0*h o=pa o;ring
+  have hBase : EqdSmoothDomain l u CX CY1 CY2 pa := by
+    have hBase0 := hPathSmooth 0 (by simpa using hct.le)
+    rw [hAffZero] at hBase0
+    exact hBase0
+  obtain ⟨M,hM,hData⟩ := direction_data_of_smooth_endpoint μX pa h l u CX CY1 CY2 ct hb.1 hct hPa.1 hm hi hBase
+    (hPathSmooth ct (le_of_eq (abs_of_pos hct))) h0
+  have hGauge := source_gauge_finite_of_smooth_endpoint μX pa h l u CX CY1 CY2 ct hct hd.1.le hd.2.1.le hd.2.2.1.le
+    hPa.1 hm hi hN hHalf (hPathSmooth ct (le_of_eq (abs_of_pos hct)))
+  refine ⟨M,hM,h,hData,hGauge,hPref,?_,hJoint,hValue⟩
+  intro A B hA
+  have hProduct := direction_mul_amplitude μX M B h A hData hA
+  obtain ⟨c,hcPos,hDC⟩ := moving_density_invariant_mul_amplitude pa h q ct B hct A hA hDensity
+  refine ⟨hProduct,c,hcPos,?_⟩
+  exact raw_alpha_invariant_of_moving_density μX pa _ q c (2*B*M) l u CX CY1 CY2 hBase hProduct hDC
+
+lemma original_diagonal_curvature_witness_joint {X : Type*} [MeasurableSpace X] (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 W CW q r : ℝ) (w : X × ℝ → ℝ) (hr : 0 < r) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p)
+    (hw : Assumptions.EqdWeightSmoothBounded w W CW) (hwm : Assumptions.EqdWeightJointMeasurable w)
+    (hwb : Assumptions.EqdWeightBoundary w) (hAlpha : Assumptions.EqdAlphaNonzero μX p q w)
+    (hCurv : Assumptions.EqdCurvatureMass μX p q w) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    ∃ M : ℝ,0 < M ∧ ∃ g : (X × ℝ) × ℝ → ℝ,PhysicalDirectionData μX M g ∧
+      ∃ c : ℝ,0 < c ∧
+        (∀ s : ℝ,|s| ≤ c → ∀ z : X × ℝ,
+          eqdAlphaRaw (Definitions.affineDensity pa g s) q w z=eqdAlphaRaw pa q w z) ∧
+        targetSecondRaw μX intervalReference intervalReference P (trainingMarginal P)
+          (fun R _ => Definitions.EqdTarget μX R q w) (g,(0 : X × ℝ → ℝ)) (g,0) ≠ 0 ∧
+      (∀ x, PhysicalJointRegularity (fun z : ℝ × ℝ => g ((x,z.1),z.2))) ∧
+      (∀ x, ContinuousOn (fun z : ℝ × ℝ => g ((x,z.1),z.2)) square) := by
+  dsimp only
+  let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+  have hCoeff := EqdAnchorNondegeneracyDraft.original_anchor_coefficients μX P p l u CX CY1 CY2 W CW q w hq hp hc hb hd hmixed hw hwm hAlpha hCurv
+  obtain ⟨B,hB,A,hA,hPair⟩ := quadratic_amplitude_exists μX _ hCoeff.2.2.1 hCoeff.2.2.2.1 hCoeff.2.2.2.2
+  obtain ⟨M,hM,h,hH,_hGauge,hPrefix,hTest,hJoint,hValue⟩ := alpha_invariant_witness_data_joint μX P p l u CX CY1 CY2 q hq hp hc hb hd hmixed
+  obtain ⟨hG,c,hcPos,hInv⟩ := hTest A B hA
+  let g := fun o : (X × ℝ) × ℝ => A o.1*h o
+  have hGP : ∀ z : X × ℝ,z.2 ∈ Icc (0 : ℝ) 1 →
+      (∫ y in (0 : ℝ)..eqdQuantileRaw pa q z,g (z,y))=A z*eqdMarginal pa z := by
+    intro z hz
+    change (∫ y in (0 : ℝ)..eqdQuantileRaw pa q z,A z*h (z,y))=A z*eqdMarginal pa z
+    rw [intervalIntegral.integral_const_mul,(hPrefix z.1 z.2 hz).1]
+  have hGJoint (x : X) : PhysicalJointRegularity
+      (fun z : ℝ × ℝ => g ((x,z.1),z.2)) :=
+    physical_joint_treatment_mul _ _ (hJoint x) (hValue x) (hA.smooth x)
+  have hGValue (x : X) : ContinuousOn
+      (fun z : ℝ × ℝ => g ((x,z.1),z.2)) square := by
+    have hAc : ContinuousOn (fun z : ℝ × ℝ => A (x,z.1)) square :=
+      (hA.smooth x).continuousOn.comp continuous_fst.continuousOn (fun _ hz => hz.1)
+    exact hAc.mul (hValue x)
+  refine ⟨2*B*M,by positivity,g,hG,c,hcPos,hInv w,?_,hGJoint,hGValue⟩
+  rw [anchor_invariant_diagonal_target_second_pairing μX P p l u CX CY1 CY2 W CW q r w hr hq hp hc hb hd hmixed hw hwm hwb
+    (2*B*M) g hG A hGP c hcPos (hInv w)]
+  exact hPair
+
+end Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+open scoped ENNReal NNReal Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open Papers.GeneralFunctional.EqdJointFamilyBridge
+
+open _root_.Papers.GeneralFunctional.EqdAmplitudeDataDraft hiding alpha_direction_physical_data alpha_invariant_witness_data physical_direction_source_gauge_finite
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAmplitudeDataDraft
+
+open _root_.Papers.GeneralFunctional.EqdModulatedRectanglesDraft hiding anchor_physical_direction_data anchor_common_modulated_rectangles anchor_polynomial_modulation_paths
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdModulatedRectanglesDraft
+
+open _root_.Papers.GeneralFunctional.EqdActualTargetPairingsDraft hiding anchor_regular_base physical_finite_raw_direction physical_local_directions_and_rectangle physical_joint_perturbation anchor_moving_target_first_pairing original_parametric_direction_nonzero anchor_fixed_moving_target_second_pairing original_mixed_curvature_amplitude_exists anchor_alpha_first_zero_of_invariance anchor_invariant_diagonal_target_second_pairing original_diagonal_curvature_witness original_parametric_physical_witness anchor_all_physical_modulated_rectangles original_shared_main_directions
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdActualTargetPairingsDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialDirectionsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialDirectionsDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialLiftDraft hiding anchor_lifted_direction_data
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialLiftDraft
+
+set_option maxHeartbeats 1000000
+
+lemma original_parametric_physical_witness_joint {X : Type*} [MeasurableSpace X] (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 W CW q r : ℝ) (w : X × ℝ → ℝ) (hr : 0 < r) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p)
+    (hw : Assumptions.EqdWeightSmoothBounded w W CW) (hwm : Assumptions.EqdWeightJointMeasurable w)
+    (hwb : Assumptions.EqdWeightBoundary w) (hAlpha : Assumptions.EqdAlphaNonzero μX p q w)
+    (hCurv : Assumptions.EqdCurvatureMass μX p q w) :
+    ∃ M : ℝ,0 < M ∧ ∃ g : (X × ℝ) × ℝ → ℝ,PhysicalDirectionData μX M g ∧
+      targetFirstRaw μX intervalReference intervalReference P (trainingMarginal P)
+        (fun R _ => Definitions.EqdTarget μX R q w) (g,(0 : X × ℝ → ℝ)) ≠ 0 ∧
+      (∀ x, PhysicalJointRegularity (fun z : ℝ × ℝ => g ((x,z.1),z.2))) := by
+  have hCoeff := EqdAnchorNondegeneracyDraft.original_anchor_coefficients μX P p l u CX CY1 CY2 W CW q w hq hp hc hb hd hmixed hw hwm hAlpha hCurv
+  obtain ⟨B,hB,A,hA,hPair⟩ := linear_amplitude_exists μX _ hCoeff.1.1 hCoeff.1.2.1 hCoeff.1.2.2
+  obtain ⟨M,hM,hData⟩ := anchor_physical_direction_data μX P p l u CX CY1 CY2 q hq hp hc hb hd hmixed
+  let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+  let v := liftedDirection movingQuantileDirection (eqdQuantileRaw pa q)
+  let g := fun o : (X × ℝ) × ℝ => A o.1*v o
+  have hG : PhysicalDirectionData μX (2*B*M) g := direction_mul_amplitude μX M B v A (hData movingQuantileDirection (by simp)) hA
+  have hGamma := EqdTreatmentComponents.anchor_quantile_C1
+    μX P p l u CX CY1 CY2 q hq hp hc hb hd hmixed
+  obtain ⟨ρ,hρ,_hρsmall,hBand⟩ := EqdInvariantMeasurableComponents.anchor_quantile_common_band
+    μX P p l u CX CY1 CY2 q hq hp hc hb hd hmixed
+  have hInterior : ∀ x t, t ∈ interval →
+      0 < eqdQuantileRaw pa q (x,t) ∧ eqdQuantileRaw pa q (x,t) < 1 := by
+    intro x t ht
+    have h := hBand x t ht
+    constructor <;> linarith [h.1,h.2]
+  have hJoint (x : X) : PhysicalJointRegularity
+      (fun z : ℝ × ℝ => g ((x,z.1),z.2)) :=
+    canonical_lifted_G1_joint (eqdQuantileRaw pa q) A hGamma hA.smooth hInterior x
+  refine ⟨2*B*M,by positivity,g,hG,?_,hJoint⟩
+  rw [anchor_moving_target_first_pairing μX P p l u CX CY1 CY2 W CW q r w hr hq hp hc hb hd hmixed hw hwm hwb B A hA]
+  exact hPair
+
+end Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+open scoped ENNReal NNReal Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open Papers.GeneralFunctional.EqdJointFamilyBridge
+
+open _root_.Papers.GeneralFunctional.EqdModulatedRectanglesDraft hiding anchor_physical_direction_data anchor_common_modulated_rectangles anchor_polynomial_modulation_paths
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdModulatedRectanglesDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialFeasibleDraft hiding anchor_polynomial_training_paths anchor_fixed_direction_global_gamma_invariant
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialFeasibleDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialSourceNormDraft hiding anchor_lifted_direction_source_gauge_finite anchor_lifted_finite_raw_direction anchor_polynomial_no_shift_paths anchor_polynomial_joint_perturbations
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialSourceNormDraft
+
+set_option maxHeartbeats 1000000
+
+end Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open MeasureTheory
+
+open scoped ENNReal
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open Papers.GeneralFunctional.EqdJointFamilyBridge
+
+end Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+open scoped ENNReal NNReal Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open Papers.GeneralFunctional.EqdJointFamilyBridge
+
+open _root_.Papers.GeneralFunctional.EqdModulatedRectanglesDraft hiding anchor_physical_direction_data anchor_common_modulated_rectangles anchor_polynomial_modulation_paths
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdModulatedRectanglesDraft
+
+open _root_.Papers.GeneralFunctional.EqdAmplitudeDataDraft hiding alpha_direction_physical_data alpha_invariant_witness_data physical_direction_source_gauge_finite
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAmplitudeDataDraft
+
+open _root_.Papers.GeneralFunctional.EqdActualTargetPairingsDraft hiding anchor_regular_base physical_finite_raw_direction physical_local_directions_and_rectangle physical_joint_perturbation anchor_moving_target_first_pairing original_parametric_direction_nonzero anchor_fixed_moving_target_second_pairing original_mixed_curvature_amplitude_exists anchor_alpha_first_zero_of_invariance anchor_invariant_diagonal_target_second_pairing original_diagonal_curvature_witness original_parametric_physical_witness anchor_all_physical_modulated_rectangles original_shared_main_directions
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdActualTargetPairingsDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialDirectionsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialDirectionsDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialLiftDraft hiding anchor_lifted_direction_data
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialLiftDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialSourceNormDraft hiding anchor_lifted_direction_source_gauge_finite anchor_lifted_finite_raw_direction anchor_polynomial_no_shift_paths anchor_polynomial_joint_perturbations
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialSourceNormDraft
+
+open _root_.Papers.GeneralFunctional.WeakTrainingNormDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.WeakTrainingNormDraft
+
+set_option maxHeartbeats 1000000
+
+lemma anchor_all_joint_physical_modulated_rectangles {X : Type*} [MeasurableSpace X] (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 r : ℝ) (hr : 0 < r)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p) (M : ℝ) (hM : 0 ≤ M) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    let qraw := applicationDensity (μX.prod intervalReference) (fun _ => True) (trainingMarginal P)
+    let model := noShiftLocalModel (applicationLawClass ((μX.prod intervalReference).prod intervalReference)
+      (jointSmoothDensityDomain l u CX CY1 CY2) pa r (l/2) (2*u))
+    ∃ ct : ℝ,0 < ct ∧ ∀ g h : (X × ℝ) × ℝ → ℝ,
+      PhysicalDirectionData μX M g → PhysicalDirectionData μX M h →
+      (∀ x, PhysicalJointRegularity (fun z : ℝ × ℝ => g ((x,z.1),z.2))) →
+      (∀ x, PhysicalJointRegularity (fun z : ℝ × ℝ => h ((x,z.1),z.2))) →
+      ∀ ψ : X → ℝ,Measurable ψ → (∀ x,|ψ x| ≤ 1) →
+      PresentedRectangle μX intervalReference intervalReference (jointSmoothSliceClass l u CX CY1 CY2) model P (trainingMarginal P) pa qraw
+        (modulateRaw ψ (g,(0 : X × ℝ → ℝ))) (modulateRaw ψ (h,0)) ct ct := by
+  let : IsFiniteMeasure intervalReference := by unfold intervalReference;infer_instance
+  dsimp only
+  let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+  let qraw := applicationDensity (μX.prod intervalReference) (fun _ => True) (trainingMarginal P)
+  have hpa := eqdAnchorDensity_represents μX P p l u CX CY1 CY2 hp hc hb hd hmixed
+  obtain ⟨hHalf,_hcpa,hmpa,hBox⟩ := eqdAnchorDensity_regular μX P p l u CX CY1 CY2 hp hc hb hd hmixed
+  have hMarg := GeneralUpperBiasComponents.marginal_represents (μX.prod intervalReference) intervalReference P pa hpa
+  have hQ := ApplicationDensityComponents.application_density_represents (μX.prod intervalReference) (fun _ => True) (trainingMarginal P) _ hMarg
+  obtain ⟨ct,hct,hRects⟩ := physical_joint_modulated_rectangles μX P pa qraw l u CX CY1 CY2 r M
+    hb.1 hb.2.1 hd.1 hd.2.1 hd.2.2.1 hr hM hpa hQ hHalf (fun x t ht y hy => hBox x t y ht hy)
+    (anchor_joint_regularity pa l u (CX/2) (CY1/2) (CY2/2) hHalf hmpa)
+  refine ⟨ct,hct,?_⟩
+  intro g h hg hh hgJoint hhJoint ψ hψ hψB
+  have hRes := (hRects g h hg hh hgJoint hhJoint ψ hψ hψB).1
+  have hMod (f : (X × ℝ) × ℝ → ℝ) :
+      modulateRaw ψ (f,(0 : X × ℝ → ℝ))=((fun o => ψ o.1.1*f o),(0 : X × ℝ → ℝ)) := by
+    apply Prod.ext
+    · rfl
+    · funext z
+      change ψ z.1*0=0
+      exact mul_zero _
+  rw [hMod g,hMod h]
+  exact hRes
+
+lemma original_shared_main_directions_joint {X : Type*} [MeasurableSpace X] (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 W CW q r : ℝ) (w : X × ℝ → ℝ) (hr : 0 < r) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p)
+    (hw : Assumptions.EqdWeightSmoothBounded w W CW) (hwm : Assumptions.EqdWeightJointMeasurable w)
+    (hwb : Assumptions.EqdWeightBoundary w) (hAlpha : Assumptions.EqdAlphaNonzero μX p q w)
+    (hCurv : Assumptions.EqdCurvatureMass μX p q w) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    let ν := (μX.prod intervalReference).prod intervalReference
+    let μZ := μX.prod intervalReference
+    let pSel := anchoredApplicationDensity ν (EqdSmoothDomain l u CX CY1 CY2) P pa
+    let qSel := applicationDensity μZ (fun _ => True)
+    let model := noShiftLocalModel (applicationLawClass ν (jointSmoothDensityDomain l u CX CY1 CY2) pa r (l/2) (2*u))
+    Assumptions.MainDirectionsWith μX intervalReference intervalReference (jointSmoothSliceClass l u CX CY1 CY2)
+      model P (trainingMarginal P) pSel qSel pa (qSel (trainingMarginal P))
+      (weakTrainingGauge μX) (WeakDoseNormDraft.weakDoseGauge μX) (fun R _ => Definitions.EqdTarget μX R q w)
+      (fun x h => eqdGammaSlice x h q) (eqdAlphaSlice q w) true true := by
+  classical
+  let : IsFiniteMeasure intervalReference := by unfold intervalReference;infer_instance
+  dsimp only
+  let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+  let ν := (μX.prod intervalReference).prod intervalReference
+  let μZ := μX.prod intervalReference
+  let pSel := anchoredApplicationDensity ν (EqdSmoothDomain l u CX CY1 CY2) P pa
+  let qSel := applicationDensity μZ (fun _ => True)
+  let qraw := qSel (trainingMarginal P)
+  let model := noShiftLocalModel (applicationLawClass ν (jointSmoothDensityDomain l u CX CY1 CY2) pa r (l/2) (2*u))
+  let χ := fun R (_ : ProbabilityMeasure (X × ℝ)) => Definitions.EqdTarget μX R q w
+  obtain ⟨B,hB,A,hA,hMix⟩ := original_mixed_curvature_amplitude_exists μX P p l u CX CY1 CY2 W CW q r w hr hq hp hc hb hd hmixed hw hwm hwb hAlpha hCurv
+  obtain ⟨Me,hMe,ge,hGe,ce,hce,hAlphaInv,hDiag,hGeJoint,_hGeValue⟩ := original_diagonal_curvature_witness_joint μX P p l u CX CY1 CY2 W CW q r w hr hq hp hc hb hd hmixed hw hwm hwb hAlpha hCurv
+  obtain ⟨Mc,hMc,gc,hGc,hParam,hGcJoint⟩ := original_parametric_physical_witness_joint μX P p l u CX CY1 CY2 W CW q r w hr hq hp hc hb hd hmixed hw hwm hwb hAlpha hCurv
+  obtain ⟨M,hM,hData⟩ := anchor_physical_direction_data μX P p l u CX CY1 CY2 q hq hp hc hb hd hmixed
+  let g0 := liftedDirection fixedQuantileDirection (eqdQuantileRaw pa q)
+  let v1 := liftedDirection movingQuantileDirection (eqdQuantileRaw pa q)
+  let g1 := fun o : (X × ℝ) × ℝ => A o.1*v1 o
+  have hG0 : PhysicalDirectionData μX M g0 := hData fixedQuantileDirection (by simp)
+  have hG1 : PhysicalDirectionData μX (2*B*M) g1 := direction_mul_amplitude μX M B v1 A (hData movingQuantileDirection (by simp)) hA
+  have hGamma := EqdTreatmentComponents.anchor_quantile_C1
+    μX P p l u CX CY1 CY2 q hq hp hc hb hd hmixed
+  obtain ⟨ρ,hρ,_hρsmall,hBand⟩ := EqdInvariantMeasurableComponents.anchor_quantile_common_band
+    μX P p l u CX CY1 CY2 q hq hp hc hb hd hmixed
+  have hInterior : ∀ x t, t ∈ interval →
+      0 < eqdQuantileRaw pa q (x,t) ∧ eqdQuantileRaw pa q (x,t) < 1 := by
+    intro x t ht
+    have h := hBand x t ht
+    constructor <;> linarith [h.1,h.2]
+  have hG0Joint := canonical_lifted_G0_joint (eqdQuantileRaw pa q) hGamma hInterior
+  have hG1Joint := canonical_lifted_G1_joint (eqdQuantileRaw pa q) A hGamma hA.smooth hInterior
+
+  let U := max M (max (2*B*M) (max Me Mc))
+  have hU : 0 ≤ U := hM.le.trans (le_max_left _ _)
+  have hG0U : PhysicalDirectionData μX U g0 := PhysicalDirectionData.mono μX M U g0 hG0 (le_max_left _ _)
+  have hG1U : PhysicalDirectionData μX U g1 := PhysicalDirectionData.mono μX (2*B*M) U g1 hG1
+    ((le_max_left _ _).trans (le_max_right _ _))
+  have hGeU : PhysicalDirectionData μX U ge := PhysicalDirectionData.mono μX Me U ge hGe
+    ((le_max_left _ _).trans ((le_max_right _ _).trans (le_max_right _ _)))
+  have hGcU : PhysicalDirectionData μX U gc := PhysicalDirectionData.mono μX Mc U gc hGc
+    ((le_max_right _ _).trans ((le_max_right _ _).trans (le_max_right _ _)))
+  obtain ⟨ct,hct,hRects⟩ := anchor_all_joint_physical_modulated_rectangles μX P p l u CX CY1 CY2 r hr hp hc hb hd hmixed U hU
+  obtain ⟨cg,hcg,hGammaInv⟩ := EqdPolynomialFeasibleDraft.anchor_fixed_direction_global_gamma_invariant μX P p l u CX CY1 CY2 q r hr hq hp hc hb hd hmixed
+  let ctMain := min ct (min cg ce)
+  have hctMain : 0 < ctMain := lt_min hct (lt_min hcg hce)
+  have hctBound : ctMain ≤ ct := min_le_left _ _
+  have hcgBound : ctMain ≤ cg := (min_le_right _ _).trans (min_le_left _ _)
+  have hceBound : ctMain ≤ ce := (min_le_right _ _).trans (min_le_right _ _)
+  let oldModel := noShiftLocalModel (applicationLawClass ν (EqdSmoothDomain l u CX CY1 CY2) pa r (l/2) (2*u))
+  have hJoint (g : (X × ℝ) × ℝ → ℝ) (hG : PhysicalDirectionData μX U g)
+      (hGJoint : ∀ x, PhysicalJointRegularity (fun z : ℝ × ℝ => g ((x,z.1),z.2))) :
+      FiniteRawDirection ν μZ (weakTrainingGauge μX) (WeakDoseNormDraft.weakDoseGauge μX) (g,(0 : X × ℝ → ℝ)) ∧
+      Definitions.JointPerturbation ν μZ pSel qSel model P (trainingMarginal P)
+        (ν.withDensityᵥ g) (μZ.withDensityᵥ (0 : X × ℝ → ℝ)) := by
+    refine ⟨physical_finite_raw_direction μX P p l u CX CY1 CY2 hp hc hb hd hmixed U g hG,?_⟩
+    apply jointPerturbation_rebuild_on_actual_model ν μZ pSel qSel oldModel model
+      P (trainingMarginal P) (ν.withDensityᵥ g) (μZ.withDensityᵥ (0 : X × ℝ → ℝ))
+      (physical_joint_perturbation μX P p l u CX CY1 CY2 r hr hp hc hb hd hmixed U g hG)
+    refine ⟨ct,hct,?_⟩
+    intro s hs
+    obtain ⟨R,S,hR,hS,hAd⟩ := hRects g g hG hG hGJoint hGJoint
+      (fun _ => (1 : ℝ)) measurable_const (fun _ => by norm_num) s 0 hs (by simpa using hct.le)
+    exact ⟨R,S,by simpa only [modulateRaw,one_mul,zero_smul,add_zero] using hR,
+      by simpa only [modulateRaw,one_mul,zero_smul,add_zero] using hS,hAd.1⟩
+  have hMod (g : (X × ℝ) × ℝ → ℝ) (hG : PhysicalDirectionData μX U g)
+      (hGJoint : ∀ x, PhysicalJointRegularity (fun z : ℝ × ℝ => g ((x,z.1),z.2))) :
+      Assumptions.Z1ModulationPath μX intervalReference intervalReference model P (trainingMarginal P) g (0 : X × ℝ → ℝ) := by
+    refine ⟨ct,hct,?_⟩
+    intro ψ hψ hψB
+    dsimp only
+    intro _hG0 _hK0 s hs
+    obtain ⟨R,S,hR,hS,hAd⟩ := hRects g g hG hG hGJoint hGJoint ψ hψ hψB s 0 hs (by simpa using hct.le)
+    refine ⟨R,S,?_,?_,hAd.1⟩
+    · simpa only [zero_smul,add_zero,modulateRaw] using hR
+    · simpa only [zero_smul,add_zero,modulateRaw] using hS
+  refine ⟨(g0,0),(g1,0),(ge,0),(ge,0),(gc,0),ctMain,⟨hctMain,?_⟩,?_,?_,⟨hMix,hDiag⟩,?_,?_,?_⟩
+  · intro d hd
+    simp only [Set.mem_insert_iff,Set.mem_singleton_iff] at hd
+    rcases hd with rfl | rfl | rfl | rfl
+    · exact hJoint g0 hG0U hG0Joint
+    · exact hJoint g1 hG1U hG1Joint
+    · exact hJoint ge hGeU hGeJoint
+    · exact hJoint ge hGeU hGeJoint
+  · intro s hs
+    constructor
+    · exact hGammaInv s (hs.trans hcgBound)
+    · exact hAlphaInv s (hs.trans hceBound)
+  · intro ψ hψ hψB
+    constructor
+    · intro _ _ s t hs ht
+      exact hRects g0 g1 hG0U hG1U hG0Joint hG1Joint ψ hψ hψB s t (hs.trans hctBound) (ht.trans hctBound)
+    · intro _ _ s t hs ht
+      exact hRects ge ge hGeU hGeU hGeJoint hGeJoint ψ hψ hψB s t (hs.trans hctBound) (ht.trans hctBound)
+  · exact ⟨(hJoint gc hGcU hGcJoint).1,(hJoint gc hGcU hGcJoint).2,hParam⟩
+  · intro _ d hd
+    simp only [Set.mem_insert_iff,Set.mem_singleton_iff] at hd
+    rcases hd with rfl | rfl | rfl | rfl | rfl
+    · exact hMod g0 hG0U hG0Joint
+    · exact hMod g1 hG1U hG1Joint
+    · exact hMod ge hGeU hGeJoint
+    · exact hMod ge hGeU hGeJoint
+    · exact hMod gc hGcU hGcJoint
+  · intro _
+    exact hDiag
+
+end Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+open scoped ENNReal
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open Papers.GeneralFunctional.EqdJointFamilyBridge
+
+end Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open MeasureTheory
+
+open Set
+
+open scoped ENNReal
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open Papers.GeneralFunctional.EqdJointFamilyBridge
+
+section Admissibility
+
+variable {Z₁ Z₂ W : Type*}
+  [MeasurableSpace Z₁] [MeasurableSpace Z₂] [MeasurableSpace W]
+  (μ₁ : Measure Z₁) (μ₂ : Measure Z₂) (μW : Measure W)
+  (Msmall Mlarge : Set (Z₂ × W → ℝ))
+  (small large : Set (ProbabilityMeasure ((Z₁ × Z₂) × W) ×
+    ProbabilityMeasure (Z₁ × Z₂)))
+  (hM : Msmall ⊆ Mlarge) (hModel : small ⊆ large)
+
+end Admissibility
+
+end Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open MeasureTheory
+
+open Set
+
+open scoped ENNReal
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open Papers.GeneralFunctional.EqdJointFamilyBridge
+
+end Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open MeasureTheory
+
+open Set
+
+open scoped ENNReal
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open Papers.GeneralFunctional.EqdJointFamilyBridge
+
+section
+
+variable {Z₁ Z₂ W : Type*}
+  [MeasurableSpace Z₁] [MeasurableSpace Z₂] [MeasurableSpace W]
+  (μ₁ : Measure Z₁) (μ₂ : Measure Z₂) (μW : Measure W)
+  (Msmall Mlarge : Set (Z₂ × W → ℝ))
+  (small large : Set (ProbabilityMeasure ((Z₁ × Z₂) × W) × ProbabilityMeasure (Z₁ × Z₂)))
+  (hM : Msmall ⊆ Mlarge) (hModel : small ⊆ large)
+  (phat : (Z₁ × Z₂) × W → ℝ) (qhat : Z₁ × Z₂ → ℝ)
+  (normG : SignedMeasure ((Z₁ × Z₂) × W) → ℝ≥0∞)
+  (normK : SignedMeasure (Z₁ × Z₂) → ℝ≥0∞) (r ct : ℝ)
+
+local notation "rBase" => regularBase_restrict μ₁ μ₂ μW Msmall Mlarge small large hM hModel phat qhat r
+
+local notation "rLocal" => localDirection_restrict μ₁ μ₂ μW Msmall Mlarge small large hM hModel phat qhat normG normK r
+
+local notation "rSegment" => regularSegment_restrict μ₁ μ₂ μW Msmall Mlarge small large hM hModel phat qhat r
+
+local notation "rRectangle" => regularRectangle_restrict μ₁ μ₂ μW Msmall Mlarge small large hM hModel phat qhat r
+
+local notation "rPath" => regularityFeasiblePathDomain_restrict μ₁ μ₂ μW Msmall Mlarge small large hM hModel phat qhat normG normK r ct
+
+end
+
+end Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open MeasureTheory
+
+open Set
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open Papers.GeneralFunctional.EqdJointFamilyBridge
+
+end Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open MeasureTheory
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open Papers.GeneralFunctional.EqdJointFamilyBridge
+
+variable {X : Type*} [MeasurableSpace X]
+
+end Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+open scoped ENNReal NNReal Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open Papers.GeneralFunctional.EqdJointFamilyBridge
+
+set_option maxHeartbeats 2000000
+
+lemma original_joint_application_framework {X : Type*} [MeasurableSpace X]
+    (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 W CW q r : ℝ) (w : X × ℝ → ℝ) (hr : 0 < r) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p)
+    (hw : Assumptions.EqdWeightSmoothBounded w W CW) (hwm : Assumptions.EqdWeightJointMeasurable w)
+    (hwb : Assumptions.EqdWeightBoundary w) (hAlpha : Assumptions.EqdAlphaNonzero μX p q w)
+    (hCurv : Assumptions.EqdCurvatureMass μX p q w) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    let pSel := anchoredApplicationDensity ((μX.prod intervalReference).prod intervalReference)
+      (EqdSmoothDomain l u CX CY1 CY2) P pa
+    let qSel := applicationDensity (μX.prod intervalReference) (fun _ => True)
+    let model := noShiftLocalModel (applicationLawClass ((μX.prod intervalReference).prod intervalReference)
+      (jointSmoothDensityDomain l u CX CY1 CY2) pa r (l/2) (2*u))
+    ApplicationFramework μX intervalReference intervalReference (jointSmoothSliceClass l u CX CY1 CY2)
+      model P (trainingMarginal P) pSel qSel (fun x h => eqdGammaSlice x h q) (eqdAlphaSlice q w)
+      (eqdLinearMap w) (fun o a => (if o.2 < a then 1 else 0)-q)
+      (fun R _ => Definitions.EqdTarget μX R q w) true := by
+  classical
+  let : IsProbabilityMeasure intervalReference := by constructor; simp [intervalReference]
+  dsimp only
+  let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+  let μZ := μX.prod intervalReference
+  let ν := μZ.prod intervalReference
+  let pSel := anchoredApplicationDensity ν (EqdSmoothDomain l u CX CY1 CY2) P pa
+  let qSel := applicationDensity μZ (fun _ => True)
+  let laws := applicationLawClass ν (jointSmoothDensityDomain l u CX CY1 CY2) pa r (l/2) (2*u)
+  let model := noShiftLocalModel laws
+  let oldModel := noShiftLocalModel (applicationLawClass ν
+    (EqdSmoothDomain l u CX CY1 CY2) pa r (l/2) (2*u))
+  let newM := jointSmoothSliceClass l u CX CY1 CY2
+  let oldM := eqdSliceClass l u CX CY1 CY2
+  have hMSubset : newM ⊆ oldM := joint_slice_subset_existing l u CX CY1 CY2
+  have hModelSubset : model ⊆ oldModel :=
+    joint_noShift_model_subset_existing μX l u CX CY1 CY2 r pa
+  let adToOld := admissiblePresentation_restrict μX intervalReference intervalReference
+    newM oldM model oldModel hMSubset hModelSubset
+  let nG := WeakTrainingNormDraft.weakTrainingGauge μX
+  let nK := WeakDoseNormDraft.weakDoseGauge μX
+  have hAnchorData := EqdLawPopulationDraft.original_anchor_in_smooth_laws μX P p l u CX CY1 CY2 r hp hc hb hd hmixed
+  have hpa : RepresentsDensity ν P pa := hAnchorData.1
+  have hs : EqdSmoothDomain l u CX CY1 CY2 pa := hAnchorData.2.1
+  have hSelf : pSel P=pa := by simp [pSel,anchoredApplicationDensity]
+  have hAnchorRaw := (EqdActualTargetPairingsDraft.anchor_regular_base μX P p l u CX CY1 CY2 r hp hc hb hd hmixed).1
+  have hAnchorJoint := anchor_joint_regularity pa l u CX CY1 CY2 hs
+    (eqdAnchorDensity_regular μX P p l u CX CY1 CY2 hp hc hb hd hmixed).2.2.1
+  have hNewLaw : P ∈ laws := joint_application_member_of_actual_density
+    μX P pa pa l u CX CY1 CY2 r hAnchorData.2.2 hpa ⟨hs,hAnchorJoint⟩
+  have hAnchor : Assumptions.AdmissiblePresentation μX intervalReference intervalReference
+      newM model P (trainingMarginal P) (pSel P) (qSel (trainingMarginal P)) := by
+    rw [hSelf]
+    refine ⟨⟨hNewLaw,rfl⟩,hAnchorRaw.2.1,hAnchorRaw.2.2.1,?_⟩
+    filter_upwards [hAnchorRaw.2.2.2] with x hx
+    exact ⟨⟨hx.1,hAnchorJoint x⟩,hx.2⟩
+  have hG := WeakTrainingNormDraft.gauge_isDirectionNorm μX
+  have hK := WeakDoseNormDraft.gauge_isDirectionNorm μX
+  have hModG : ∀ (ψ : X → ℝ) (C : ℝ), Measurable ψ → (∀ x,|ψ x| ≤ C) →
+      ∀ g : (X × ℝ) × ℝ → ℝ, Integrable g ν →
+      nG (ν.withDensityᵥ (fun o => ψ o.1.1*g o)) ≤ ENNReal.ofReal C*nG (ν.withDensityᵥ g) := by
+    intro ψ C hψ hBound g hg
+    exact WeakTrainingNormDraft.gauge_modulation μX ψ hψ g hg C hBound
+  have hModK : ∀ (ψ : X → ℝ) (C : ℝ), Measurable ψ → (∀ x,|ψ x| ≤ C) →
+      ∀ k : X × ℝ → ℝ, Integrable k μZ →
+      nK (μZ.withDensityᵥ (fun z => ψ z.1*k z)) ≤ ENNReal.ofReal C*nK (μZ.withDensityᵥ k) := by
+    intro ψ C hψ hBound k hk
+    exact WeakDoseNormDraft.gauge_modulation μX ψ hψ k hk C hBound
+  have hOwner := AEGeneration.EqdAEOwnerDraft.original_model_owner μX P pa hpa w l u CX CY1 CY2 r W CW q hs hb.1 hw hwm hq
+  have hSlice := AEGeneration.EqdConditionalSlicesDraft.original_model_conditional_slice_dependence μX P pa hpa w l u CX CY1 CY2 r W CW q hs hb.1 hw hwm hq
+  have hRiesz := EqdLawFullRieszDraft.original_model_linear_riesz_objects μX P pa hpa w l u CX CY1 CY2 r W CW q hs hb.1 hd.1.le hw hwm hwb hq
+  have hInt := EqdLawTestDomainDraft.original_model_expectations_integrable μX P pa hpa w l u CX CY1 CY2 r W CW q hs hb.1 hw hwm hq
+  have hRep := EqdLawWeakSliceTargetDraft.original_model_target_slice_integral μX P pa hpa w l u CX CY1 CY2 r W CW q hs hb.1 hd.1.le hw hwm hq
+  have hChi := EqdLawWeakTargetDraft.original_model_actual_target_agreement μX P pa hpa w l u CX CY1 CY2 r W CW q hs hb.1 hd.1.le hw hwm hq
+  have hMom := EqdLawScoreMomentDraft.original_model_score_moment μX P pa hpa l u CX CY1 CY2 r q hs hb.1 hq
+  obtain ⟨d₀,d₁,e₀,e₁,dc,ct,hMain,hInv,hTwo,hCurv,hParam,hMod,hPure⟩ :=
+    original_shared_main_directions_joint μX P p l u CX CY1 CY2 W CW q r w hr hq hp hc hb hd hmixed hw hwm hwb hAlpha hCurv
+  have hUniform := EqdFirstChangesDraft.original_uniform_nuisance_regularity μX w l u CX CY1 CY2 W CW q hb.1 hq hw hwm P pa hpa model (pSel P) (qSel (trainingMarginal P))
+  obtain ⟨hC2,hDeriv,hTaylor,hChanges⟩ := hUniform.2 r ct
+  have hDom := EqdWeakSliceTransferDraft.original_slice_differentiation_under_integral μX w l u CX CY1 CY2 W CW r q hb.1 hd.1.le hq hw hwm hwb laws (pSel P) (qSel (trainingMarginal P)) nG nK
+  have hTargetC2 := EqdTargetMixedDraft.original_target_twice_differentiable μX P pa hpa w l u CX CY1 CY2 W CW r r q hs hb.1 hd.1.le hq hw hwm hwb (pSel P) (qSel (trainingMarginal P)) nG nK
+  obtain ⟨hLχ₂,hLχ₃,hHess⟩ := AEGeneration.EqdHessianChangeDraft.original_target_hessian_bounds μX P pa hpa w l u CX CY1 CY2 W CW r q hs hb.1 hd.1.le hq hw hwm hwb (pSel P) (qSel (trainingMarginal P))
+  have hC2New := nuisance_twice_differentiable_restrict μX intervalReference intervalReference
+    newM oldM model model hMSubset (Subset.refl model) (pSel P) (qSel (trainingMarginal P))
+    nG nK r (fun x h => eqdGammaSlice x h q) (eqdAlphaSlice q w) hC2
+  have hBoundsNew := nuisance_bounds_restrict μX intervalReference intervalReference
+    newM oldM model model hMSubset (Subset.refl model) (pSel P) (qSel (trainingMarginal P))
+    nG nK r P (fun x h => eqdGammaSlice x h q) (eqdAlphaSlice q w) _ _ hDeriv
+  have hTaylorNew := nuisance_taylor_restrict μX intervalReference intervalReference
+    newM oldM model model hMSubset (Subset.refl model) (pSel P) (qSel (trainingMarginal P))
+    nG nK r ct P (fun x h => eqdGammaSlice x h q) (eqdAlphaSlice q w) _ hTaylor
+  have hChangesNew := nuisance_first_changes_restrict μX intervalReference intervalReference
+    newM oldM model model hMSubset (Subset.refl model) (pSel P) (qSel (trainingMarginal P))
+    nG nK r ct P (fun x h => eqdGammaSlice x h q) (eqdAlphaSlice q w) _ hChanges
+  have hDomNew := sliceDifferentiationUnderIntegral_restrict μX intervalReference intervalReference
+    newM oldM model model hMSubset (Subset.refl model) (pSel P) (qSel (trainingMarginal P))
+    nG nK r _ hDom
+  have hTargetNew := target_twice_differentiable_restrict μX intervalReference intervalReference
+    newM oldM model oldModel hMSubset hModelSubset (pSel P) (qSel (trainingMarginal P))
+    nG nK r (fun R _ => Definitions.EqdTarget μX R q w) hTargetC2
+  have hHessNew := target_hessian_bounds_restrict μX intervalReference intervalReference
+    newM oldM model oldModel hMSubset hModelSubset (pSel P) (qSel (trainingMarginal P))
+    nG nK r ct (fun R _ => Definitions.EqdTarget μX R q w) _ _ (hHess r ct)
+
+  refine ⟨nG,nK,EqdLawTestDomainDraft.boundedDoseDomain X,EqdLawWeakSliceTargetDraft.weakTargetSlice q w,
+    r,ct,_,_,_,_,d₀,d₁,e₀,e₁,dc,hG,hK,hModG,hModK,hAnchor,joint_slice_class_convex l u CX CY1 CY2,
+    ?_,?_,?_,?_,?_,?_,hDomNew,?_,⟨hr,hMain.1,hUniform.1,hUniform.1,hLχ₂,hLχ₃⟩,
+    hC2New,hBoundsNew,hTaylorNew,hChangesNew,hTargetNew,hHessNew,hMain,?_,?_,hCurv,hParam,hMod rfl,hPure,?_⟩
+  · constructor
+    · intro R S f g hAd
+      exact hOwner.raw R S f g (adToOld R S f g hAd)
+    · intro R S hAd
+      exact hOwner.selected_measurable R S (adToOld R S _ _ hAd)
+  · intro R S f g hAd
+    exact hSlice R S f g (adToOld R S f g hAd)
+  · intro RS hRS
+    exact hRiesz RS (hModelSubset hRS)
+  · intro RS hRS
+    have h := hInt RS (hModelSubset hRS)
+    exact ⟨h.1,h.2.1,fun TU hTU => h.2.2 TU (hModelSubset hTU)⟩
+  · intro R S f g hAd
+    exact hRep R S f g (adToOld R S f g hAd)
+  · intro RS hRS
+    exact hChi RS (hModelSubset hRS)
+  · exact le_min hUniform.1.le hUniform.1.le
+  · change Assumptions.InvariantDirections (pSel P) (qSel (trainingMarginal P))
+      (fun x h => eqdGammaSlice x h q) (eqdAlphaSlice q w) d₀ e₀ ct
+    rw [hSelf]
+    exact hInv
+  · change Assumptions.TwoStepFeasibility μX intervalReference intervalReference (jointSmoothSliceClass l u CX CY1 CY2)
+      model P (trainingMarginal P) (pSel P) (qSel (trainingMarginal P)) d₀ d₁ e₀ e₁ ct
+    rw [hSelf]
+    exact hTwo
+
+
+  · intro RS hRS
+    exact hMom RS (hModelSubset hRS)
+
+end Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+open scoped ENNReal NNReal Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open Papers.GeneralFunctional.EqdJointFamilyBridge
+
+open AEGeneration
+
+set_option maxHeartbeats 3000000
+
+lemma original_joint_smooth_lower_rate {X : Type*} [MeasurableSpace X]
+    (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 W CW q r : ℝ) (w : X × ℝ → ℝ) (hr : 0 < r) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p)
+    (hw : Assumptions.EqdWeightSmoothBounded w W CW) (hwm : Assumptions.EqdWeightJointMeasurable w)
+    (hwb : Assumptions.EqdWeightBoundary w) (hAlpha : Assumptions.EqdAlphaNonzero μX p q w)
+    (hCurv : Assumptions.EqdCurvatureMass μX p q w)
+    (hnondeg : Assumptions.EqdSlicingNondegeneracy μX)
+    (ξ cmin : ℝ) (hξ : Assumptions.ExamplesQuantileLevel ξ) (hFloor : 0 < cmin) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    let pSel := anchoredApplicationDensity ((μX.prod intervalReference).prod intervalReference)
+      (EqdSmoothDomain l u CX CY1 CY2) P pa
+    let qSel := applicationDensity (μX.prod intervalReference) (fun _ => True)
+    let model := noShiftLocalModel (applicationLawClass ((μX.prod intervalReference).prod intervalReference)
+      (jointSmoothDensityDomain l u CX CY1 CY2) pa r (l/2) (2*u))
+    let γ := fun R => Definitions.selectedGamma (fun x h => eqdGammaSlice x h q) (pSel R)
+    let α := fun R S => Definitions.selectedAlpha (eqdAlphaSlice q w) (pSel R) (qSel S)
+    ConcreteLowerRate (fun R _ => Definitions.EqdTarget μX R q w) γ α model P (trainingMarginal P)
+      ξ cmin ⟨lt_trans (by norm_num) hξ.1,hξ.2⟩ true := by
+  classical
+  let : IsProbabilityMeasure intervalReference := by constructor; simp [intervalReference]
+  dsimp only
+  let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+  let ν := (μX.prod intervalReference).prod intervalReference
+  let μZ := μX.prod intervalReference
+  let M := jointSmoothSliceClass l u CX CY1 CY2
+  let pSel := anchoredApplicationDensity ν (EqdSmoothDomain l u CX CY1 CY2) P pa
+  let qSel := applicationDensity μZ (fun _ => True)
+  let γ := fun R => Definitions.selectedGamma (fun x h => eqdGammaSlice x h q) (pSel R)
+  let α := fun R S => Definitions.selectedAlpha (eqdAlphaSlice q w) (pSel R) (qSel S)
+  let χA := fun R (_ : ProbabilityMeasure (X × ℝ)) => Definitions.EqdTarget μX R q w
+  let χI := Definitions.CsTargetFunctional (eqdLinearMap w) γ
+  let model := noShiftLocalModel (applicationLawClass ν (jointSmoothDensityDomain l u CX CY1 CY2) pa r (l/2) (2*u))
+  let coupling := fun R S => (R,S) ∈ model
+  let ρ := fun o : (X × ℝ) × ℝ => fun a => (if o.2 < a then (1 : ℝ) else 0)-q
+  let νρ := fun R => conditionalScoreDerivative intervalReference (pSel R) ρ (γ R)
+  let νm := fun R S z => -α R S z*νρ R z
+  let γC := fun R => selectedFunctionClass μZ (γ R)
+  let αC := fun R S => selectedFunctionClass μZ (α R S)
+  let Γγ := fun (x : X) h => selectedFunctionClass intervalReference (eqdGammaSlice x h q)
+  let Γα := fun (x : X) h k => selectedFunctionClass intervalReference (eqdAlphaSlice q w x h k)
+  have hData := EqdLawPopulationDraft.original_anchor_in_smooth_laws μX P p l u CX CY1 CY2 r hp hc hb hd hmixed
+  have hpa : RepresentsDensity ν P pa := hData.1
+  have hs : EqdSmoothDomain l u CX CY1 CY2 pa := hData.2.1
+  have hLawSubset := joint_application_laws_subset_existing μX l u CX CY1 CY2 r pa
+  have hAll : ∀ PQ ∈ model, Assumptions.AdmissiblePresentation μX intervalReference intervalReference M model
+      PQ.1 PQ.2 (pSel PQ.1) (qSel PQ.2) := by
+    intro PQ hPQ
+    have hP := EqdLawPopulationDraft.selected_candidate μX P pa hpa l u CX CY1 CY2 r hs PQ.1
+      (hLawSubset hPQ.1)
+    have hMarg := GeneralUpperBiasComponents.marginal_represents μZ intervalReference PQ.1 (pSel PQ.1) hP.1
+    have hQ : RepresentsDensity μZ PQ.2 (qSel PQ.2) := by
+      rw [hPQ.2]
+      exact ApplicationDensityComponents.application_density_represents μZ (fun _ => True) (trainingMarginal PQ.1) _ hMarg
+    have hOldRaw := EqdModulatedRectanglesDraft.raw_smooth_admissible μX model PQ.1 PQ.2
+      (pSel PQ.1) (qSel PQ.2) l u CX CY1 CY2 hb.1 hPQ hP.1 hQ hP.2.1
+    obtain ⟨f,hfRep,hfJoint,_hfDistance,_hfBox⟩ := hPQ.1
+    have hEq : pSel PQ.1 =ᵐ[ν] f :=
+      (ApplicationDensityComponents.density_rn_toReal_ae ν PQ.1 (pSel PQ.1) hP.1).symm.trans
+        (ApplicationDensityComponents.density_rn_toReal_ae ν PQ.1 f hfRep)
+    have hSelectedFibres : ∀ᵐ x ∂μX, EqdSmoothDomain l u CX CY1 CY2
+        (fun o : (Unit × ℝ) × ℝ => pSel PQ.1 ((x,o.1.2),o.2)) :=
+      ae_of_all _ (fun x _unit => hP.2.1 x)
+    have hActualFibres : ∀ᵐ x ∂μX, EqdSmoothDomain l u CX CY1 CY2
+        (fun o : (Unit × ℝ) × ℝ => f ((x,o.1.2),o.2)) :=
+      ae_of_all _ (fun x _unit => hfJoint.1 x)
+    have hSelectedJoint := old_selector_joint_on_ae_fibres μX (pSel PQ.1) f l u CX CY1 CY2
+      hSelectedFibres hActualFibres hEq (ae_of_all _ hfJoint.2)
+    refine ⟨hOldRaw.1,hOldRaw.2.1,hOldRaw.2.2.1,?_⟩
+    filter_upwards [hOldRaw.2.2.2,hSelectedJoint] with x hx hJoint
+    exact ⟨⟨hx.1,hJoint⟩,hx.2⟩
+  have hModelEq : feasibleModel μX intervalReference intervalReference M pSel qSel coupling=model :=
+    AteConcreteApplicationComponents.selected_feasible_model_eq μX intervalReference intervalReference M model pSel qSel hAll
+  have hFrame := original_joint_application_framework μX P p l u CX CY1 CY2 W CW q r w hr hq hp hc hb hd hmixed hw hwm hwb hAlpha hCurv
+  obtain ⟨normG,normK,domain,Φ,rReg,ct,L₁,L₂,Lχ₂,Lχ₃,d₀,d₁,e₀,e₁,dc,
+    hG,hK,hModG,hModK,hAnchor,hConv,hOwner,hSlice,hRiesz,hInt,hRep,hChi,hDom,_hFloorFrame,hNeigh,
+    hC2,hBounds,hTaylor,hChange,hTargetC2,hHessian,hAt,hInv,hTwo,hCurv,hParam,hMod,hPure,_hScore⟩ := hFrame
+  have hEq : ∀ PQ ∈ model,χI PQ.1 PQ.2=χA PQ.1 PQ.2 := fun PQ hPQ => (hChi PQ hPQ).symm
+  have hIntegralC2 := DsTargetRegularityComponents.target_C2_congr_on_model μX intervalReference intervalReference M model
+    (pSel P) (qSel (trainingMarginal P)) normG normK rReg χI χA hEq hTargetC2
+  have hIntegralHess := FrameworkTargetCongruenceDraft.hessian_on_model μX intervalReference intervalReference M model χI χA
+    (pSel P) (qSel (trainingMarginal P)) normG normK rReg ct Lχ₂ Lχ₃ hEq hHessian
+  have hDirsA : Assumptions.MainDirectionsWith μX intervalReference intervalReference M model P (trainingMarginal P)
+      pSel qSel (pSel P) (qSel (trainingMarginal P)) normG normK χA (fun x h => eqdGammaSlice x h q) (eqdAlphaSlice q w) true true :=
+    ⟨d₀,d₁,e₀,e₁,dc,ct,hAt,hInv,hTwo,hCurv,hParam,(fun _ => hMod),hPure⟩
+  have hDirsI := FrameworkTargetCongruenceDraft.directions_on_model μX intervalReference intervalReference M model χI χA
+    P (trainingMarginal P) pSel qSel (pSel P) (qSel (trainingMarginal P)) normG normK
+    (fun x h => eqdGammaSlice x h q) (eqdAlphaSlice q w) true hEq hDirsA
+  have hSelf : pSel P=pa := by simp [pSel,anchoredApplicationDensity]
+  have hMarg := EqdLawPopulationDraft.actual_marginal_data μX P pa hpa l u CX CY1 CY2 hs
+  have hQ := ApplicationDensityComponents.application_density_represents μZ (fun _ => True) (trainingMarginal P) _ hMarg.1
+  have hQeq := ApplicationDensityComponents.application_density_ae μZ (fun _ => True) (trainingMarginal P) _ hMarg.1
+  have hDensity : Assumptions.DensityBounded ν μZ P (trainingMarginal P) (pSel P) (qSel (trainingMarginal P)) := by
+    rw [hSelf]
+    refine ⟨l/2,max (l/2) (2*u),hpa,hQ,half_pos hb.1,le_max_left _ _,?_,?_⟩
+    · exact (EqdLawPopulationDraft.smooth_ae_box μX pa l u CX CY1 CY2 hs).mono fun _ hx => ⟨hx.1,hx.2.trans (le_max_right _ _)⟩
+    · filter_upwards [hQeq,hMarg.2] with z hz hbz
+      have hz' : qSel (trainingMarginal P) z=eqdMarginal pa z := hz
+      rw [hz']
+      exact ⟨hbz.1,hbz.2.trans (le_max_right _ _)⟩
+  have hNontriv : Assumptions.CondSpaceNontrivial μX := Classical.choice hnondeg.2
+  obtain ⟨_δ,_hδ,C,hC,hRate⟩ := Main
+    (μ₁ := μX) (μ₂ := intervalReference) (μW := intervalReference)
+    (M := M) (p := pSel) (q := qSel) (coupling := coupling) (Phat := P) (Qhat := trainingMarginal P)
+    (normG := normG) (normK := normK) (m₁ := eqdLinearMap w) (ρ := ρ)
+    (νm := νm) (νρ := νρ) (domain := domain) (γClass := γC) (αClass := αC)
+    (Γγ := Γγ) (Γα := Γα) (valueγ := fun x h => eqdGammaSlice x h q) (valueα := eqdAlphaSlice q w)
+    (Φ := Φ) (r := rReg) (ct := ct) (L₁ := L₁) (L₂ := L₂) (Lχ₂ := Lχ₂) (Lχ₃ := Lχ₃)
+    (cmin := cmin) (ξ := ξ)
+    (h_anchor := by simpa only [hModelEq] using hAnchor)
+    (h_normG := hG) (h_normK := hK) (h_normModG := hModG) (h_normModK := hModK)
+    (h_density := hDensity) (h_nontrivial := hNontriv) (h_convex := hConv)
+    (h_slice := by simpa only [hModelEq] using hSlice)
+    (h_riesz := by simpa only [hModelEq] using hRiesz)
+    (h_integrable := by simpa only [hModelEq] using hInt)
+    (h_representation := by simpa only [hModelEq] using hRep)
+    (h_dominated := by simpa only [hModelEq] using hDom)
+    (h_neighborhood := hNeigh)
+    (h_nuisanceC2 := by simpa only [hModelEq] using hC2)
+    (h_nuisanceBounds := by simpa only [hModelEq] using hBounds)
+    (h_remainder := by simpa only [hModelEq] using hTaylor)
+    (h_change := by simpa only [hModelEq] using hChange)
+    (h_targetC2 := by simpa only [hModelEq] using hIntegralC2)
+    (h_hessian := by simpa only [hModelEq] using hIntegralHess)
+    (h_directions := by simpa only [hModelEq] using hDirsI)
+    (h_owner := by simpa only [hModelEq] using hOwner)
+    (h_quantile := hξ) (h_floorConstant := hFloor)
+  refine ⟨C,hC,?_⟩
+  intro εγ εα hRegime
+  have hReg := AteConcreteApplicationComponents.example_regime_main_floor cmin εγ εα hRegime
+  obtain ⟨N,hLarge⟩ := hRate εγ εα hReg.1 hReg.2
+  refine ⟨N,?_⟩
+  intro n hn hN
+  have hBound := hLarge n hn hN
+  simp only [hModelEq] at hBound
+  have hRiskEq := AttRateTransportComponents.cs_minimax_congr_on_class χI χA n hN ξ
+    ⟨lt_trans (by norm_num) hξ.1,hξ.2⟩ (fittedUncertaintyClass model γ α (γ P) (α P (trainingMarginal P)) (εγ n) (εα n))
+    (fun PQ hPQ => hEq PQ hPQ.1)
+  rw [hRiskEq] at hBound
+  change ENNReal.ofReal (C*((εγ n : ℝ)*(εα n : ℝ)+(εγ n : ℝ)^2+(Real.sqrt n)⁻¹)) ≤ _
+  simpa only [csRiskAt,dif_pos hN] using hBound
+
+set_option linter.unusedVariables false in
+theorem Eqd_approved_joint {X : Type*} [MeasurableSpace X]
+    (K : ℕ) (hK : Assumptions.EqdDimensionSlicing K)
+    (μX : Measure X) [IsProbabilityMeasure μX]
+    (Phat : ProbabilityMeasure ((X × ℝ) × ℝ)) (phat : (X × ℝ) × ℝ → ℝ)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) Phat phat)
+    (w : X × ℝ → ℝ) (W CW l u CX CY₁ CY₂ q ξ cmin : ℝ)
+    (hq : 0 < q ∧ q < 1)
+    (hw : Assumptions.EqdWeightSmoothBounded w W CW)
+    (hwmeas : Assumptions.EqdWeightJointMeasurable w)
+    (hboundary : Assumptions.EqdWeightBoundary w)
+    (hc : Assumptions.EqdDensityDifferentiability phat)
+    (hb : Assumptions.EqdDensityBounds μX phat l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX phat CX CY₁ CY₂)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives phat)
+    (hslack : eLpNorm (fun o => derivWithin (fun t => phat ((o.1.1, t), o.2))
+      (Set.Icc 0 1) o.1.2) ⊤ ((μX.prod intervalReference).prod intervalReference) <
+        ENNReal.ofReal CX ∧
+      eLpNorm (fun o => derivWithin (fun y => phat (o.1, y)) (Set.Icc 0 1) o.2)
+        ⊤ ((μX.prod intervalReference).prod intervalReference) < ENNReal.ofReal CY₁ ∧
+      eLpNorm (fun o => derivWithin (fun y => derivWithin (fun v => phat (o.1, v))
+        (Set.Icc 0 1) y) (Set.Icc 0 1) o.2)
+        ⊤ ((μX.prod intervalReference).prod intervalReference) < ENNReal.ofReal CY₂)
+    (hnondeg : Assumptions.EqdSlicingNondegeneracy μX)
+    (hnonzero : Assumptions.EqdAlphaNonzero μX phat q w)
+    (hcurvature : Assumptions.EqdCurvatureMass μX phat q w)
+    (hξ : Assumptions.ExamplesQuantileLevel ξ) (hfloor : 0 < cmin) :
+    let pa := eqdAnchorDensity μX Phat l u CX CY₁ CY₂
+    ∃ r : ℝ, 0 < r ∧ r ≤ l / 2 ∧
+    let p := anchoredApplicationDensity ((μX.prod intervalReference).prod intervalReference)
+      (EqdSmoothDomain l u CX CY₁ CY₂) Phat pa
+    let qdens := applicationDensity (μX.prod intervalReference) (fun _ => True)
+    let smooth := applicationLawClass ((μX.prod intervalReference).prod intervalReference)
+      (jointSmoothDensityDomain l u CX CY₁ CY₂) pa r (l / 2) (2 * u)
+    let model := noShiftLocalModel smooth
+    let χ := fun P (_Q : ProbabilityMeasure (X × ℝ)) => Definitions.EqdTarget μX P q w
+    ApplicationFramework μX intervalReference intervalReference (jointSmoothSliceClass l u CX CY₁ CY₂)
+      model Phat (trainingMarginal Phat) p qdens
+      (fun x h => eqdGammaSlice x h q) (eqdAlphaSlice q w) (eqdLinearMap w)
+      (fun o a => (if o.2 < a then 1 else 0) - q) χ true ∧
+    (∀ P ∈ smooth, P ∈ applicationLawClass ((μX.prod intervalReference).prod intervalReference)
+      (EqdWeakDomain μX l u CX CY₁ CY₂) pa r (l / 2) (2 * u)) ∧
+    ∃ C : ℝ, 0 < C ∧ ∀ εγ εα : ℕ → ℝ≥0,
+      Assumptions.ExampleRadiusRegime cmin εγ εα → ∃ n₀ : ℕ,
+      ∀ n ≥ n₀, 0 < n →
+        ENNReal.ofReal (C * ((εγ n : ℝ) ^ 2 + (εγ n : ℝ) * (εα n : ℝ) + (Real.sqrt n)⁻¹)) ≤
+          csRiskAt χ ξ ⟨lt_trans (by norm_num) hξ.1, hξ.2⟩ n
+            (noShiftLocalModel (eqdUncertaintyClass μX Phat pa q w r l u CX CY₁ CY₂
+              (εγ n) (εα n))) := by
+  classical
+  let : IsProbabilityMeasure intervalReference := by constructor; simp [intervalReference]
+  dsimp only
+  let pa := eqdAnchorDensity μX Phat l u CX CY₁ CY₂
+  let r := l/2
+  have hr : 0 < r := half_pos hb.1
+  refine ⟨r,hr,le_rfl,?_⟩
+  let pSel := anchoredApplicationDensity ((μX.prod intervalReference).prod intervalReference)
+    (EqdSmoothDomain l u CX CY₁ CY₂) Phat pa
+  let qSel := applicationDensity (μX.prod intervalReference) (fun _ => True)
+  let smooth := applicationLawClass ((μX.prod intervalReference).prod intervalReference)
+    (jointSmoothDensityDomain l u CX CY₁ CY₂) pa r (l/2) (2*u)
+  let model := noShiftLocalModel smooth
+  let γ := fun P => Definitions.selectedGamma (fun x h => eqdGammaSlice x h q) (pSel P)
+  let α := fun P Q => Definitions.selectedAlpha (eqdAlphaSlice q w) (pSel P) (qSel Q)
+  let χ := fun P (_ : ProbabilityMeasure (X × ℝ)) => Definitions.EqdTarget μX P q w
+  have hData := EqdLawPopulationDraft.original_anchor_in_smooth_laws μX Phat phat l u CX CY₁ CY₂ r hp hc hb hd hmixed
+  have hpa := hData.1
+  have hs := hData.2.1
+  have hFrame := original_joint_application_framework μX Phat phat l u CX CY₁ CY₂ W CW q r w hr hq hp hc hb hd hmixed hw hwmeas hboundary hnonzero hcurvature
+  have hSubset : ∀ P ∈ smooth, P ∈ applicationLawClass ((μX.prod intervalReference).prod intervalReference)
+      (EqdWeakDomain μX l u CX CY₁ CY₂) pa r (l/2) (2*u) := by
+    intro P hP
+    obtain ⟨p,hp,hs,hDist,hBox⟩ := hP
+    exact ⟨p,hp,eqd_smooth_domain_subset_weak μX l u CX CY₁ CY₂ p hp.1 hs.1,hDist,hBox⟩
+  refine ⟨hFrame,hSubset,?_⟩
+  obtain ⟨C,hC,hRate⟩ := original_joint_smooth_lower_rate μX Phat phat l u CX CY₁ CY₂ W CW q r w hr hq hp hc hb hd hmixed hw hwmeas hboundary hnonzero hcurvature hnondeg ξ cmin hξ hfloor
+  refine ⟨C,hC,?_⟩
+  intro εγ εα hRegime
+  obtain ⟨N,hLarge⟩ := hRate εγ εα hRegime
+  refine ⟨N,?_⟩
+  intro n hn hN
+  have hBound := hLarge n hn hN
+  let small := fittedUncertaintyClass model γ α (γ Phat) (α Phat (trainingMarginal Phat)) (εγ n) (εα n)
+  let large := noShiftLocalModel (eqdUncertaintyClass μX Phat pa q w r l u CX CY₁ CY₂ (εγ n) (εα n))
+  have hSub : small ⊆ large := by
+    intro PQ hPQ
+    apply AEGeneration.EqdWeakClassDraft.smooth_fitted_subset_weak μX Phat pa hpa w
+      l u CX CY₁ CY₂ W CW q r hs hb.1 hq hw hwmeas (εγ n) (εα n)
+    exact ⟨joint_noShift_model_subset_existing μX l u CX CY₁ CY₂ r pa hPQ.1,hPQ.2⟩
+  have hMono : csRiskAt χ ξ ⟨lt_trans (by norm_num) hξ.1,hξ.2⟩ n small ≤
+      csRiskAt χ ξ ⟨lt_trans (by norm_num) hξ.1,hξ.2⟩ n large := by
+    simp only [csRiskAt,dif_pos hN]
+    exact MainRateComponents.cs_minimax_mono_class χ n hN ξ _ small large hSub
+  apply le_trans _ hMono
+  simpa only [ite_true,add_comm ((εγ n : ℝ)*(εα n : ℝ)) ((εγ n : ℝ)^2)] using hBound
+
+end Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+open scoped Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open Papers.GeneralFunctional.EqdJointFamilyBridge
+
+end Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open Papers.GeneralFunctional.EqdJointFamilyBridge
+
+end Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+open scoped ENNReal
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open Papers.GeneralFunctional.EqdJointFamilyBridge
+
+end Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+open scoped ENNReal NNReal Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open Papers.GeneralFunctional.EqdJointFamilyBridge
+
+open AEGeneration
+
+theorem Eqd_source_joint {X : Type*} [MeasurableSpace X]
+    (K : ℕ) (hK : Assumptions.EqdDimensionSlicing K)
+    (μX : Measure X) [IsProbabilityMeasure μX]
+    (Phat : ProbabilityMeasure ((X × ℝ) × ℝ)) (phat : (X × ℝ) × ℝ → ℝ)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) Phat phat)
+    (w : X × ℝ → ℝ) (W CW l u CX CY₁ CY₂ q ξ cmin : ℝ)
+    (hq : 0 < q ∧ q < 1)
+    (hw : Assumptions.EqdWeightSmoothBounded w W CW)
+    (hwmeas : Assumptions.EqdWeightJointMeasurable w)
+    (hboundary : Assumptions.EqdWeightBoundary w)
+    (hc : Assumptions.EqdDensityDifferentiability phat)
+    (hb : Assumptions.EqdDensityBounds μX phat l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX phat CX CY₁ CY₂)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives phat)
+    (hslack : eLpNorm (fun o => derivWithin (fun t => phat ((o.1.1, t), o.2))
+      (Set.Icc 0 1) o.1.2) ⊤ ((μX.prod intervalReference).prod intervalReference) <
+        ENNReal.ofReal CX ∧
+      eLpNorm (fun o => derivWithin (fun y => phat (o.1, y)) (Set.Icc 0 1) o.2)
+        ⊤ ((μX.prod intervalReference).prod intervalReference) < ENNReal.ofReal CY₁ ∧
+      eLpNorm (fun o => derivWithin (fun y => derivWithin (fun v => phat (o.1, v))
+        (Set.Icc 0 1) y) (Set.Icc 0 1) o.2)
+        ⊤ ((μX.prod intervalReference).prod intervalReference) < ENNReal.ofReal CY₂)
+    (hnondeg : Assumptions.EqdSlicingNondegeneracy μX)
+    (hnonzero : Assumptions.EqdAlphaNonzero μX phat q w)
+    (hcurvature : Assumptions.EqdCurvatureMass μX phat q w)
+    (hξ : Assumptions.ExamplesQuantileLevel ξ) (hfloor : 0 < cmin) :
+    let pa := eqdAnchorDensity μX Phat l u CX CY₁ CY₂
+    ∃ r : ℝ, 0 < r ∧ r ≤ l / 2 ∧
+    let p := anchoredApplicationDensity ((μX.prod intervalReference).prod intervalReference)
+      (EqdSmoothDomain l u CX CY₁ CY₂) Phat pa
+    let qdens := applicationDensity (μX.prod intervalReference) (fun _ => True)
+    let smooth := applicationLawClass ((μX.prod intervalReference).prod intervalReference)
+      (sourceJointDensityDomain μX l u CX CY₁ CY₂) pa r (l / 2) (2 * u)
+    let model := noShiftLocalModel smooth
+    let χ := fun P (_Q : ProbabilityMeasure (X × ℝ)) => Definitions.EqdTarget μX P q w
+    ApplicationFramework μX intervalReference intervalReference (sourceJointSliceClass l u CX CY₁ CY₂)
+      model Phat (trainingMarginal Phat) p qdens
+      (fun x h => eqdGammaSlice x h q) (eqdAlphaSlice q w) (eqdLinearMap w)
+      (fun o a => (if o.2 < a then 1 else 0) - q) χ true ∧
+    (∀ P ∈ smooth, P ∈ applicationLawClass ((μX.prod intervalReference).prod intervalReference)
+      (EqdWeakDomain μX l u CX CY₁ CY₂) pa r (l / 2) (2 * u)) ∧
+    ∃ C : ℝ, 0 < C ∧ ∀ εγ εα : ℕ → ℝ≥0,
+      Assumptions.ExampleRadiusRegime cmin εγ εα → ∃ n₀ : ℕ,
+      ∀ n ≥ n₀, 0 < n →
+        ENNReal.ofReal (C * ((εγ n : ℝ) ^ 2 + (εγ n : ℝ) * (εα n : ℝ) + (Real.sqrt n)⁻¹)) ≤
+          csRiskAt χ ξ ⟨lt_trans (by norm_num) hξ.1, hξ.2⟩ n
+            (noShiftLocalModel (eqdUncertaintyClass μX Phat pa q w r l u CX CY₁ CY₂
+              (εγ n) (εα n))) := by
+  have hResult := Eqd_approved_joint K hK μX Phat phat hp w W CW l u CX CY₁ CY₂ q ξ cmin
+    hq hw hwmeas hboundary hc hb hd hmixed hslack hnondeg hnonzero hcurvature hξ hfloor
+  dsimp only at hResult ⊢
+  obtain ⟨r,hr,hrl,hOutput⟩ := hResult
+  refine ⟨r,hr,hrl,?_⟩
+  have hSlice := joint_slice_class_eq_source l u CX CY₁ CY₂ hb.1
+  have hLaws := joint_application_laws_eq_source μX l u CX CY₁ CY₂ r hb.1
+    (eqdAnchorDensity μX Phat l u CX CY₁ CY₂)
+  simpa only [hSlice,hLaws] using hOutput
+
+end Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open MeasureTheory
+
+open Set
+
+open scoped ENNReal
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+open Papers.GeneralFunctional.EqdJointFamilyBridge
+
+open _root_.Papers.GeneralFunctional.EqdModulatedRectanglesDraft hiding anchor_physical_direction_data anchor_common_modulated_rectangles anchor_polynomial_modulation_paths
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdModulatedRectanglesDraft
+
+open _root_.Papers.GeneralFunctional.EqdAmplitudeDataDraft hiding alpha_direction_physical_data alpha_invariant_witness_data physical_direction_source_gauge_finite
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdAmplitudeDataDraft
+
+open _root_.Papers.GeneralFunctional.EqdActualTargetPairingsDraft hiding anchor_regular_base physical_finite_raw_direction physical_local_directions_and_rectangle physical_joint_perturbation anchor_moving_target_first_pairing original_parametric_direction_nonzero anchor_fixed_moving_target_second_pairing original_mixed_curvature_amplitude_exists anchor_alpha_first_zero_of_invariance anchor_invariant_diagonal_target_second_pairing original_diagonal_curvature_witness original_parametric_physical_witness anchor_all_physical_modulated_rectangles original_shared_main_directions
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdActualTargetPairingsDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialDirectionsDraft
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialDirectionsDraft
+
+open _root_.Papers.GeneralFunctional.EqdPolynomialLiftDraft hiding anchor_lifted_direction_data
+open _root_.Papers.GeneralFunctional.RevisedEqd.EqdPolynomialLiftDraft
+
+lemma actual_mixed_polynomial_joint_witness {X : Type*} [MeasurableSpace X]
+    (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY₁ CY₂ W CW q r : ℝ) (w : X × ℝ → ℝ)
+    (hr : 0 < r) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p)
+    (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY₁ CY₂)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p)
+    (hw : Assumptions.EqdWeightSmoothBounded w W CW)
+    (hwm : Assumptions.EqdWeightJointMeasurable w)
+    (hwb : Assumptions.EqdWeightBoundary w)
+    (hAlpha : Assumptions.EqdAlphaNonzero μX p q w)
+    (hCurv : Assumptions.EqdCurvatureMass μX p q w) :
+    let pa := eqdAnchorDensity μX P l u CX CY₁ CY₂
+    let g0 := liftedDirection fixedQuantileDirection (eqdQuantileRaw pa q)
+    let v1 := liftedDirection movingQuantileDirection (eqdQuantileRaw pa q)
+    ∃ B : ℝ, 0 < B ∧ ∃ A : X × ℝ → ℝ, DoseAmplitudeData B A ∧
+      ∃ M : ℝ, 0 < M ∧
+        PhysicalDirectionData μX M g0 ∧
+        PhysicalDirectionData μX (2*B*M) (fun o => A o.1*v1 o) ∧
+        (∀ x, PhysicalJointRegularity (fun z : ℝ × ℝ => g0 ((x,z.1),z.2))) ∧
+        (∀ x, PhysicalJointRegularity (fun z : ℝ × ℝ => A (x,z.1)*v1 ((x,z.1),z.2))) ∧
+        targetSecondRaw μX intervalReference intervalReference P (trainingMarginal P)
+          (fun R _ => Definitions.EqdTarget μX R q w)
+          (g0,(0 : X × ℝ → ℝ)) ((fun o => A o.1*v1 o),0) ≠ 0 := by
+  dsimp only
+  let pa := eqdAnchorDensity μX P l u CX CY₁ CY₂
+  let γ := eqdQuantileRaw pa q
+  obtain ⟨B,hB,A,hA,hMix⟩ := original_mixed_curvature_amplitude_exists
+    μX P p l u CX CY₁ CY₂ W CW q r w hr hq hp hc hb hd hmixed hw hwm hwb hAlpha hCurv
+  obtain ⟨M,hM,hData⟩ := anchor_physical_direction_data
+    μX P p l u CX CY₁ CY₂ q hq hp hc hb hd hmixed
+  have hγ := EqdTreatmentComponents.anchor_quantile_C1
+    μX P p l u CX CY₁ CY₂ q hq hp hc hb hd hmixed
+  obtain ⟨ρ,hρ,_hρsmall,hBand⟩ := EqdInvariantMeasurableComponents.anchor_quantile_common_band
+    μX P p l u CX CY₁ CY₂ q hq hp hc hb hd hmixed
+  have hInterior : ∀ x t, t ∈ interval → 0 < γ (x,t) ∧ γ (x,t) < 1 := by
+    intro x t ht
+    have h := hBand x t ht
+    constructor <;> dsimp only [γ] at * <;> linarith [h.1,h.2]
+  refine ⟨B,hB,A,hA,M,hM,hData fixedQuantileDirection (by simp),?_,?_,?_,hMix⟩
+  · exact direction_mul_amplitude μX M B
+      (liftedDirection movingQuantileDirection γ) A
+      (hData movingQuantileDirection (by simp)) hA
+  · exact canonical_lifted_G0_joint γ hγ hInterior
+  · exact canonical_lifted_G1_joint γ A hγ hA.smooth hInterior
+
+end Papers.GeneralFunctional.RevisedEqd.EqdJointFamilyBridge
+
+end
+
+section
+-- Source: EqdReweightingPath.lean
+set_option autoImplicit false
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+open scoped ENNReal NNReal Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdFloorFree
+
+open Papers.GeneralFunctional.EqdFloorFree
+
+export _root_.Papers.GeneralFunctional.EqdFloorFree (scaled_smooth_domain conditionalQuantileDerivative)
+
+open AEGeneration
+
+variable {X : Type*} [MeasurableSpace X]
+
+set_option maxHeartbeats 1600000 in
+lemma reweighting_joint_perturbation (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 r : ℝ) (hr : 0 < r)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p)
+    (ψ : X → ℝ) (B : ℝ) (hψ : Measurable ψ) (hB : 0 < B) (hψB : ∀ x, |ψ x| ≤ B)
+    (hFin : FiniteRawDirection ((μX.prod intervalReference).prod intervalReference)
+      (μX.prod intervalReference)
+      (ReferenceDirectionNormComponents.referenceDensityGauge
+        ((μX.prod intervalReference).prod intervalReference))
+      (ReferenceDirectionNormComponents.referenceDensityGauge (μX.prod intervalReference))
+      (fun o => ψ o.1.1 * eqdAnchorDensity μX P l u CX CY1 CY2 o,
+        fun z => ψ z.1 * marginalDensity intervalReference
+          (eqdAnchorDensity μX P l u CX CY1 CY2) z))
+    (hProj : (((μX.prod intervalReference).prod intervalReference).withDensityᵥ
+        (fun o => ψ o.1.1 * eqdAnchorDensity μX P l u CX CY1 CY2 o)).map Prod.fst =
+      (μX.prod intervalReference).withDensityᵥ (fun z => ψ z.1 * marginalDensity intervalReference
+        (eqdAnchorDensity μX P l u CX CY1 CY2) z))
+    (hCentered : RawCentered μX intervalReference intervalReference
+      (fun o => ψ o.1.1 * eqdAnchorDensity μX P l u CX CY1 CY2 o,
+        fun z => ψ z.1 * marginalDensity intervalReference
+          (eqdAnchorDensity μX P l u CX CY1 CY2) z)) :
+    Definitions.JointPerturbation ((μX.prod intervalReference).prod intervalReference)
+      (μX.prod intervalReference)
+      (anchoredApplicationDensity ((μX.prod intervalReference).prod intervalReference)
+        (EqdSmoothDomain l u CX CY1 CY2) P (eqdAnchorDensity μX P l u CX CY1 CY2))
+      (applicationDensity (μX.prod intervalReference) (fun _ => True))
+      (noShiftLocalModel (applicationLawClass ((μX.prod intervalReference).prod intervalReference)
+        (EqdSmoothDomain l u CX CY1 CY2) (eqdAnchorDensity μX P l u CX CY1 CY2) r (l/2) (2*u)))
+      P (trainingMarginal P)
+      (((μX.prod intervalReference).prod intervalReference).withDensityᵥ
+        (fun o => ψ o.1.1 * eqdAnchorDensity μX P l u CX CY1 CY2 o))
+      ((μX.prod intervalReference).withDensityᵥ (fun z => ψ z.1 * marginalDensity intervalReference
+        (eqdAnchorDensity μX P l u CX CY1 CY2) z)) := by
+  classical
+  let : IsFiniteMeasure intervalReference := by unfold intervalReference; infer_instance
+  let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+  let ν := (μX.prod intervalReference).prod intervalReference
+  let μZ := μX.prod intervalReference
+  let pSel := anchoredApplicationDensity ν (EqdSmoothDomain l u CX CY1 CY2) P pa
+  let qSel := applicationDensity μZ (fun _ => True)
+  let g : (X × ℝ) × ℝ → ℝ := fun o => ψ o.1.1 * pa o
+  have hpa : RepresentsDensity ν P pa :=
+    eqdAnchorDensity_represents μX P p l u CX CY1 CY2 hp hc hb hd hmixed
+  have hReg := eqdAnchorDensity_regular μX P p l u CX CY1 CY2 hp hc hb hd hmixed
+  have hHalf : EqdSmoothDomain l u (CX/2) (CY1/2) (CY2/2) pa := hReg.1
+  have hPt : ∀ x t y, t ∈ Icc (0 : ℝ) 1 → y ∈ Icc (0 : ℝ) 1 →
+      l ≤ pa ((x,t),y) ∧ pa ((x,t),y) ≤ u := hReg.2.2.2
+  have hFull : EqdSmoothDomain l u CX CY1 CY2 pa :=
+    EqdLawPopulationDraft.smooth_domain_full_budgets pa l u CX CY1 CY2 hd.1.le hd.2.1.le
+      hd.2.2.1.le hHalf
+  have hBoxA := EqdLawPopulationDraft.smooth_ae_box μX pa l u CX CY1 CY2 hFull
+  have hSelf : pSel P = pa := by simp [pSel,anchoredApplicationDensity]
+  have hGM : Measurable g := hFin.1
+  have hGI : Integrable g ν := hFin.2.1
+  have hZero : (∫ o, g o ∂ν) = 0 := by
+    have h := hCentered.1
+    rw [withDensityᵥ_apply hGI MeasurableSet.univ,Measure.restrict_univ] at h
+    exact h
+  refine ⟨AteRawDirectionComponents.finite_gauge_direction_mass_density ν μZ _ hFin
+    hCentered.1 hCentered.2,?_⟩
+  let D := B * (2*u) + 1
+  have hu := hb.2.1
+  have hD : 0 < D := by positivity
+  let c0 := min (1/(2*(B+1))) (r/D)
+  have hc0 : 0 < c0 := lt_min (by positivity) (div_pos hr hD)
+  refine ⟨c0,hc0,fun t ht => ?_⟩
+  have ht1 : |t| ≤ 1/(2*(B+1)) := ht.trans (min_le_left _ _)
+  have ht2 : |t| ≤ r/D := ht.trans (min_le_right _ _)
+  have hsR : ∀ x, 1/2 ≤ 1 + t*ψ x ∧ 1 + t*ψ x ≤ 2 := by
+    intro x
+    have hprod : |t*ψ x| ≤ 1/2 := by
+      rw [abs_mul]
+      calc |t| * |ψ x| ≤ (1/(2*(B+1))) * (B+1) :=
+            mul_le_mul ht1 ((hψB x).trans (by linarith)) (abs_nonneg _) (by positivity)
+        _ = 1/2 := by field_simp
+    have h := abs_le.mp hprod
+    constructor <;> linarith
+  have hfun : (fun o : (X × ℝ) × ℝ => pa o + t * g o) = fun o => (1 + t*ψ o.1.1) * pa o := by
+    funext o
+    change pa o + t * (ψ o.1.1 * pa o) = (1 + t*ψ o.1.1) * pa o
+    ring
+  have hNonneg : ∀ᵐ o ∂ν, 0 ≤ pa o + t * g o := by
+    filter_upwards [hpa.2.1] with o ho
+    have h := congrFun hfun o
+    change pa o + t * g o = (1 + t*ψ o.1.1) * pa o at h
+    rw [h]
+    exact mul_nonneg (by linarith [(hsR o.1.1).1]) ho
+  obtain ⟨R,hR,hRrep⟩ := EqdFeasibilityComponents.affine_probability ν P pa g hpa hGM hGI hZero t
+    hNonneg
+  have hSmoothR : EqdSmoothDomain l u CX CY1 CY2 (fun o => pa o + t * g o) := by
+    rw [hfun]
+    exact scaled_smooth_domain pa (fun x => 1 + t*ψ x) l u CX CY1 CY2 hHalf hPt hb.1.le hsR
+  have hDistR : densityDistance ν (fun o => pa o + t * g o) pa ≤ ENNReal.ofReal r := by
+    unfold densityDistance
+    apply EqdFeasibilityComponents.infty_bound_of_ae_abs
+    filter_upwards [hBoxA] with o ho
+    change |pa o + t * (ψ o.1.1 * pa o) - pa o| ≤ r
+    rw [show pa o + t * (ψ o.1.1 * pa o) - pa o = t * (ψ o.1.1 * pa o) by ring,abs_mul,abs_mul]
+    have hpo : |pa o| ≤ 2*u := by
+      rw [abs_of_nonneg (by linarith [ho.1,hb.1])]
+      exact ho.2
+    have h1 : |ψ o.1.1| * |pa o| ≤ B * (2*u) :=
+      mul_le_mul (hψB o.1.1) hpo (abs_nonneg _) hB.le
+    have h2 : |t| * (|ψ o.1.1| * |pa o|) ≤ (r/D) * D :=
+      mul_le_mul ht2 (h1.trans (by change B * (2*u) ≤ B * (2*u) + 1; linarith))
+        (mul_nonneg (abs_nonneg _) (abs_nonneg _)) (div_pos hr hD).le
+    rw [div_mul_cancel₀ r hD.ne'] at h2
+    exact h2
+  have hBoxR := EqdLawPopulationDraft.smooth_ae_box μX (fun o => pa o + t * g o) l u CX CY1 CY2
+    hSmoothR
+  have hRlaws : R ∈ applicationLawClass ν (EqdSmoothDomain l u CX CY1 CY2) pa r (l/2) (2*u) :=
+    ⟨fun o => pa o + t * g o,hRrep,hSmoothR,hDistR,hBoxR⟩
+  have hQ : (trainingMarginal R : Measure (X × ℝ)).toSignedMeasure =
+      (trainingMarginal P : Measure (X × ℝ)).toSignedMeasure +
+        t • μZ.withDensityᵥ (fun z => ψ z.1 * marginalDensity intervalReference pa z) := by
+    rw [← training_marginal_signed_map R,hR,VectorMeasure.map_add,VectorMeasure.map_smul,
+      training_marginal_signed_map]
+    exact congrArg (fun K => (trainingMarginal P : Measure (X × ℝ)).toSignedMeasure + t • K) hProj
+  have hSelected := EqdLawPopulationDraft.selected_candidate μX P pa hpa l u CX CY1 CY2 r hFull R
+    hRlaws
+  refine ⟨R,trainingMarginal R,hR,hQ,⟨hRlaws,rfl⟩,?_,?_⟩
+  · change densityDistance ν (pSel R) (pSel P) < ⊤
+    rw [hSelf]
+    exact hSelected.2.2.trans_lt ENNReal.ofReal_lt_top
+  · have hMR := EqdLawPopulationDraft.actual_marginal_data μX R (fun o => pa o + t * g o) hRrep
+      l u CX CY1 CY2 hSmoothR
+    have hMP := EqdLawPopulationDraft.actual_marginal_data μX P pa hpa l u CX CY1 CY2 hFull
+    have hqR := ApplicationDensityComponents.application_density_ae μZ (fun _ => True)
+      (trainingMarginal R) _ hMR.1
+    have hqP := ApplicationDensityComponents.application_density_ae μZ (fun _ => True)
+      (trainingMarginal P) _ hMP.1
+    refine lt_of_le_of_lt ?_ (ENNReal.ofReal_lt_top (r := 2*u))
+    unfold densityDistance
+    apply EqdFeasibilityComponents.infty_bound_of_ae_abs
+    filter_upwards [hqR,hqP,hMR.2,hMP.2] with z h1 h2 h3 h4
+    rw [h1,h2,abs_le]
+    constructor <;> linarith [h3.1,h3.2,h4.1,h4.2,hb.1]
+
+end Papers.GeneralFunctional.RevisedEqd.EqdFloorFree
+
+end
+
+section
+-- Source: EqdReweightingDirection.lean
+set_option autoImplicit false
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+open scoped ENNReal NNReal Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdFloorFree
+
+open Papers.GeneralFunctional.EqdFloorFree
+
+open AEGeneration
+
+open ConditionalMeanMultiplier
+
+variable {X : Type*} [MeasurableSpace X]
+
+private lemma gamma_scale (x : X) (h : ℝ × ℝ → ℝ) (q t s : ℝ) (hs : s ≠ 0) :
+    eqdGammaSlice x (fun v => s * h v) q t = eqdGammaSlice x h q t := by
+  unfold eqdGammaSlice
+  congr 1
+  funext y
+  simp only [intervalIntegral.integral_const_mul, mul_div_mul_left _ _ hs]
+
+private lemma alpha_scale (x : X) (w : X × ℝ → ℝ) (h : ℝ × ℝ → ℝ) (k k' : ℝ → ℝ)
+    (q t s : ℝ) (hs : s ≠ 0) :
+    eqdAlphaSlice q w x (fun v => s * h v) k' t = eqdAlphaSlice q w x h k t := by
+  unfold eqdAlphaSlice
+  rw [gamma_scale x h q t s hs]
+  simp only [intervalIntegral.integral_const_mul, mul_left_comm (w _)]
+  rw [derivWithin_const_mul_field s, mul_div_mul_left _ _ hs]
+
+set_option maxHeartbeats 1600000 in
+lemma eqd_reweighting_direction (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (w : X × ℝ → ℝ) (l u CX CY1 CY2 r W CW q : ℝ)
+    (hr : 0 < r) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p)
+    (hw : Assumptions.EqdWeightSmoothBounded w W CW)
+    (hwm : Assumptions.EqdWeightJointMeasurable w)
+    (hNonconst : ¬ ∃ c : ℝ, ∀ᵐ x ∂μX, conditionalQuantileDerivative p q w x = c) :
+    let μ := (μX.prod intervalReference).prod intervalReference
+    let ν := μX.prod intervalReference
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    let model := noShiftLocalModel (applicationLawClass μ (EqdSmoothDomain l u CX CY1 CY2)
+      pa r (l/2) (2*u))
+    AEParametricRatePreserving.NuisancePreservingParametricDirection μX intervalReference
+      intervalReference (anchoredApplicationDensity μ (EqdSmoothDomain l u CX CY1 CY2) P pa)
+      (applicationDensity ν (fun _ => True)) P (trainingMarginal P)
+      (ReferenceDirectionNormComponents.referenceDensityGauge μ)
+      (ReferenceDirectionNormComponents.referenceDensityGauge ν)
+      (fun x h => eqdGammaSlice x h q) (eqdAlphaSlice q w)
+      (fun R _ => Definitions.EqdTarget μX R q w) model := by
+  classical
+  letI : IsProbabilityMeasure intervalReference := by constructor; simp [intervalReference]
+  intro μ ν pa model
+  let sel := anchoredApplicationDensity μ (EqdSmoothDomain l u CX CY1 CY2) P pa
+  let qSel := applicationDensity ν (fun _ => True)
+  let γ := fun (d : (X × ℝ) × ℝ → ℝ) => Definitions.selectedGamma (fun x h => eqdGammaSlice x h q) d
+  let F := fun z => eqdLinearMap w z (γ pa)
+  have hData := EqdLawPopulationDraft.original_anchor_in_smooth_laws μX P p l u CX CY1 CY2 r
+    hp hc hb hd hmixed
+  have hpa : RepresentsDensity μ P pa := hData.1
+  have hs : EqdSmoothDomain l u CX CY1 CY2 pa := hData.2.1
+  have hself : sel P = pa := by simp [sel,anchoredApplicationDensity]
+  have hpick (R : ProbabilityMeasure ((X × ℝ) × ℝ)) (Q : ProbabilityMeasure (X × ℝ))
+      (hRQ : (R,Q) ∈ model) := EqdLawPopulationDraft.selected_candidate μX P pa hpa
+        l u CX CY1 CY2 r hs R hRQ.1
+  have hRep : ∀ R Q, (R,Q) ∈ model → RepresentsDensity μ R (sel R) ∧
+      RepresentsDensity ν Q (qSel Q) := by
+    intro R Q hRQ
+    have hP := (hpick R Q hRQ).1
+    have hM := GeneralUpperBiasComponents.marginal_represents ν intervalReference R (sel R) hP
+    refine ⟨hP,?_⟩
+    rw [show Q = trainingMarginal R from hRQ.2]
+    exact ApplicationDensityComponents.application_density_represents ν _ _ _ hM
+  have hmem (d : (X × ℝ) × ℝ → ℝ) (hm : Measurable d) (h : EqdSmoothDomain l u CX CY1 CY2 d) :=
+    EqdTestDomainDraft.candidate_gamma_mem_domain d hm l u CX CY1 CY2 q h hb.1 hd.1.le hq
+  have hγ := hmem pa hpa.1 hs
+  obtain ⟨B,hB,hBound⟩ := hγ.2.2
+  have hFM : Measurable F := by
+    have hD := EqdAuxiliaryMeasurableDraft.closed_interval_deriv_measurable (γ pa) hγ.1 hγ.2.1
+    have hW : Measurable (fun z : X × ℝ => w (z.1,EqdPopulationDraft.doseClamp z.2)) := hwm.comp (measurable_fst.prodMk (EqdPopulationDraft.dose_clamp_measurable.comp measurable_snd))
+    convert hW.mul hD using 1
+    funext z
+    by_cases hz : z.2 ∈ Icc (0 : ℝ) 1
+    · simp [F,eqdLinearMap,EqdPopulationDraft.dose_clamp_eq hz,Function.comp_def]
+    · simp [F,eqdLinearMap,derivWithin_zero_of_notMem_closure (by simpa using hz :
+          z.2 ∉ closure (Icc (0 : ℝ) 1))]
+  have hFB : ∀ z, |F z| ≤ W*B := by
+    intro z
+    by_cases hz : z.2 ∈ Icc (0 : ℝ) 1
+    · change |w z * _| ≤ _
+      rw [abs_mul]
+      exact mul_le_mul ((hw.2.2 z.1).2 z.2 hz).1 (hBound z.1 z.2 hz).2 (abs_nonneg _) hw.1
+    · simp [F,eqdLinearMap,derivWithin_zero_of_notMem_closure (by simpa using hz :
+          z.2 ∉ closure (Icc (0 : ℝ) 1)),mul_nonneg hw.1 hB]
+                                                                                                 
+  let d := fun o => max l (min u (pa o))
+  have hpt := (eqdAnchorDensity_regular μX P p l u CX CY1 CY2 hp hc hb hd hmixed).2.2.2
+  have hlu : l ≤ u := by
+    let x : X := Classical.choice (nonempty_of_isProbabilityMeasure μX)
+    have h := hpt x 0 0 (by constructor <;> norm_num) (by constructor <;> norm_num)
+    exact h.1.trans h.2
+  have hdB (o) : l ≤ d o ∧ d o ≤ u := ⟨le_max_left _ _,max_le hlu (min_le_left _ _)⟩
+  have hdM : Measurable d := measurable_const.max (measurable_const.min hpa.1)
+  have heq (x : X) (t y : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) (hy : y ∈ Icc (0 : ℝ) 1) :
+      d ((x,t),y) = pa ((x,t),y) := by
+    have h := hpt x t y ht hy
+    exact (show max l (min u (pa ((x,t),y))) = _ by rw [min_eq_right h.2,max_eq_right h.1])
+  have hI : ∀ᵐ t ∂intervalReference, t ∈ Icc (0 : ℝ) 1 := ae_restrict_mem measurableSet_Icc
+  have hZI : ∀ᵐ z ∂ν, z.2 ∈ Icc (0 : ℝ) 1 :=
+    (Measure.quasiMeasurePreserving_snd (μ := μX) (ν := intervalReference)).ae hI
+  have hdEq : d =ᵐ[μ] pa := by
+    filter_upwards [(Measure.quasiMeasurePreserving_fst (μ := ν) (ν := intervalReference)).ae hZI,
+      (Measure.quasiMeasurePreserving_snd (μ := ν) (ν := intervalReference)).ae hI] with o ht hy
+    exact heq _ _ _ ht hy
+  have hdp : RepresentsDensity μ P d := 
+    ParametricPathComponents.represents_density_congr_ae μ P pa d hpa hdM hdEq
+  let k := marginalDensity intervalReference d
+  have hkb (z) : l ≤ k z ∧ k z ≤ u := by
+    have hi : Integrable (fun y => d (z,y)) intervalReference :=
+      Integrable.of_bound ((hdM.comp (measurable_const.prodMk measurable_id)).aestronglyMeasurable)
+        u (ae_of_all _ fun y => by rw [Real.norm_eq_abs,abs_of_nonneg (hb.1.le.trans (hdB _).1)]
+                                   exact (hdB _).2)
+    constructor
+    · simpa [k,marginalDensity] using integral_mono (integrable_const l) hi (fun y => (hdB (z,y)).1)
+    · simpa [k,marginalDensity] using integral_mono hi (integrable_const u) (fun y => (hdB (z,y)).2)
+  have hkPhys (x : X) (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
+      k (x,t) = marginalDensity intervalReference pa (x,t) :=
+    integral_congr_ae (hI.mono (fun y hy => heq x t y ht hy))
+  have hNon : ¬ ∃ c : ℝ, ∀ᵐ x ∂μX, condMean intervalReference k F x = c := by
+    rintro ⟨c,h⟩
+    apply hNonconst
+    refine ⟨c,?_⟩
+    have hPhys := EqdAnchorNondegeneracyDraft.anchor_physical_square_ae μX P p l u CX CY1 CY2
+      hp hc hb hd hmixed
+    filter_upwards [h,hPhys] with x hx hxp
+    have hgam : EqOn (fun t => γ p (x,t)) (fun t => γ pa (x,t)) (Icc (0 : ℝ) 1) :=
+      fun t ht => (EqdPresentationSlicesDraft.physical_nuisance_sections_equal pa p
+        (fun _ => 0) (fun _ => 0) w q hq x hxp t ht).1
+    have hk (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) : marginalDensity intervalReference p (x,t) = k (x,t) :=
+      (integral_congr_ae (hI.mono fun y hy => hxp t ht y hy)).trans (hkPhys x t ht).symm
+    rw [← hx]
+    unfold conditionalQuantileDerivative condMean
+    congr 1
+    · refine integral_congr_ae (hI.mono ?_)
+      intro t ht
+      change (w (x,t) * derivWithin (fun v => γ p (x,v)) (Icc 0 1) t) *
+        marginalDensity intervalReference p (x,t) =
+        (w (x,t) * derivWithin (fun v => γ pa (x,v)) (Icc 0 1) t) * k (x,t)
+      rw [hk t ht,derivWithin_congr hgam (hgam ht)]
+    · exact integral_congr_ae (hI.mono hk)
+  apply FiberReweightingGeneral.reweighting_direction_of_bounded_anchor μX intervalReference
+    intervalReference (NeZero.ne _) sel model P d l u hb.1 hb.2.1 hdp
+    (by rw [hself]; exact hdEq) (fun o => by
+      rw [abs_of_nonneg (hb.1.le.trans (hdB o).1)]; exact (hdB o).2) hkb
+    ⟨hData.2.2,rfl⟩ hRep _ _ _ F (W*B) hFM hFB hNon
+  · intro ψ C hψ hC hψB
+    dsimp only
+    intro hfin hproj hcenter
+    have hg : (fun o => ψ o.1.1 * d o) =ᵐ[μ] fun o => ψ o.1.1 * pa o :=
+      hdEq.mono fun _ h => congrArg (_ * ·) h
+    have hk' : (fun z => ψ z.1 * k z) =ᵐ[ν] fun z => ψ z.1 * marginalDensity intervalReference pa z :=
+      hZI.mono fun z ht => congrArg (_ * ·) (hkPhys z.1 z.2 ht)
+    have eg := WithDensityᵥEq.congr_ae hg
+    have ek := WithDensityᵥEq.congr_ae hk'
+    rw [eg,ek]
+    apply reweighting_joint_perturbation μX P p l u CX CY1 CY2 r hr hp hc hb hd hmixed ψ C hψ hC hψB
+    · refine ⟨(hψ.comp measurable_fst.fst).mul hpa.1,hfin.2.1.congr hg,
+        (hψ.comp measurable_fst).mul (GeneralUpperBiasComponents.marginal_represents ν
+          intervalReference P pa hpa).1,hfin.2.2.2.1.congr hk',?_⟩
+      rw [← eg,← ek]; exact hfin.2.2.2.2
+    · rw [← eg,← ek]; exact hproj
+    · unfold RawCentered; rw [← eg,← ek]; exact hcenter
+  · intro s _ hsPos R Q hRQ hsP _
+    rw [hself] at hsP
+    let sp := fun o : (X × ℝ) × ℝ => s o.1.1 * pa o
+    have hR := (hpick R Q hRQ).2.1
+    have hPhys := EqdAnchorNondegeneracyDraft.separately_continuous_physical_square_ae μX (sel R) sp
+      (fun x y hy => ((hR x).1 y hy).continuousOn)
+      (fun x t ht => ((hR x).2.1 t ht).continuousOn)
+      (fun x y hy => (continuousOn_const (c := s x)).mul (((hs x).1 y hy).continuousOn))
+      (fun x t ht => (continuousOn_const (c := s x)).mul (((hs x).2.1 t ht).continuousOn)) hsP
+    have h := (Measure.quasiMeasurePreserving_fst (μ := μX) (ν := intervalReference)).ae hPhys
+    rw [hself]
+    constructor <;> filter_upwards [h,hZI] with z hz ht
+    · exact (EqdPresentationSlicesDraft.physical_nuisance_sections_equal sp (sel R)
+        (qSel Q) (qSel Q) w q hq z.1 hz z.2 ht).1.trans
+          (gamma_scale z.1 (fun ty : ℝ × ℝ => pa ((z.1,ty.1),ty.2))
+            q z.2 (s z.1) (hsPos z.1).ne')
+    · exact (EqdPresentationSlicesDraft.physical_nuisance_sections_equal sp (sel R)
+        (qSel Q) (qSel Q) w q hq z.1 hz z.2 ht).2.trans
+          (alpha_scale z.1 w (fun ty : ℝ × ℝ => pa ((z.1,ty.1),ty.2))
+            (fun t => qSel (trainingMarginal P) (z.1,t)) (fun t => qSel Q (z.1,t))
+            q z.2 (s z.1) (hsPos z.1).ne')
+  · intro R Q hRQ hEq
+    rw [hself] at hEq
+    have hTarget := EqdWeakTargetDraft.original_model_actual_target_agreement μX P pa hpa w l u
+      CX CY1 CY2 r W CW q hs hb.1 hd.1.le hw hwm hq (R,Q) hRQ
+    refine hTarget.trans (integral_congr_ae ?_)
+    have hQ := (hRep R Q hRQ).2
+    have hAC : (Q : Measure (X × ℝ)) ≪ ν := by
+      rw [← hQ.2.2]; exact withDensity_absolutelyContinuous _ _
+    apply hAC.ae_le
+    have hR := hpick R Q hRQ
+    have hReg := hmem (sel R) hR.1.1 hR.2.1
+    have hFib := Measure.ae_ae_of_ae_prod hEq
+    have hAll := (Measure.quasiMeasurePreserving_fst (μ := μX) (ν := intervalReference)).ae hFib
+    filter_upwards [hAll,hZI] with z hz ht
+    have he : EqOn (fun t => γ (sel R) (z.1,t)) (fun t => γ pa (z.1,t)) (Icc (0 : ℝ) 1) :=
+      Measure.eqOn_Icc_of_ae_eq volume (by norm_num) hz
+        (hReg.2.1 z.1).continuousOn (hγ.2.1 z.1).continuousOn
+    exact congrArg (w z * ·) (derivWithin_congr he (he ht))
+
+end Papers.GeneralFunctional.RevisedEqd.EqdFloorFree
+
+end
+
+section
+-- Source: EqdAllRadii.lean
+set_option autoImplicit false
+
+open MeasureTheory
+
+open Filter
+
+open Set
+
+open scoped ENNReal NNReal Topology
+
+namespace Papers.GeneralFunctional.RevisedEqd.EqdFloorFree
+
+open Papers.GeneralFunctional.EqdFloorFree
+
+open AEGeneration
+
+set_option maxHeartbeats 3200000 in
+lemma smooth_lower_rate_all_radii {X : Type*} [MeasurableSpace X]
+    (μX : Measure X) [IsProbabilityMeasure μX]
+    (P : ProbabilityMeasure ((X × ℝ) × ℝ)) (p : (X × ℝ) × ℝ → ℝ)
+    (l u CX CY1 CY2 W CW q r : ℝ) (w : X × ℝ → ℝ) (hr : 0 < r) (hq : 0 < q ∧ q < 1)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) P p)
+    (hc : Assumptions.EqdDensityDifferentiability p) (hb : Assumptions.EqdDensityBounds μX p l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX p CX CY1 CY2)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives p)
+    (hw : Assumptions.EqdWeightSmoothBounded w W CW) (hwm : Assumptions.EqdWeightJointMeasurable w)
+    (hwb : Assumptions.EqdWeightBoundary w) (hAlpha : Assumptions.EqdAlphaNonzero μX p q w)
+    (hCurv : Assumptions.EqdCurvatureMass μX p q w)
+    (hnondeg : Assumptions.EqdSlicingNondegeneracy μX)
+    (ξ : ℝ) (hξ : Assumptions.ExamplesQuantileLevel ξ)
+    (hNonconst : ¬ ∃ c : ℝ, ∀ᵐ x ∂μX, conditionalQuantileDerivative p q w x = c) :
+    let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+    let pSel := anchoredApplicationDensity ((μX.prod intervalReference).prod intervalReference)
+      (EqdSmoothDomain l u CX CY1 CY2) P pa
+    let qSel := applicationDensity (μX.prod intervalReference) (fun _ => True)
+    let model := noShiftLocalModel (applicationLawClass ((μX.prod intervalReference).prod intervalReference)
+      (EqdSmoothDomain l u CX CY1 CY2) pa r (l/2) (2*u))
+    let γ := fun R => Definitions.selectedGamma (fun x h => eqdGammaSlice x h q) (pSel R)
+    let α := fun R S => Definitions.selectedAlpha (eqdAlphaSlice q w) (pSel R) (qSel S)
+    ConcreteLowerRateAllRadii (fun R _ => Definitions.EqdTarget μX R q w) γ α model P (trainingMarginal P)
+      ξ ⟨lt_trans (by norm_num) hξ.1,hξ.2⟩ true := by
+  classical
+  let : IsProbabilityMeasure intervalReference := by constructor; simp [intervalReference]
+  dsimp only
+  let pa := eqdAnchorDensity μX P l u CX CY1 CY2
+  let ν := (μX.prod intervalReference).prod intervalReference
+  let μZ := μX.prod intervalReference
+  let M := eqdSliceClass l u CX CY1 CY2
+  let pSel := anchoredApplicationDensity ν (EqdSmoothDomain l u CX CY1 CY2) P pa
+  let qSel := applicationDensity μZ (fun _ => True)
+  let γ := fun R => Definitions.selectedGamma (fun x h => eqdGammaSlice x h q) (pSel R)
+  let α := fun R S => Definitions.selectedAlpha (eqdAlphaSlice q w) (pSel R) (qSel S)
+  let χA := fun R (_ : ProbabilityMeasure (X × ℝ)) => Definitions.EqdTarget μX R q w
+  let χI := Definitions.CsTargetFunctional (eqdLinearMap w) γ
+  let model := noShiftLocalModel (applicationLawClass ν (EqdSmoothDomain l u CX CY1 CY2) pa r (l/2) (2*u))
+  let coupling := fun R S => (R,S) ∈ model
+  let ρ := fun o : (X × ℝ) × ℝ => fun a => (if o.2 < a then (1 : ℝ) else 0)-q
+  let νρ := fun R => conditionalScoreDerivative intervalReference (pSel R) ρ (γ R)
+  let νm := fun R S z => -α R S z*νρ R z
+  let γC := fun R => selectedFunctionClass μZ (γ R)
+  let αC := fun R S => selectedFunctionClass μZ (α R S)
+  let Γγ := fun (x : X) h => selectedFunctionClass intervalReference (eqdGammaSlice x h q)
+  let Γα := fun (x : X) h k => selectedFunctionClass intervalReference (eqdAlphaSlice q w x h k)
+  have hData := EqdLawPopulationDraft.original_anchor_in_smooth_laws μX P p l u CX CY1 CY2 r hp hc hb hd hmixed
+  have hpa : RepresentsDensity ν P pa := hData.1
+  have hs : EqdSmoothDomain l u CX CY1 CY2 pa := hData.2.1
+  have hAll : ∀ PQ ∈ model, Assumptions.AdmissiblePresentation μX intervalReference intervalReference M model
+      PQ.1 PQ.2 (pSel PQ.1) (qSel PQ.2) := by
+    intro PQ hPQ
+    have hP := EqdLawPopulationDraft.selected_candidate μX P pa hpa l u CX CY1 CY2 r hs PQ.1 hPQ.1
+    have hMarg := GeneralUpperBiasComponents.marginal_represents μZ intervalReference PQ.1 (pSel PQ.1) hP.1
+    have hQ : RepresentsDensity μZ PQ.2 (qSel PQ.2) := by
+      rw [hPQ.2]
+      exact ApplicationDensityComponents.application_density_represents μZ (fun _ => True) (trainingMarginal PQ.1) _ hMarg
+    exact EqdModulatedRectanglesDraft.raw_smooth_admissible μX model PQ.1 PQ.2 (pSel PQ.1) (qSel PQ.2)
+      l u CX CY1 CY2 hb.1 hPQ hP.1 hQ hP.2.1
+  have hModelEq : feasibleModel μX intervalReference intervalReference M pSel qSel coupling=model :=
+    AteConcreteApplicationComponents.selected_feasible_model_eq μX intervalReference intervalReference M model pSel qSel hAll
+  have hFrame := EqdFrameworkDraft.original_application_framework μX P p l u CX CY1 CY2 W CW q r w hr hq hp hc hb hd hmixed hw hwm hwb hAlpha hCurv
+  obtain ⟨normG,normK,domain,Φ,rReg,ct,L₁,L₂,Lχ₂,Lχ₃,d₀,d₁,e₀,e₁,dc,
+    hG,hK,hModG,hModK,hAnchor,hConv,hOwner,hSlice,hRiesz,hInt,hRep,hChi,hDom,_hFloorFrame,hNeigh,
+    hC2,hBounds,hTaylor,hChange,hTargetC2,hHessian,hAt,hInv,hTwo,hMixedCurv,hParam,hMod,hPure,_hScore⟩ := hFrame
+  have hEq : ∀ PQ ∈ model,χI PQ.1 PQ.2=χA PQ.1 PQ.2 := fun PQ hPQ => (hChi PQ hPQ).symm
+  have hIntegralC2 := DsTargetRegularityComponents.target_C2_congr_on_model μX intervalReference intervalReference M model
+    (pSel P) (qSel (trainingMarginal P)) normG normK rReg χI χA hEq hTargetC2
+  have hIntegralHess := FrameworkTargetCongruenceDraft.hessian_on_model μX intervalReference intervalReference M model χI χA
+    (pSel P) (qSel (trainingMarginal P)) normG normK rReg ct Lχ₂ Lχ₃ hEq hHessian
+  have hDirsA : Assumptions.MainDirectionsWith μX intervalReference intervalReference M model P (trainingMarginal P)
+      pSel qSel (pSel P) (qSel (trainingMarginal P)) normG normK χA (fun x h => eqdGammaSlice x h q) (eqdAlphaSlice q w) true true :=
+    ⟨d₀,d₁,e₀,e₁,dc,ct,hAt,hInv,hTwo,hMixedCurv,hParam,(fun _ => hMod),hPure⟩
+  have hDirsI := FrameworkTargetCongruenceDraft.directions_on_model μX intervalReference intervalReference M model χI χA
+    P (trainingMarginal P) pSel qSel (pSel P) (qSel (trainingMarginal P)) normG normK
+    (fun x h => eqdGammaSlice x h q) (eqdAlphaSlice q w) true hEq hDirsA
+  have hSelf : pSel P=pa := by simp [pSel,anchoredApplicationDensity]
+  have hMarg := EqdLawPopulationDraft.actual_marginal_data μX P pa hpa l u CX CY1 CY2 hs
+  have hQ := ApplicationDensityComponents.application_density_represents μZ (fun _ => True) (trainingMarginal P) _ hMarg.1
+  have hQeq := ApplicationDensityComponents.application_density_ae μZ (fun _ => True) (trainingMarginal P) _ hMarg.1
+  have hDensity : Assumptions.DensityBounded ν μZ P (trainingMarginal P) (pSel P) (qSel (trainingMarginal P)) := by
+    rw [hSelf]
+    refine ⟨l/2,max (l/2) (2*u),hpa,hQ,half_pos hb.1,le_max_left _ _,?_,?_⟩
+    · exact (EqdLawPopulationDraft.smooth_ae_box μX pa l u CX CY1 CY2 hs).mono fun _ hx => ⟨hx.1,hx.2.trans (le_max_right _ _)⟩
+    · filter_upwards [hQeq,hMarg.2] with z hz hbz
+      have hz' : qSel (trainingMarginal P) z=eqdMarginal pa z := hz
+      rw [hz']
+      exact ⟨hbz.1,hbz.2.trans (le_max_right _ _)⟩
+  have hNontriv : Assumptions.CondSpaceNontrivial μX := Classical.choice hnondeg.2
+  have hQuad := Case2QuadraticOnlyStrict.MainQuadraticOnly
+    (μ₁ := μX) (μ₂ := intervalReference) (μW := intervalReference)
+    (M := M) (p := pSel) (q := qSel) (coupling := coupling) (Phat := P) (Qhat := trainingMarginal P)
+    (normG := normG) (normK := normK) (m₁ := eqdLinearMap w) (ρ := ρ)
+    (νm := νm) (νρ := νρ) (domain := domain) (γClass := γC) (αClass := αC)
+    (Γγ := Γγ) (Γα := Γα) (valueγ := fun x h => eqdGammaSlice x h q) (valueα := eqdAlphaSlice q w)
+    (Φ := Φ) (r := rReg) (ct := ct) (L₁ := L₁) (L₂ := L₂) (Lχ₂ := Lχ₂) (Lχ₃ := Lχ₃)
+    (ξ := ξ)
+    (h_anchor := by simpa only [hModelEq] using hAnchor)
+    (h_normG := hG) (h_normK := hK) (h_normModG := hModG) (h_normModK := hModK)
+    (h_density := hDensity) (h_nontrivial := hNontriv) (h_convex := hConv)
+    (h_slice := by simpa only [hModelEq] using hSlice)
+    (h_riesz := by simpa only [hModelEq] using hRiesz)
+    (h_integrable := by simpa only [hModelEq] using hInt)
+    (h_representation := by simpa only [hModelEq] using hRep)
+    (h_dominated := by simpa only [hModelEq] using hDom)
+    (h_neighborhood := hNeigh)
+    (h_nuisanceC2 := by simpa only [hModelEq] using hC2)
+    (h_nuisanceBounds := by simpa only [hModelEq] using hBounds)
+    (h_remainder := by simpa only [hModelEq] using hTaylor)
+    (h_change := by simpa only [hModelEq] using hChange)
+    (h_targetC2 := by simpa only [hModelEq] using hIntegralC2)
+    (h_hessian := by simpa only [hModelEq] using hIntegralHess)
+    (h_directions := by simpa only [hModelEq] using hDirsI)
+    (h_owner := by simpa only [hModelEq] using hOwner)
+    (h_quantile := hξ)
+  simp only [hModelEq] at hQuad
+  have hFloor := EqdRateDraft.original_smooth_lower_rate μX P p l u CX CY1 CY2 W CW q r w
+    hr hq hp hc hb hd hmixed hw hwm hwb hAlpha hCurv hnondeg ξ 1 hξ one_pos
+  have hDir := eqd_reweighting_direction μX P p w l u CX CY1 CY2 r W CW q hr hq hp hc hb hd
+    hmixed hw hwm hNonconst
+  have hRoot := ParametricRatePreservingStrict.parametric_rootn_preserving_strict_forχ
+    (μ₁ := μX) (μ₂ := intervalReference) (μW := intervalReference)
+    (M := M) (p := pSel) (q := qSel) (coupling := coupling) (Phat := P) (Qhat := trainingMarginal P)
+    (normG := ReferenceDirectionNormComponents.referenceDensityGauge ν)
+    (normK := ReferenceDirectionNormComponents.referenceDensityGauge μZ)
+    (valueγ := fun x h => eqdGammaSlice x h q) (valueα := eqdAlphaSlice q w) (ξ := ξ) (χ := χA)
+    (h_anchor := by simpa only [hModelEq] using hAnchor)
+    (h_normG := ReferenceDirectionNormComponents.gauge_isDirectionNorm ν)
+    (h_normK := ReferenceDirectionNormComponents.gauge_isDirectionNorm μZ)
+    (h_convex := hConv) (h_density := hDensity)
+    (h_parametric := by simpa only [hModelEq] using hDir)
+    (h_quantile := hξ)
+    (h_meas := by
+      intro R S hRS
+      rw [hModelEq] at hRS
+      exact hOwner.selected_measurable R S (hAll (R,S) hRS))
+  simp only [hModelEq] at hRoot
+  apply ConcreteFloorFree.all_radii_of_floor_root_and_quadratic χA γ α model P (trainingMarginal P)
+    ξ 1 _ one_pos hFloor hRoot
+  obtain ⟨C,hC,hRate⟩ := hQuad
+  refine ⟨C,hC,fun εγ εα hV => ?_⟩
+  obtain ⟨N,hN⟩ := hRate εγ εα hV
+  refine ⟨N,fun n hn hpos => ?_⟩
+  have he := AttRateTransportComponents.cs_minimax_congr_on_class χI χA n hpos ξ
+    ⟨lt_trans (by norm_num) hξ.1,hξ.2⟩
+    (fittedUncertaintyClass model γ α (γ P) (α P (trainingMarginal P)) (εγ n) (εα n))
+    (fun PQ hPQ => hEq PQ hPQ.1)
+  exact (hN n hn hpos).trans he.le
+
+theorem EqdPinnedAllRadii {X : Type*} [MeasurableSpace X]
+    (K : ℕ) (hK : Assumptions.EqdDimensionSlicing K)
+    (μX : Measure X) [IsProbabilityMeasure μX]
+    (Phat : ProbabilityMeasure ((X × ℝ) × ℝ)) (phat : (X × ℝ) × ℝ → ℝ)
+    (hp : RepresentsDensity ((μX.prod intervalReference).prod intervalReference) Phat phat)
+    (w : X × ℝ → ℝ) (W CW l u CX CY₁ CY₂ q ξ : ℝ)
+    (hq : 0 < q ∧ q < 1)
+    (hw : Assumptions.EqdWeightSmoothBounded w W CW)
+    (hwmeas : Assumptions.EqdWeightJointMeasurable w)
+    (hboundary : Assumptions.EqdWeightBoundary w)
+    (hc : Assumptions.EqdDensityDifferentiability phat)
+    (hb : Assumptions.EqdDensityBounds μX phat l u)
+    (hd : Assumptions.EqdDensityDerivativeBudgets μX phat CX CY₁ CY₂)
+    (hmixed : Assumptions.EqdDensityMixedDerivatives phat)
+    (hslack : eLpNorm (fun o => derivWithin (fun t => phat ((o.1.1, t), o.2))
+      (Set.Icc 0 1) o.1.2) ⊤ ((μX.prod intervalReference).prod intervalReference) <
+        ENNReal.ofReal CX ∧
+      eLpNorm (fun o => derivWithin (fun y => phat (o.1, y)) (Set.Icc 0 1) o.2)
+        ⊤ ((μX.prod intervalReference).prod intervalReference) < ENNReal.ofReal CY₁ ∧
+      eLpNorm (fun o => derivWithin (fun y => derivWithin (fun v => phat (o.1, v))
+        (Set.Icc 0 1) y) (Set.Icc 0 1) o.2)
+        ⊤ ((μX.prod intervalReference).prod intervalReference) < ENNReal.ofReal CY₂)
+    (hnondeg : Assumptions.EqdSlicingNondegeneracy μX)
+    (hnonzero : Assumptions.EqdAlphaNonzero μX phat q w)
+    (hcurvature : Assumptions.EqdCurvatureMass μX phat q w)
+    (hξ : Assumptions.ExamplesQuantileLevel ξ) (hNonconst : ¬ ∃ c : ℝ, ∀ᵐ x ∂μX, conditionalQuantileDerivative phat q w x = c) :
+    let pa := eqdAnchorDensity μX Phat l u CX CY₁ CY₂
+    let r := l / 4
+    let p := anchoredApplicationDensity ((μX.prod intervalReference).prod intervalReference)
+      (EqdSmoothDomain l u CX CY₁ CY₂) Phat pa
+    let qdens := applicationDensity (μX.prod intervalReference) (fun _ => True)
+    let smooth := applicationLawClass ((μX.prod intervalReference).prod intervalReference)
+      (EqdSmoothDomain l u CX CY₁ CY₂) pa r (l / 2) (2 * u)
+    let model := noShiftLocalModel smooth
+    let χ := fun P (_Q : ProbabilityMeasure (X × ℝ)) => Definitions.EqdTarget μX P q w
+    let γ := fun R => Definitions.selectedGamma (fun x h => eqdGammaSlice x h q) (p R)
+    let α := fun R S => Definitions.selectedAlpha (eqdAlphaSlice q w) (p R) (qdens S)
+    ConcreteLowerRateAllRadii χ γ α model Phat (trainingMarginal Phat) ξ
+      ⟨lt_trans (by norm_num) hξ.1,hξ.2⟩ true ∧
+    ∃ C : ℝ, 0 < C ∧ ∀ εγ εα : ℕ → ℝ≥0,
+      Assumptions.TolerancesVanish (fun n => (εγ n : ℝ)) (fun n => (εα n : ℝ)) → ∃ n₀ : ℕ,
+      ∀ n ≥ n₀, 0 < n →
+        ENNReal.ofReal (C * ((εγ n : ℝ) ^ 2 + (εγ n : ℝ) * (εα n : ℝ) + (Real.sqrt n)⁻¹)) ≤
+          csRiskAt χ ξ ⟨lt_trans (by norm_num) hξ.1, hξ.2⟩ n
+            (noShiftLocalModel (eqdUncertaintyClass μX Phat pa q w r l u CX CY₁ CY₂
+              (εγ n) (εα n))) := by
+  classical
+  let : IsProbabilityMeasure intervalReference := by constructor; simp [intervalReference]
+  dsimp only
+  let pa := eqdAnchorDensity μX Phat l u CX CY₁ CY₂
+  let r := l/4
+  have hr : 0 < r := div_pos hb.1 (by norm_num)
+  let pSel := anchoredApplicationDensity ((μX.prod intervalReference).prod intervalReference)
+    (EqdSmoothDomain l u CX CY₁ CY₂) Phat pa
+  let qSel := applicationDensity (μX.prod intervalReference) (fun _ => True)
+  let smooth := applicationLawClass ((μX.prod intervalReference).prod intervalReference)
+    (EqdSmoothDomain l u CX CY₁ CY₂) pa r (l/2) (2*u)
+  let model := noShiftLocalModel smooth
+  let γ := fun P => Definitions.selectedGamma (fun x h => eqdGammaSlice x h q) (pSel P)
+  let α := fun P Q => Definitions.selectedAlpha (eqdAlphaSlice q w) (pSel P) (qSel Q)
+  let χ := fun P (_ : ProbabilityMeasure (X × ℝ)) => Definitions.EqdTarget μX P q w
+  have hData := EqdLawPopulationDraft.original_anchor_in_smooth_laws μX Phat phat l u CX CY₁ CY₂ r hp hc hb hd hmixed
+  have hpa := hData.1
+  have hs := hData.2.1
+  have hSmooth := smooth_lower_rate_all_radii μX Phat phat l u CX CY₁ CY₂ W CW q r w
+    hr hq hp hc hb hd hmixed hw hwmeas hboundary hnonzero hcurvature hnondeg ξ hξ hNonconst
+  refine ⟨hSmooth,?_⟩
+  obtain ⟨C,hC,hRate⟩ := hSmooth
+  refine ⟨C,hC,?_⟩
+  intro εγ εα hRegime
+  obtain ⟨N,hLarge⟩ := hRate εγ εα hRegime
+  refine ⟨N,?_⟩
+  intro n hn hN
+  have hBound := hLarge n hn hN
+  let small := fittedUncertaintyClass model γ α (γ Phat) (α Phat (trainingMarginal Phat)) (εγ n) (εα n)
+  let large := noShiftLocalModel (eqdUncertaintyClass μX Phat pa q w r l u CX CY₁ CY₂ (εγ n) (εα n))
+  have hSub : small ⊆ large := EqdWeakClassDraft.smooth_fitted_subset_weak μX Phat pa hpa w l u CX CY₁ CY₂ W CW q r hs hb.1 hq hw hwmeas (εγ n) (εα n)
+  have hMono : csRiskAt χ ξ ⟨lt_trans (by norm_num) hξ.1,hξ.2⟩ n small ≤
+      csRiskAt χ ξ ⟨lt_trans (by norm_num) hξ.1,hξ.2⟩ n large := by
+    simp only [csRiskAt,dif_pos hN]
+    exact MainRateComponents.cs_minimax_mono_class χ n hN ξ _ small large hSub
+  apply le_trans _ hMono
+  simpa only [ite_true,add_comm ((εγ n : ℝ)*(εα n : ℝ)) ((εγ n : ℝ)^2)] using hBound
+
+end Papers.GeneralFunctional.RevisedEqd.EqdFloorFree
+
+end
