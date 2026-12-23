@@ -1,0 +1,271 @@
+Let $\{O_t\}_{t=1}^N$ be i.i.d.\ training samples from an unknown distribution $P_0$ on $\gO=\gZ\times\gW$, where each
+$O=(Z,W)$ contains covariates $Z$ and an outcome $W$, and let $\{Z_i\}_{i=1}^N$ be i.i.d.\ target covariate samples from
+an unknown distribution $Q_0$ on $\gZ$.
+We consider the problem of estimating a linear functional of a regression-type nuisance learned under the training law
+$P_0$ but evaluated under the target law $Q_0$:
+\begin{equation}
+    \label{eq:parameter-of-interest}
+    \chi(P_0,Q_0) = \E_{Q_0}\big[ m_1(Z,\gamma(\cdot;P_0)) \big],
+\end{equation}
+where for any fixed $z$ the mapping $\gamma\mapsto m_1(z,\gamma)$ is linear, and the nuisance function $\gamma(z;P)$ is the solution to a generalized regression problem under the training law:
+\begin{equation}
+    \label{eq:generalized-regression-formula}
+    \gamma(z;P) = \argmin_{\gamma\in L^2(\mu_Z)} \E_{P}\big[ \ell(O,\gamma) \big],
+\end{equation}
+where $\mu_Z$ is some known measure on $\gZ=\mathrm{supp}(Z)$.
+
+This formulation covers many causal and predictive estimation tasks and has found important applications in numerous
+disciplines such as economics \citep{hirano2003efficient,imbens2004nonparametric}, education \citep{oreopoulos2006estimating},
+epidemiology \citep{little2000causal,wood2008empirical}, and political science \citep{mayer2011does}.
+
+\begin{example}[ATE]
+    \label{example:ate}
+    In the standard treatment-effect setup with $O=(X,D,Y)$, squared-loss regression yields the outcome model
+    \[
+    \gamma(d,x;P_0)=\E[Y\mid D=d,X=x].
+    \]
+    Under conditional ignorability and overlap, the average treatment effect is
+    \[
+    \theta^{\ate}=\E[\gamma(1,X;P_0)-\gamma(0,X;P_0)].
+    \]
+    This fits \eqref{eq:parameter-of-interest} by taking
+    $Z=(D,X)$, $W=Y$, and
+    \[
+    m_1\big((d,x),\gamma\big)=\gamma(1,x)-\gamma(0,x),
+    \qquad
+    Q_0=P_{0,Z},
+    \]
+    where $P_{0,Z}$ denotes the marginal distribution of $P_0$ on $\gZ$.
+\end{example}
+
+\begin{example}[Average treatment effect on the treated (ATT)]
+    \label{example:att}
+    The average treatment effect on the treated is
+    $\theta^{\att}=\E[\gamma(1,X;P_0)-\gamma(0,X;P_0)\mid D=1]$ and corresponds to the same choice of $\gamma$ and $m_1$,
+    but with a \emph{selection} target law $Q_0=P_{0,Z\mid D=1}$.
+\end{example}
+
+\begin{example}[Log-odds difference (LOD)]
+    \label{example:lod}
+    In the same setup with binary outcome $Y\in\{0,1\}$, consider the log-odds regression
+    \[
+    \gamma(d,x;P_0)=\log\left(\frac{\E[Y\mid D=d,X=x]}{1-\E[Y\mid D=d,X=x]}\right).
+    \]
+    The log-odds-difference estimand is
+    \[
+    \chi_{\mathrm{LOD}}(P_0)=\E\big[\gamma(1,X;P_0)-\gamma(0,X;P_0)\big].
+    \]
+    This fits \eqref{eq:parameter-of-interest} by taking $Z=(D,X)$, $W=Y$, the same
+    $m_1\big((d,x),\gamma\big)=\gamma(1,x)-\gamma(0,x)$, and $Q_0=P_{0,Z}$.
+\end{example}
+
+Estimating the ATE is one of the central problems in causal inference. In view of its practical importance, a large body
+of work is devoted to developing statistically efficient estimators for the ATE based on regression
+\citep{robins1994estimation,robins1995analysis,imbens2003mean}, matching \citep{heckman1998matching,rosenbaum1989optimal,abadie2006large},
+and propensity scores \citep{rosenbaum1983central,hirano2003efficient}, as well as their combinations.
+Beyond ATE, influence-function-based methods have been developed for a range of related estimands, including selection/conditioning targets such as ATT, policy learning objectives, weighted average derivatives, and covariate-shift/data-fusion targets; see, for example, \citet{athey2021policy,newey1993efficiency,powell1989semiparametric,sugiyama2007covariate,reddi2015doubly} and references therein.
+
+Statistical limits for estimating treatment-effect-type parameters are studied in
+\citet{robins2009semiparametric,balakrishnan2019hypothesis,kennedy2022minimax,robins2008higher}, typically under
+H\"older-smoothness assumptions on the nuisances. When the nonparametric components of the data-generating process are
+estimable at a fast enough rate (typically $n^{-1/4}$), semiparametric efficiency \citep{newey1994asymptotic} provides
+optimal variance constants multiplying the leading rate. Finally, \citet{bradic2019minimax} characterizes minimax
+conditions for root-$n$ estimability, albeit under strong linearity restrictions and constant effects. These works
+crucially rely on structural assumptions on the underlying function classes, which enables tight rates but can be
+cumbersome to deploy in practice when the relevant structure is unknown or violated.
+
+Since the nuisance function $\gamma$ in \eqref{eq:parameter-of-interest} is unknown and may have complex structures, and since the dimension $K$ of the covariates $X$ can be large relative to the number of data $n$ in many applications, it is extremely suitable to apply modern machine learning (ML) methods for the non-parametric, flexible and adaptive estimation of these nuisance functions, including penalized linear regression methods \citep{belloni2014pivotal,van2014asymptotically,chernozhukov2022automatic,zou2005regularization}, random forest methods \citep{breiman2001random,hastie2009random,biau2008consistency,wager2015adaptive,syrgkanis2020estimation}, gradient boosted forests \citep{friedman2001greedy,buhlmann2003boosting,zhang2005boosting} and neural networks \citep{schmidt2020nonparametric,farrell2021deep}, as well as ensemble and model selection approaches that combine all the above using out-of-sample cross-validation metrics \citep{wolpert1992stacked,zhang1993model,freund1997decision,van2007super,dvzeroski2004combining,sill2009feature,wegkamp2003model,Arlot2010,chetverikov2021cross}. However, ML methods typically require some forms of regularization to avoid overfitting, which can potentially make the resulting estimator severely biased.
+
+% This motivates researchers to use black-box adaptive estimation methods \citep{polley2019package,ledell2020h2o,wang2021flaml,karmaker2021automl} for these non-parametric nuisance components.
+
+A principled way to combine flexible nuisance estimation with accurate estimation of a low-dimensional target is to use
+\emph{orthogonal (Neyman-orthogonal) estimating equations} derived from influence-function theory
+\citep{robins1995analysis,robins1995semiparametric}. Double/debiased machine learning (DML) is a prominent and widely used
+implementation of this idea \citep{chernozhukov2017double,chernozhukov2018double,athey2021policy,chernozhukov2022automatic}:
+one estimates the nuisances (often via cross-fitting) and then evaluates an orthogonal score whose first-order sensitivity
+to nuisance estimation errors vanishes at the truth. As a consequence, the estimation error admits a decomposition of the
+schematic form
+\[
+\text{(parametric noise)}\;+\;\text{(higher-order remainder depending on nuisance errors)},
+\]
+where the leading remainder is typically proportional to a product of nuisance estimation errors (and, for some generalized
+regression targets, may also include a squared term); see \citet{chernozhukov2018double} and the references therein.
+
+In the special case with \emph{no covariate shift} ($Q_0=P_{0,Z}$) and ordinary least-squares regression
+($\ell(o,\gamma)=(w-\gamma)^2/2$, so the score $\rho(o,\gamma)=\gamma-w$ is affine), write $\gamma_0(z):=\gamma(z;P_0)$
+(which equals $\E[W\mid Z=z]$ for squared loss). Assume that the linear functional
+$h\mapsto \E_{Q_0}[m_1(Z,h)]$ is continuous on $L^2(P_{0,Z})$. Equivalently, there exists a weight
+$\nu_m(\cdot;P_0,Q_0)\in L^2(P_{0,Z})$ such that
+\[
+\E_{Q_0}\big[m_1(Z,h)\big]=\E_{P_{0,Z}}\big[h(Z)\,\nu_m(Z;P_0,Q_0)\big]\qquad\text{for all }h\in L^2(P_{0,Z}).
+\]
+Since $\rho(o,\gamma)=\gamma-w$ has derivative $1$ in its regression argument, we define the orthogonal weight
+\[
+\alpha_0(z):=\alpha(z;P_0,Q_0):=-\nu_m(z;P_0,Q_0).
+\]
+The corresponding orthogonal score is $\psi(O;\gamma,\alpha):=m_1(Z,\gamma)+\alpha(Z)\rho(O,\gamma(Z))$, and the
+cross-fitted estimator can be written in the augmented plug-in form
+\[
+\hat\chi
+=
+\frac{1}{n}\sum_{i=1}^n m_1\big(Z_i,\hat\gamma\big)
+\;+\;
+\frac{1}{n}\sum_{i=1}^n \hat\alpha(Z_i)\,\big(\hat\gamma(Z_i)-W_i\big),
+\]
+with sample splitting/cross-fitting to ensure independence between the evaluation sample and the first-stage fits.
+Moreover, letting $\mathbb{P}_n$ denote the empirical measure of $\{O_i\}_{i=1}^n$, a standard orthogonality expansion
+gives (up to negligible empirical-process terms controlled by cross-fitting)
+\[
+\hat\chi-\chi(P_0,Q_0)
+=
+(\mathbb{P}_n-P_0)\psi(O;\gamma_0,\alpha_0)
+\;+\;
+\E_{P_0}\Big[\big(\hat\alpha(Z)-\alpha_0(Z)\big)\big(\hat\gamma(Z)-\gamma_0(Z)\big)\Big],
+\]
+so $\hat\chi-\chi(P_0,Q_0)=\gO_P(n^{-1/2}+\eps_{n,\gamma}\eps_{n,\alpha})$ under the mean-squared error constraints
+imposed below. This approach also generalizes to the setting with covariate shift and generalized regression, as shown in \citet{chernozhukov2023automatic} and \citet{chernozhukov2021automatic} respectively. The generalized approach will be discussed in details in Section \ref{sec:first-order-debiasing-general}.
+
+Motivated by the wide adoption and use of black-box adaptive estimation methods \citep{polley2019package,ledell2020h2o,wang2021flaml,karmaker2021automl} for these non-parametric components of the data generating process, as well as their superior empirical performance \citep{bach2024hyperparameter}, we will examine the statistical optimality of the aforementioned procedure within the \emph{structure-agnostic} minimax framework that was recently introduced in \citet{balakrishnan2023fundamental}. In particular, the only assumption that we will be making about our data generating process is that we have access to estimates $\hat{\gamma}$ and $\hat{\alpha}$ that achieve some statistical error rate, as measured by the mean-squared error, i.e.
+$\|\hat{\gamma}(Z)-\gamma(Z;P_0)\|_{P_{0,Z},2}\leq \eps_{n,\gamma}$ and
+$\|\hat{\alpha}(Z)-\alpha(Z;P_0,Q_0)\|_{P_{0,Z},2}\leq \eps_{n,\alpha}$, where for any function $v:\cX \to \R$, we denote $\|v(X)\|_{P_X,2}:=\sqrt{\E[v(X)^2]}$. Having access to such estimates for these two non-parametric components and imposing the aforementioned estimation error constraints on the data generating process, \emph{we resolve the optimal statistical rate achievable by any estimation algorithm for the parameters of interest.}
+
+The structure-agnostic framework is particularly appealing as it essentially restricts any estimation approach to only use non-parametric regression estimates as a black-box and not tailor the estimation strategy to particular structural assumptions about the regression function or the propensity. These further structural assumptions can many times be brittle and violated in practice, rendering the tailored estimation strategy invalid or low-performing. Hence, the structure-agnostic statistical lower bound framework has the benefit that it yields lower bounds that can be matched by estimation procedures that are easy to deploy and robust. 
+
+
+
+
+\paragraph{Contributions and main message.}
+Our main contribution is a general, sharp structure-agnostic lower bound theory for a broad class of functionals of the form \eqref{eq:parameter-of-interest}, where the nuisance $\gamma(\cdot;P)$ is defined as the solution to a (generalized) regression problem and the functional is linear in $\gamma$.  The class includes the average treatment effect and a range of causal and policy estimands that admit influence-function-based orthogonal scores.  Under assumptions that we verify for a collection of examples, our results identify two regimes:
+\begin{itemize}
+    \item In a \emph{mixed-bias} regime (covering standard regression residuals that are affine in $\gamma$), the minimax structure-agnostic error is lower bounded by
+    \[
+        \Omega\big(\eps_{n,\gamma}\eps_{n,\alpha}+n^{-1/2}\big).
+    \]
+    \item In a more general regime (covering generalized-regression targets), the minimax error is lower bounded by
+    \[
+        \Omega\big(\eps_{n,\gamma}\eps_{n,\alpha}+\eps_{n,\gamma}^2+n^{-1/2}\big).
+    \]
+\end{itemize}
+In both regimes we provide matching upper bounds via first-order debiasing/DML estimators. Consequently, without additional structural information beyond mean-squared error guarantees for nuisance estimation, one cannot improve the dependence on nuisance errors beyond what is achieved by DML.  
+
+For general non-parametric functional estimation, it has been known for decades that if the function possesses certain smoothness properties, then higher-order debiasing schemes can be designed that lead to improved error rates \citep{bickel1988estimating,birge1995estimation}. Specifically, first-order debiasing methods are suboptimal even when the nuisance function estimators are minimax optimal. Estimators based on higher-order debiasing have also been proposed and analyzed for functionals that arise in causal inference problems \citep{robins2008higher,van2014higher,robins2017minimax,liu2017semiparametric,kennedy2022minimax}. However, none of these approaches enjoy the structure-agnostic property that we explicitly impose in our minimax framework.
+
+We then instantiate the general theory for a broad range of estimands, including the average treatment effect (ATE), average treatment effect on the treated (ATT), expected conditional covariance (ECC), weighted average derivative (WAD), distribution shift (DS), average policy effect (APE), log-odds-difference (LOD) and expected derivatives of conditional quantiles (EQD).
+
+Prior to this work, optimal structure-agnostic error rates are not well understood, except for a few specific problem instances.  \citet{balakrishnan2023fundamental} was the first to establish sharp structure-agnostic lower bounds, but their proof techniques only apply to inner product functionals like ECC (see additional discussions in Section \ref{subsec:previous-proof-limitation}). Later, \citep{jin2024structure} established similar results separately for ATE and ATT. This paper is a generalized version of \citet{jin2024structure} and subsumes the results therein. Another recent work \citep{jin2025its} considered structure-agnostic estimation in a partial linear outcome model and an in-depth discussion of their results can be found in Remark~\ref{rem:plm-jin2025its-connection}.
+
+
+\paragraph{Technical contributions.} The main technical contribution is a general lower-bound principle that applies uniformly across a broad class of statistical estimands, including targets that involve generalized regression that fall outside the mixed-bias regime. Our proof relies on a number of novel technical ideas, as we explain next.
+
+Our lower bounds are proved via the method of fuzzy hypotheses, reducing estimation to testing between carefully constructed mixtures.  The core difficulty is to build composite null and alternative hypotheses that (i) remain within the prescribed structure-agnostic nuisance neighborhood and (ii) induce separation in the target functional of the desired order, while keeping the two mixtures close in Hellinger distance.  To achieve this we introduce a \emph{two-step sequential perturbation} construction that decouples feasibility (staying inside the nuisance neighborhood) from separation (moving the target functional).  A key ingredient is a geometric partitioning/``pairing'' argument (based on ham-sandwich-type results) that lets us place localized perturbations while enforcing the exact invariances required by our lower-bound theorem. A complete overview of our proofs can be found in Section \ref{subsec:proof-sketch}.
+
+\subsection{Notation}
+\label{subsec:notations}
+
+We write $O=(Z,W)\in\gO=\gZ\times\gW$ for a generic observation. We observe i.i.d.\ training samples
+$\{O_t\}_{t=1}^N\sim P_0$ on $\gO$ and i.i.d.\ target covariates $\{Z_i\}_{i=1}^N\sim Q_0$ on $\gZ$; more generally we
+write $P$ and $Q$ for candidate training and target laws. The nuisance $\gamma(\cdot;P)$ is a function on $\gZ$ (typically
+in $L^2(\mu_Z)$), and the target functional has the form $\chi(P,Q)=\E_Q[m_1(Z,\gamma(\cdot;P))]$ with $m_1(z,\cdot)$
+linear, as in \eqref{eq:parameter-of-interest}--\eqref{eq:generalized-regression-formula}. We use subscripts to denote
+marginals: if $P$ is a distribution on a product space,
+we write $P_Z$ (resp.\ $P_X$) for the marginal law of $Z$ (resp.\ $X$). We write $\E_P[\cdot]$ for expectation under $P$
+(and similarly $\E_Q[\cdot]$), and we use $\mathbb{P}_n$ for the empirical measure of an i.i.d.\ sample of size $n$ when
+this is convenient.
+
+For any function $f:\R^n\mapsto\R^k$ and distribution $P$ over $\R^n$, we define its $L^r(P)$ norm as
+$\normx{f}_{P,r}=\big(\int \normx{f(x)}^r\,\dd P(x)\big)^{1/r}$ for $r\in(0,\infty)$, and
+$\normx{f}_{P,\infty}=\text{ess sup}\{\normx{f(X)}:X\sim P\}$. When the distribution is clear from context we also write
+$\normx{f}_r$. For deterministic sequences $(a_n)_{n\ge 1}$ and $(b_n)_{n\ge 1}$ we write $a_n=\gO(b_n)$ if there exists
+$C>0$ such that $|a_n|\le C|b_n|$ for all $n$, and $a_n=\Omega(b_n)$ if there exists $c>0$ such that $|a_n|\ge c|b_n|$
+for all $n$. For random variables, $X_n=\gO_P(b_n)$ means $X_n/b_n$ is bounded in probability.
+We write $L^r(P)$ for the corresponding function space $\{f:\normx{f}_{P,r}<\infty\}$.
+
+Throughout this paper we fix $\sigma$-finite reference measures $\mu_Z$ on $\gZ$ and $\mu_W$ on $\gW$, and write
+$\mu=\mu_Z\otimes\mu_W$ on $\gO=\gZ\times\gW$ (often the uniform measure on its support). Our theory applies to
+probability measures that are absolutely continuous with respect to these reference measures. For $P\ll\mu$ we write
+$p=\dd P/\dd\mu$ for the density and $p_Z(z):=\int p(z,w)\,\dd\mu_W(w)$ (also denoted $p(z,\cdot)$) for the
+$Z$-marginal density. For $Q\ll\mu_Z$ we write $q=\dd Q/\dd\mu_Z$ for its density. For any two distributions $P_1,P_2\ll\mu$
+with densities $p_1,p_2$ and common support $\gO$, we define their $L_\infty$ distance by
+$d_{\mu,\infty}(P_1,P_2)=\text{ess sup}_{o\in\gO}|p_1(o)-p_2(o)|$.
+
+We define the directional derivative of a functional $\chi(P,Q)$ at $(P,Q)$ in the direction of a joint perturbation pair
+$(H,K)$ (when it exists) as
+\[
+\chi_{(P,Q)}'(P,Q)[H,K]
+:=
+\left.\frac{\dd}{\dd t}\right|_{t=0}\chi(P+tH,Q+tK),
+\]
+where $H$ is a finite signed measure on $\gO$ and $K$ is a finite signed measure on $\gZ$. Similarly, we define the mixed
+second derivative in directions $(H_0,K_0)$ and $(H_1,K_1)$ by
+\[
+\chi''(P,Q)[(H_0,K_0),(H_1,K_1)]
+:=
+\left.\frac{\dd^2}{\dd t\,\dd s}\right|_{t=s=0}\chi(P+tH_0+sH_1,Q+tK_0+sK_1),
+\]
+and
+\[
+\chi''(P,Q)[(H,K)]:=\chi''(P,Q)[(H,K),(H,K)].
+\]
+When the functional of interest is of the form $\Psi(U,P,Q)$ where $U$ is an additional parameter, we use
+$\Psi_P'(U_0,P_0,Q_0)[H]$, $\Psi_Q'(U_0,P_0,Q_0)[K]$ and their second-order analogues to denote partial distributional
+derivatives.
+
+\section{Overview of our contributions}
+
+\subsection{Our main results in a nutshell}
+The main contribution of this paper is general lower bounds on the estimation error for functionals of the form \eqref{eq:parameter-of-interest}, in the case where no structural priors are available. In this subsection, we provide an overview of these results before stating the formal results and assumptions. 
+
+Given estimates $\hat{\gamma}, \hat{\alpha}$ of $\gamma$ and $\alpha$ (defined later in Section \ref{sec:first-order-debiasing-general}, where $\alpha$ is some transformation of $m$ for ATE) and some specified error bounds $\eps_{n,\gamma}$ and $\eps_{n,\alpha}$, the set of all plausible ground-truth data distributions $P$ consists of those with nuisance functions $\gamma(Z;P)$ and $\alpha(Z;P)$ satisfying
+\begin{equation}
+    \label{eq:nuisance-constraint}
+    \normx{\hat{\gamma}(Z)-\gamma(Z;P)}_{P_Z,2} \leq \eps_{n,\gamma},\quad \normx{\hat{\alpha}(Z)-\alpha(Z;P)}_{P_Z,2} \leq \eps_{n,\alpha}.
+\end{equation}
+Any estimator $\hat{\theta}$ can be viewed as a (possibly random) mapping from the observed data $\{O_i\}_{i=1}^n$ to $\mathbb{R}$. For any distribution $P$, when $\{O_i\}_{i=1}^n$ are i.i.d. samples from $P$, the estimator $\hat{\theta}$ induces a distribution of estimates on $\mathbb{R}$. Let $\xi\in(1/2,1)$ be a pre-specified quantile level. By comparing this distribution with the true parameter $\theta(P)$, we can measure the quality of the estimator $\hat{\theta}$ via the $\xi$-quantile of $|\hat{\theta}-\theta(P)|$. The worst-case error of $\hat{\theta}$ is then naturally defined as the supremum of this quantile over all possible $P$ satisfying the nuisance constraint in \eqref{eq:nuisance-constraint}. Our main result can be summarized as follows:
+\begin{theorem}[Informal minimax structure-agnostic rates]
+    Under certain assumptions that we verify for a broad class of functionals, the optimal worst-case error for estimating $\theta$ in \eqref{eq:parameter-of-interest} is either $\Omega(\eps_{n,\gamma}\eps_{n,\alpha}+n^{-1/2})$ or $\Omega(\eps_{n,\gamma}\eps_{n,\alpha}+\eps_{n,\gamma}^2+n^{-1/2})$. Both rates are attainable by DML.
+    This is an informal consequence of Theorems~\ref{thm:main-mixed-bias} and \ref{thm:main}; see Section~\ref{sec:proof-main-thms}.
+\end{theorem}
+
+
+
+\subsection{Our main technical contribution}
+\label{subsec:previous-proof-limitation}
+
+Our proof of the lower bounds uses the method of fuzzy hypotheses, which reduces our estimation problem to testing between a pair of \textit{mixtures} of hypotheses. While such methods are widely adopted in establishing lower bounds for non-parametric functional estimation problems \cite{tsybakov2008introduction,robins2009semiparametric,kennedy2022minimax,balakrishnan2023fundamental}, we introduce a novel \emph{two-step sequential perturbation} technique to construct the null and alternative hypotheses with the desired properties. The two perturbation steps are asymmetric in general, and interchanging them would lead to two different types of optimal rates. We elaborate on this technique in Section \ref{subsec:proof-sketch}. Due to the more complicated relationship between the estimand and the data distribution, existing constructions of composite hypotheses \cite{robins2009semiparametric,kennedy2022minimax,balakrishnan2023fundamental} do not apply to our setting, as we explain next.
+
+In \cite{balakrishnan2023fundamental}, the authors investigate the estimation problem of three functionals: quadratic functionals in Gaussian sequence models, quadratic integral functionals, and the expected conditional covariance. They establish their lower bound by reducing it to a related hypothesis testing problem. The testing error is then lower-bounded by constructing priors (mixtures) over the composite null and alternative hypotheses. The priors they construct are based on adding or subtracting ``bumps'' on top of a fixed hypothesis in a symmetric manner, which is a standard proof strategy for functional estimation problems \cite{ingster1994minimax,robins2009semiparametric,arias2018remember,balakrishnan2019hypothesis}. The reason why the proof strategy of \cite{balakrishnan2023fundamental} fails for \textsc{ATE} and most other functionals is that the functional relationships between the nuisance parameters and these target parameters take significantly different forms. Specifically, the target parameters that \cite{balakrishnan2023fundamental} investigates are all of the form
+\begin{equation}
+    \label{eq:form}
+    T(f,g)=\left\langle f,g\right\rangle_{\gH},
+\end{equation}
+where $f,g$ are unknown nuisance parameters that lie in some Hilbert space $\gH$. To be concrete, consider the example of the expected conditional covariance $\theta^{\textsc{Cov}}$. Let $\mu_0(x) = \E\left[ Y \mid X=x\right]$, then we have that
+\begin{equation}
+    \theta^{\textsc{Cov}} = \E[DY] - \int m_0(x)\mu_0(x)\text{d} p_X(x)
+\end{equation}
+where $p_X$ is the marginal density of $X$. The first term, $\E[DY]$, can be estimated at the standard $\gO(n^{-1/2})$ rate, so it suffices to estimate the second term, which is exactly in the form of \eqref{eq:form}. However, the \ate~ functional does not take this inner product form. Instead, it is of the form
+\opt{opt-arxiv}{\begin{align*}
+    \notag
+    T_1 (m_0,g_0) :=~& \E_{X} \left[g_0(1,X)-g_0(0,X) \right]= \E_{D,X} \left[\frac{D-m_0(X)}{m_0(X) (1-m_0(X))}g_0(D,X) \right].
+\end{align*}}
+\opt{opt-or}{
+\begin{equation}
+    \begin{aligned}
+        &\quad T_1 (m_0,g_0) := \E_{X} \left[g_0(1,X)-g_0(0,X) \right]\\
+        &= \E_{D,X} \left[\frac{D-m_0(X)}{m_0(X) (1-m_0(X))}g_0(D,X) \right].
+    \end{aligned}
+\end{equation}
+}
+Stepping outside of the realm of inner product functionals is the major challenge in extending existing approaches of establishing lower bounds to \ate~ and other relevant functionals, and is our main technical innovation. 
+
+
+
+
+%For general non-parametric functional estimation, it has been shown decades ago that if the function possesses certain smoothness properties, then higher-order debiasing schemes can be designed that lead to improved error rates \citep{bickel1988estimating,birge1995estimation}. Specifically, first-order debiasing methods are suboptimal even when the nuisance function estimators are minimax optimal. Estimators based on higher-order debiasing have also been proposed and analyzed for functionals that arise in causal inference problems \citep{robins2008higher,van2014higher,robins2017minimax,liu2017semiparametric,kennedy2022minimax}. However, the fast rates of these methods crucially rely on the structure of the underlying function classes. Unlike first-order debiasing methods, higher-order methods are \textit{not} structure-agnostic, in the sense that their error rates no longer apply to black-box estimators of the nuisance functions and the corresponding estimators are many times cumbersome to deploy in practice. 
+
+% Motivated by the wide adoption and use of black-box adaptive estimation methods \citep{polley2019package,ledell2020h2o,wang2021flaml,karmaker2021automl} for these non-parametric components of the data generating process, as well as their superior empirical performance \citep{bach2024hyperparameter}, even in the context of treatment effect estimation, this paper studies the minimax optimal error rates that can be achieved by structure-agnostic estimators. The structure agnostic framework is particularly appealing as it essentially restricts any estimation approach to only use non-parametric regression estimates as a black-box and not tailor the estimation strategy to particular structural assumptions about the regression function or the propensity. These further structural assumptions can many times be brittle and violated in practice, rendering the tailored estimation strategy invalid or low-performing. Hence, the structure agnostic statistical lower bound framework has the benefit that it yields lower bounds that can be matched by estimation procedures that are easy to deploy and robust in their details. 
+
+% Notwithstanding their practical relevance, the statistical limits of structure-agnostic estimators have not been well understood in existing literature. In \cite{balakrishnan2023fundamental}, the authors establish structure-agnostic lower bounds for several structural and causal parameters, implying the minimax optimality of first-order debiasing estimators. However, they did not address the lower bound for the \ate~, which is the most important instance of \eqref{eq:parameter-of-interest}. Indeed, as we will discuss in Section \ref{subsec:previous-proof-limitation}, their proof strategies cannot be easily extended to a broader class of parameters including the \ate.
+
+% In this paper, we provide a systematic treatment of this class of problems, addressing the minimax optimal rates for estimating \eqref{eq:parameter-of-interest} in a structure-agnostic setting. We first show that up to constant factors, no estimation algorithm for the ATE can achieve error rates better than $\eps_{n,m}\eps_{n,g} + n^{-1/2}$. This lower bound applies even if we impose rate restrictions on stronger nuisance error metrics, e.g. $\|v(X)\|_{P_X,\infty} = \sup_{x\in \cX} v(x)$ and when we know one of the two outcome response functions, i.e. $g_0(0, \cdot)$ or $g_0(1,\cdot)$.  
+
+% We then establish a general lower bound for estimating parameters in the form of \eqref{eq:parameter-of-interest} which indicates the general optimality of first-order debiasing estimators, but with two different possibilities of the optimal rate, depending on whether or not $\gamma$ is the solution to a standard regression problem. We then instantiate our lower bound by deriving optimal error rates that recover existing results, as well as for new parameters of interest in the literature, including the weighted average derivative, average policy effect, counterfactual effect of distribution shift and the expected derivative of conditional quantile.
